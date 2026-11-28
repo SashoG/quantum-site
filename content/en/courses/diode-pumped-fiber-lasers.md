@@ -1,7 +1,5 @@
 ---
 title: Diode-Pumped and Fibre Lasers
-lecturers:
-- buchvarov
 level: master
 semester: II
 hours:
@@ -9,6 +7,8 @@ hours:
   seminars: 0
   labs: 0
 ects: 4.0
+external_lecturers:
+- Assoc. Prof. Ivan Buchvarov, PhD
 programme:
 - Quantum Electronics and Laser Technology
 course_type: elective

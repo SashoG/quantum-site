@@ -1,7 +1,5 @@
 ---
 title: Applied Nonlinear Optics
-lecturers:
-- buchvarov
 level: master
 semester: II
 hours:
@@ -9,6 +7,8 @@ hours:
   seminars: 15
   labs: 0
 ects: 6.0
+external_lecturers:
+- Assoc. Prof. Ivan Buchvarov, PhD
 programme:
 - Quantum Electronics and Laser Technology
 course_type: elective

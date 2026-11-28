@@ -1,7 +1,5 @@
 ---
 title: Optical Information Processing
-lecturers:
-- buchvarov
 level: bachelor
 semester: VI or VII
 hours:
@@ -9,6 +7,8 @@ hours:
   seminars: 15
   labs: 0
 ects: 4.5
+external_lecturers:
+- Assoc. Prof. Ivan Buchvarov, PhD
 programme:
 - Photonics and Laser Physics
 course_type: elective

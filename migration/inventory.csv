@@ -215,11 +215,11 @@ photonics/programs/zul-H150.html,"Учебна програма на курса 
 projectsdept.html,Projects at the department,en,utf-8,3319,content/en/research/projects.md,convert,
 publicationsdept.html,Publications of the Department of Quantum Electronics,en,utf-8,2236,content/en/research/publications.md,convert,
 researchlabs.html,Research & Development Labs and Groups,en,utf-8,234,content/en/research/_index.md,convert,
-saltiel/before1993.html,Saltiel Publications before1993,en,cp1252,9224,"content/en/people/saltiel.md (former staff, active: false)",convert,personal site; publication PDFs → decision D3
-saltiel/collab.html,COLLABORATIONS,en,cp1252,22694,"content/en/people/saltiel.md (former staff, active: false)",convert,personal site; publication PDFs → decision D3
-saltiel/contact.html,,en,utf-8 (meta says windows-1252),542,"content/en/people/saltiel.md (former staff, active: false)",convert,personal site; publication PDFs → decision D3
-saltiel/curr.html,HOME * COLLABORATIONS * CURRICULUM VITAE PUPLICATIONS * FULL LIST * PUPLICATIONS BY SUBJECT,en,cp1252,9223,"content/en/people/saltiel.md (former staff, active: false)",convert,personal site; publication PDFs → decision D3
-saltiel/home.html,Prof. Solomon Saltiel,en,cp1252,430,"content/en/people/saltiel.md (former staff, active: false)",convert,personal site; publication PDFs → decision D3
-saltiel/pubfull.html,Publications Saltiel,en,cp1252,39683,"content/en/people/saltiel.md (former staff, active: false)",convert,personal site; publication PDFs → decision D3
-saltiel/teaching.html,Prof. Solomon Saltiel,bg,cp1252,194,"content/en/people/saltiel.md (former staff, active: false)",convert,personal site; publication PDFs → decision D3
+saltiel/before1993.html,Saltiel Publications before1993,en,cp1252,9224,"content/en/people/s-saltiel.md (former staff, active: false)",convert,personal site; publication PDFs → decision D3
+saltiel/collab.html,COLLABORATIONS,en,cp1252,22694,"content/en/people/s-saltiel.md (former staff, active: false)",convert,personal site; publication PDFs → decision D3
+saltiel/contact.html,,en,utf-8 (meta says windows-1252),542,"content/en/people/s-saltiel.md (former staff, active: false)",convert,personal site; publication PDFs → decision D3
+saltiel/curr.html,HOME * COLLABORATIONS * CURRICULUM VITAE PUPLICATIONS * FULL LIST * PUPLICATIONS BY SUBJECT,en,cp1252,9223,"content/en/people/s-saltiel.md (former staff, active: false)",convert,personal site; publication PDFs → decision D3
+saltiel/home.html,Prof. Solomon Saltiel,en,cp1252,430,"content/en/people/s-saltiel.md (former staff, active: false)",convert,personal site; publication PDFs → decision D3
+saltiel/pubfull.html,Publications Saltiel,en,cp1252,39683,"content/en/people/s-saltiel.md (former staff, active: false)",convert,personal site; publication PDFs → decision D3
+saltiel/teaching.html,Prof. Solomon Saltiel,bg,cp1252,194,"content/en/people/s-saltiel.md (former staff, active: false)",convert,personal site; publication PDFs → decision D3
 staff.html,Staff of the department,en,utf-8,2853,"content/en/people/<slug>.md (9 current) + content/en/people/_index.md (former staff, PhD alumni)",convert,verify list with the department; commented-out entries in source

@@ -2,8 +2,8 @@
 
 **Site:** https://quantum.phys.uni-sofia.bg
 **Owner:** Катедра „Квантова електроника“, Физически факултет, СУ „Св. Климент Охридски“
-**Status:** Phase 0 implemented; phase 2 (migration) in progress — courses migrated. Hosting details pending sysadmin answers (§16).
-**Revision:** 4 (see §18)
+**Status:** Phase 0 implemented; phase 2 (migration) in progress — courses and people migrated. Hosting details pending sysadmin answers (§16).
+**Revision:** 5 (see §18)
 
 ---
 
@@ -133,7 +133,8 @@ All content is Markdown with YAML front matter. Pages CMS presents each collecti
 ```yaml
 title: "гл. ас. д-р Александър Гайдарджиев"
 slug: "gaydardzhiev"
-position: "главен асистент"        # select: професор, доцент, гл. ас., ас., докторант, ...
+position: "главен асистент"        # select: професор, доцент, главен асистент, асистент, физик, докторант, хоноруван преподавател
+role: ""                           # optional, e.g. "ръководител на катедрата"; shown above the position
 degree: "д-р"
 photo: "/images/people/gaydardzhiev.jpg"
 email: ""
@@ -144,11 +145,11 @@ links:
   scholar: ""
   orcid: ""
 weight: 30                         # ordering on the staff page
-active: true                       # false → listed under former staff
+active: true                       # false → not shown among the staff cards; link it from the former-staff list
 ```
 Body: biography, selected publications. Publications are listed with DOI links; publisher PDFs are not re-hosted (§10).
 
-Former staff and defended PhDs are **plain lists in `people/_index.md`**, not person files. A former member gets a person file (`active: false`) only when there is content for it (e.g. a memorial page, a publication list).
+Former staff and defended PhDs are **plain lists in `people/_index.md`** (rendered below the staff cards), not person files. Person file names are surnames in Latin (`stoyanov.md`); namesakes get an initial prefix (`v-saltiel.md`, `s-saltiel.md`). A former member gets a person file (`active: false`) only when there is content for it (e.g. a memorial page, a publication list).
 
 ### 7.2 Course — `content/<lang>/courses/<slug>.md`
 
@@ -240,7 +241,8 @@ content:
         label: Длъжност
         type: select
         options:
-          values: [професор, доцент, главен асистент, асистент, докторант, хоноруван преподавател]
+          values: [професор, доцент, главен асистент, асистент, физик, докторант, хоноруван преподавател]
+      - { name: role, label: Роля, type: string }
       - { name: photo, label: Снимка, type: image, options: { media: images } }
       - { name: email, label: Email, type: string }
       - { name: research_interests, label: Научни интереси, type: string, list: true }
@@ -532,7 +534,7 @@ Email sent to the faculty sysadmin (Nov 2026) proposing the static approach (ins
 |---|---|
 | 0 — Setup | Repo (`SashoG/quantum-site`), Hugo skeleton, CI with file checks, staging preview — **done** (Rev 3) |
 | 1 — Design | Custom responsive theme; home, people, courses, news layouts |
-| 2 — Migration | **In progress** — courses done (40 BG + 40 EN). Mirror of the old site (done), per-file encoding detection (UTF-8 / cp1251 / cp1252 — **not** a blanket `iconv -f cp1251`, see `migration/content-inventory.md` §5), HTML → Markdown with Claude Code, map to content model per `migration/inventory.csv` |
+| 2 — Migration | **In progress** — courses (40 BG + 40 EN) and people (6 + former/PhD lists) done. Mirror of the old site (done), per-file encoding detection (UTF-8 / cp1251 / cp1252 — **not** a blanket `iconv -f cp1251`, see `migration/content-inventory.md` §5), HTML → Markdown with Claude Code, map to content model per `migration/inventory.csv` |
 | 3 — CMS | `.pages.yml`, invite 1–2 pilot lecturers, adjust forms |
 | 4 — Server | Sysadmin answers, vhost fragment applied, deploy script + cron, HTTPS, go-live |
 | 5 — Onboarding | Invite all lecturers, one-page how-to with screenshots; inform department head about Pages CMS data handling |
@@ -540,6 +542,7 @@ Email sent to the faculty sysadmin (Nov 2026) proposing the static approach (ins
 
 ## 18. Revision history
 
+- **Rev 5** — Staff confirmed by the maintainer (2026-11-28): head Assoc. Prof. L. Stoyanov; 6 current members; Prof. Dreischuh, Assoc. Prof. Buchvarov and all others are former members — their courses list them in `external_lecturers`. Person model: optional `role`, position value `физик`, `active: false` semantics, file naming with initials for namesakes (§7.1, §9).
 - **Rev 4** — Migration decisions D2–D6 (`migration/content-inventory.md` §7) accepted: former staff and PhD alumni as lists (§7.1), publications by DOI without re-hosting publisher PDFs (§7.1, §10), `external_lecturers` free-text field (§7.2), archive page entries (§7.5), minimum EN coverage with front-matter-only course pages (§8). Course model extended: `level`, `semester`, `hours` (lectures/seminars/labs), `ects` (number), `assessment` (§7.2). Pages CMS sketch checked against current docs: `reference` uses `options.multiple` (not `list`), `rich-text` must set `format: markdown` (§9). Migration scripts kept outside the repository (§6). 40 courses migrated.
 - **Rev 3** — Phase 0 implemented. Repository initially under the maintainer's account `SashoG/quantum-site` (public), transfer to a department organization later (§2, §15). Staging preview on GitHub Pages, `noindex` (§2, §4). Workflow renamed to `build.yml`; no third-party actions, Hugo 0.170.1 downloaded and SHA-256-verified, first-party actions pinned by SHA (§11.2). File policy check extended to `content/`, `assets/images/`, rest of `static/` and to the build output; raw HTML in Markdown disabled (§11.1). Course field `type` renamed to `course_type` (reserved in Hugo, §7.2). SVG removed from the Pages CMS images media (§9). `server-pull.sh` fixed: explicit fetch into `origin/deploy`, deployed-commit state file, `.well-known/` kept on clean (§11.3). Legacy video (≈ 374 MB) not migrated into the repository, decision pending (§10, §16). Phase 2: content inventory added (`migration/`), per-file encoding rule replaces blanket cp1251 conversion (§17).
 - **Rev 2** — Apache confirmed; `.htaccess` dropped in favour of vhost-only config (`AllowOverride None`); full Apache reference fragment (caching, security headers, static-only execution policy); expanded security model incl. same-site subdomain risks, symlinks, CI allowlist; Pages CMS hosting and data location documented; short optimized video allowed; cron fallbacks; sysadmin question status.

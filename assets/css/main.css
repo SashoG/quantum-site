@@ -161,3 +161,9 @@ main.container { padding-block: calc(var(--space) * 2); min-height: 60vh; }
   .course-table tr { display: block; padding-block: 0.5rem; border-bottom: 1px solid var(--color-border); }
   .course-table td { display: block; border: 0; padding: 0.1rem 0; }
 }
+
+/* People */
+.role { margin: 0.25rem 0 0; font-weight: 600; color: var(--color-accent); }
+.people-extra { margin-top: calc(var(--space) * 2.5); }
+.people-extra ul { columns: 2 18rem; column-gap: calc(var(--space) * 2); padding-left: 1.25rem; }
+.people-extra li { break-inside: avoid; }

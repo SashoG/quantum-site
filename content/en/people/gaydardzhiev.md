@@ -1,11 +1,15 @@
 ---
-title: "Dr. Alexander Gaydardzhiev"
-position: "Senior Assistant Professor"
-research_interests: ["nonlinear optics", "matrix optics"]
+title: Chief Assist. Prof. Alexander Gaydardzhiev, PhD
+position: Chief Assistant Professor
+degree: PhD
+email: a.gaydardzhiev@phys.uni-sofia.bg
+research_interests:
+- nonlinear optics
+- solid-state lasers
+- short pulses
+- applications of lasers
 links:
-  scholar: "https://scholar.google.com/citations?user=iO7WdzEAAAAJ"
-weight: 30
+  scholar: https://scholar.google.com/citations?user=iO7WdzEAAAAJ
+weight: 20
 active: true
 ---
-
-Sample profile — will be replaced during content migration.

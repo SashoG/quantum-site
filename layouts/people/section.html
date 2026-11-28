@@ -1,17 +1,12 @@
 {{ define "main" }}
 <h1>{{ .Title }}</h1>
-{{ .Content }}
-{{- $active := where .Pages "Params.active" "ne" false }}
-{{- $former := where .Pages "Params.active" false }}
-{{- with $active }}
+{{- /* Current staff: person files with active != false. Former staff and PhD alumni are lists in _index.md (ARCHITECTURE.md §7.1). */}}
+{{- with where .Pages "Params.active" "ne" false }}
 <ul class="people-list">
   {{- range .ByWeight }}{{ partial "person-card.html" . }}{{ end }}
 </ul>
 {{- end }}
-{{- with $former }}
-<h2>{{ i18n "former_staff" }}</h2>
-<ul class="people-list people-list--former">
-  {{- range .ByTitle }}{{ partial "person-card.html" . }}{{ end }}
-</ul>
-{{- end }}
+<div class="people-extra">
+  {{ .Content }}
+</div>
 {{ end }}

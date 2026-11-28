@@ -1,7 +1,5 @@
 ---
 title: Photovoltaic Devices and Systems
-lecturers:
-- buchvarov
 level: bachelor
 semester: VIII
 hours:
@@ -9,6 +7,8 @@ hours:
   seminars: 15
   labs: 0
 ects: 4.0
+external_lecturers:
+- Assoc. Prof. Ivan Buchvarov, PhD
 programme:
 - Photonics and Laser Physics
 course_type: compulsory

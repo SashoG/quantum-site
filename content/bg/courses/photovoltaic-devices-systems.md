@@ -1,7 +1,5 @@
 ---
 title: Фотоволтаични устройства и системи
-lecturers:
-- buchvarov
 level: bachelor
 semester: VIII
 hours:
@@ -9,6 +7,8 @@ hours:
   seminars: 15
   labs: 0
 ects: 4.0
+external_lecturers:
+- доц. д-р Иван Бъчваров
 programme:
 - Фотоника и лазерна физика
 course_type: задължителна

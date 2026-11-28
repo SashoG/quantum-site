@@ -1,7 +1,5 @@
 ---
 title: 'Laser Physics: Laser Sources'
-lecturers:
-- dreischuh
 level: bachelor
 semester: VI
 hours:
@@ -9,6 +7,8 @@ hours:
   seminars: 0
   labs: 45
 ects: 7.0
+external_lecturers:
+- Acad. Prof. Alexander Dreischuh, Dr. Sci.
 programme:
 - Photonics and Laser Physics
 course_type: compulsory

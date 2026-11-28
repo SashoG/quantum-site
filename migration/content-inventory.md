@@ -49,7 +49,7 @@ Legacy site: frameset (`index.html` = `bul/menu.html` + `bul/home.html`; English
 | `photonics/AV/` (8 clips) | ✓ | | multimedia section of the programme page (D1) | pending |
 | `photonics/Lasers/` („Интересно“, 6 PDFs, 21.5 MB) | ✓ | | `education/lasers-reading.md` (check PDF rights, D3) | convert |
 | `dreischuh/` (personal site, 99 pages, 123 PDFs, 144 MB) | | ✓ | `people/dreischuh.md` body (D3) | convert |
-| `saltiel/` (personal site, 7 pages, 135 PDFs, 50 MB) | | ✓ | `people/saltiel.md`, `active: false` (D3) | convert |
+| `saltiel/` (personal site, 7 pages, 135 PDFs, 50 MB) | | ✓ | `people/s-saltiel.md`, `active: false` (D3) | convert |
 | `lstoyanov/` (publication list) | | ✓ | `people/stoyanov.md` body | convert |
 
 ## 3. Courses (40)
@@ -107,23 +107,20 @@ Notes:
 
 ## 4. People
 
-Current staff (BG staff page, without commented-out entries; page dated 2025-12-24):
+**Confirmed by the maintainer on 2026-11-28** (supersedes the legacy staff page dated 2025-12-24):
 
 | Slug | Name | Position |
 |---|---|---|
-| `dreischuh` | Александър Драйшу | акад. проф. дфзн, ръководител |
-| `buchvarov` | Иван Бъчваров | доц. д-р |
-| `stoyanov` | Любомир Стоянов | доц. д-р |
-| `gaydardzhiev` | Александър Гайдарджиев | гл. ас. д-р |
-| `dimitrov` | Николай Димитров | гл. ас. д-р |
-| `gorunski` | Наско Горунски | гл. ас. д-р |
-| `zhekova` | Мая Жекова | гл. ас. д-р |
-| `v-saltiel` | Веселина Салтиел | физик |
-| — | Златко Колев | физик — appears in both current (commented out) and former lists |
+| `stoyanov` | доц. д-р Любомир Стоянов | ръководител на катедрата |
+| `gaydardzhiev` | гл. ас. д-р Александър Гайдарджиев | |
+| `dimitrov` | гл. ас. д-р Николай Димитров | |
+| `gorunski` | гл. ас. д-р Наско Горунски | |
+| `zhekova` | гл. ас. д-р Мая Жекова | |
+| `v-saltiel` | физ. Веселина Салтиел | |
 
-Lecturers of department courses not on the staff list: Асен Пашов, Снежана Йорданова, Гергана Алексиева, Станислав Балушев, Иван Христов (former staff, fslab head) — D4.
+Everyone else is a former member, incl. акад. проф. Александър Драйшу and доц. Иван Бъчваров (added to the former-staff list) and Стефанов, Куртев, Колев (already there). Courses taught by former members or by lecturers from other units list them in `external_lecturers` (D4): Драйшу, Бъчваров, Пашов, Йорданова, Алексиева, Балушев, Христов.
 
-Former staff: 29 names; defended PhDs: 47 names (lists only) — D2.
+Former staff (31) and defended PhDs (47): lists in `people/_index.md` (D2) — **done**. Prof. Solomon Saltiel's memorial/publication page will be `people/s-saltiel.md` (`active: false`).
 
 ## 5. Encoding
 
@@ -145,7 +142,7 @@ Source HTML: hand-written HTML 4, FrontPage and Word exports (`mso-*` styles, `*
 
 ## 6. Data issues to verify (with the people concerned)
 
-1. **Staff list**: commented-out entries in the source (Иван Стефанов, Стоян Куртев, Любомир Стоянов as гл. ас., Златко Колев); Стефанов and Куртев also appear under former staff. Confirm the current list and the head of department before publishing.
+1. ~~**Staff list**~~ — resolved 2026-11-28 (§4).
 2. **Lecturers differ between EN and BG**:
    - Matrix optics: EN `courses-en.html` says Горунски, BG syllabus says Гайдарджиев (the practicum is Горунски's).
    - Polarization optics: EN says Димитров, BG MSc syllabus says Горунски.
@@ -170,7 +167,7 @@ D2–D6 accepted as recommended on 2026-11-27 (ARCHITECTURE.md rev 4). D1 open.
 ## 8. Migration order
 
 1. Scripts in `_tools/migrate/` of the maintainer's project folder — **not** in the repository (the file policy forbids `.py`): decode per §5, strip Word/FrontPage markup, HTML → Markdown, write front matter. Done for courses: `migrate_courses.py <mirror> <repo>` (`--check` = dry run).
-2. ~~Courses (40 BG + 40 EN, §3)~~ **done** → people (after the staff check, §6.1) → education pages → research → about.
+2. ~~Courses (40 BG + 40 EN, §3)~~ **done** → ~~people~~ **done** → education pages → research → about.
 3. Materials: the legacy site has almost no course materials (one PDF in `Programs/BS/MISC/`, handouts missing); lecturers upload them via Pages CMS (phase 3).
 4. Images: `fslab/` and `InMemoriam/ks.jpg` → `assets/images/`; gif decorations dropped.
 5. After each step: `hugo` build, `check-files.sh`, review on the staging preview.

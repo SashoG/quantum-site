@@ -1,7 +1,5 @@
 ---
 title: Оптична обработка на информация
-lecturers:
-- buchvarov
 level: bachelor
 semester: VI или VII
 hours:
@@ -9,6 +7,8 @@ hours:
   seminars: 15
   labs: 0
 ects: 4.5
+external_lecturers:
+- доц. Иван Бъчваров
 programme:
 - Фотоника и лазерна физика
 course_type: избираема

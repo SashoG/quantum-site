@@ -1,7 +1,5 @@
 ---
 title: 'Laser Physics: Fundamentals'
-lecturers:
-- dreischuh
 level: bachelor
 semester: V
 hours:
@@ -9,6 +7,8 @@ hours:
   seminars: 0
   labs: 0
 ects: 3.0
+external_lecturers:
+- Acad. Prof. Alexander Dreischuh, Dr. Sci.
 programme:
 - Photonics and Laser Physics
 course_type: compulsory

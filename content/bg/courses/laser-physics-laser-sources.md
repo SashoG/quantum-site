@@ -1,7 +1,5 @@
 ---
 title: 'Лазерна физика: Видове лазери'
-lecturers:
-- dreischuh
 level: bachelor
 semester: VI
 hours:
@@ -9,6 +7,8 @@ hours:
   seminars: 0
   labs: 45
 ects: 7.0
+external_lecturers:
+- акад. проф. дфзн Александър Драйшу
 programme:
 - Фотоника и лазерна физика
 course_type: задължителна

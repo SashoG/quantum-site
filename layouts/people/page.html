@@ -5,6 +5,7 @@
     {{- partial "person-photo.html" (dict "page" . "width" 240) }}
     <div>
       <h1>{{ .Title }}</h1>
+      {{ with .Params.role }}<p class="role">{{ . }}</p>{{ end }}
       {{ with .Params.position }}<p class="muted">{{ . }}</p>{{ end }}
       <dl class="contact">
         {{ with .Params.email }}<dt>{{ i18n "email" }}</dt><dd><a href="mailto:{{ . }}">{{ . }}</a></dd>{{ end }}

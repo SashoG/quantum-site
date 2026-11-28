@@ -1,7 +1,5 @@
 ---
 title: Оптични вълни в линейни и нелинейни среди
-lecturers:
-- dreischuh
 level: bachelor
 semester: VI
 hours:
@@ -9,6 +7,8 @@ hours:
   seminars: 0
   labs: 0
 ects: 4.0
+external_lecturers:
+- акад. проф. дфзн Александър Драйшу
 programme:
 - Фотоника и лазерна физика
 course_type: задължителна

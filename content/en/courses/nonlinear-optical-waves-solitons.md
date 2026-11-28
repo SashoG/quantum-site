@@ -1,7 +1,5 @@
 ---
 title: Nonlinear Optical Waves and Solitons
-lecturers:
-- dreischuh
 level: master
 semester: II
 hours:
@@ -9,6 +7,8 @@ hours:
   seminars: 15
   labs: 0
 ects: 6.0
+external_lecturers:
+- Acad. Prof. Alexander Dreischuh, Dr. Sci.
 programme:
 - Quantum Electronics and Laser Technology
 course_type: elective

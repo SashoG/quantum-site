@@ -1,7 +1,5 @@
 ---
 title: Приложна нелинейна оптика
-lecturers:
-- buchvarov
 level: master
 semester: II
 hours:
@@ -9,6 +7,8 @@ hours:
   seminars: 15
   labs: 0
 ects: 6.0
+external_lecturers:
+- доц. д-р Иван Бъчваров
 programme:
 - Квантова електроника и лазерна техника
 course_type: избираема

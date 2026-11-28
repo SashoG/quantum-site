@@ -1,7 +1,5 @@
 ---
 title: Нелинейни оптични вълни и солитони
-lecturers:
-- dreischuh
 level: master
 semester: II
 hours:
@@ -9,6 +7,8 @@ hours:
   seminars: 15
   labs: 0
 ects: 6.0
+external_lecturers:
+- акад. проф. дфзн Александър Драйшу
 programme:
 - Квантова електроника и лазерна техника
 course_type: избираема

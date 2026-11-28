@@ -1,7 +1,5 @@
 ---
 title: Диодно напомвани и влакнести лазери
-lecturers:
-- buchvarov
 level: master
 semester: II
 hours:
@@ -9,6 +7,8 @@ hours:
   seminars: 0
   labs: 0
 ects: 4.0
+external_lecturers:
+- доц. д-р Иван Бъчваров
 programme:
 - Квантова електроника и лазерна техника
 course_type: избираема

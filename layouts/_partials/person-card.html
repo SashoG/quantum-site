@@ -2,6 +2,7 @@
   {{- partial "person-photo.html" (dict "page" . "width" 160) }}
   <div>
     <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+    {{ with .Params.role }}<p class="role">{{ . }}</p>{{ end }}
     {{ with .Params.position }}<p class="muted">{{ . }}</p>{{ end }}
   </div>
 </li>
