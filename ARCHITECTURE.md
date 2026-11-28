@@ -2,8 +2,8 @@
 
 **Site:** https://quantum.phys.uni-sofia.bg
 **Owner:** Катедра „Квантова електроника“, Физически факултет, СУ „Св. Климент Охридски“
-**Status:** Phase 0 implemented; phase 2 (migration) in progress — courses, people and education pages migrated. Hosting details pending sysadmin answers (§16).
-**Revision:** 6 (see §18)
+**Status:** Phase 0 implemented; phase 2 (migration) in progress — courses, people, education and research pages migrated. Hosting details pending sysadmin answers (§16).
+**Revision:** 7 (see §18)
 
 ---
 
@@ -189,13 +189,9 @@ summary: ""
 image: ""
 ```
 
-### 7.4 Research / lab — `content/<lang>/research/<slug>.md`
+### 7.4 Research — `content/<lang>/research/<slug>.md`
 
-```yaml
-title: "Лаборатория по фемтосекундна фотоника"
-people: ["..."]
-image: ""
-```
+Plain Markdown pages: `_index.md` (laboratories and links), `femtosecond-photonics.md` (lab page with photos, team, projects), `publications.md` (textbooks and monographs; research papers live on person pages), `projects.md` (completed projects), `collaborations.md`. A lab team is a list of links to person pages (`[Name](/people/<slug>/)`), so it never duplicates profile data.
 
 ### 7.5 Education — `content/<lang>/education/<slug>.md`
 
@@ -329,7 +325,7 @@ The `extensions` lists are a UI convenience only. **Enforcement happens in CI** 
 | Item | Policy |
 |---|---|
 | Lecture materials | PDF preferred, ≤ 20 MB per file, in `static/materials/<person-slug>/` |
-| Images | Resized by Hugo image processing; originals ≤ 5 MB |
+| Images | In `assets/images/`, referenced as `/images/<path>`; the image render hook (`layouts/_markup/render-image.html`) converts them to WebP, max 1200 px wide, with width/height and lazy loading. Originals ≤ 5 MB; originals are never published |
 | Video | Preferably external links (YouTube / Moodle). Short optimized clips allowed: mp4/webm, ≤ 25 MB |
 | Repository budget | Keep total < 1 GB; GitHub hard limit is 100 MB per file |
 | Naming | lowercase, Latin, hyphens: `matrix-optics-lecture-01.pdf` |
@@ -550,7 +546,7 @@ Email sent to the faculty sysadmin (Nov 2026) proposing the static approach (ins
 |---|---|
 | 0 — Setup | Repo (`SashoG/quantum-site`), Hugo skeleton, CI with file checks, staging preview — **done** (Rev 3) |
 | 1 — Design | Custom responsive theme; home, people, courses, news layouts |
-| 2 — Migration | **In progress** — courses (40 BG + 40 EN), people (6 + former/PhD lists) and education pages done. Mirror of the old site (done), per-file encoding detection (UTF-8 / cp1251 / cp1252 — **not** a blanket `iconv -f cp1251`, see `migration/content-inventory.md` §5), HTML → Markdown with Claude Code, map to content model per `migration/inventory.csv` |
+| 2 — Migration | **In progress** — courses (40 BG + 40 EN), people (6 + former/PhD lists), education and research pages done. Mirror of the old site (done), per-file encoding detection (UTF-8 / cp1251 / cp1252 — **not** a blanket `iconv -f cp1251`, see `migration/content-inventory.md` §5), HTML → Markdown with Claude Code, map to content model per `migration/inventory.csv` |
 | 3 — CMS | `.pages.yml`, invite 1–2 pilot lecturers, adjust forms |
 | 4 — Server | Sysadmin answers, vhost fragment applied, deploy script + cron, HTTPS, go-live |
 | 5 — Onboarding | Invite all lecturers, one-page how-to with screenshots; inform department head about Pages CMS data handling |
@@ -558,6 +554,7 @@ Email sent to the faculty sysadmin (Nov 2026) proposing the static approach (ins
 
 ## 18. Revision history
 
+- **Rev 7** — Research pages migrated (§7.4, plain pages; lab team as links to person pages). Image render hook for `assets/images` (§10). The legacy fslab team and lab heads are outdated: only current staff are listed; lab heads pending confirmation.
 - **Rev 6** — Education pages migrated (§7.5): programme model with `curriculum_level` (curriculum generated from course front matter) and `curriculum_notes`; the identical BSc blocks for Physics and Engineering Physics merged into one page. Link render hook for site-relative internal links (§11.1). Static pages renumbered §7.6.
 - **Rev 5** — Staff confirmed by the maintainer (2026-11-28): head Assoc. Prof. L. Stoyanov; 6 current members; Prof. Dreischuh, Assoc. Prof. Buchvarov and all others are former members — their courses list them in `external_lecturers`. Person model: optional `role`, position value `физик`, `active: false` semantics, file naming with initials for namesakes (§7.1, §9).
 - **Rev 4** — Migration decisions D2–D6 (`migration/content-inventory.md` §7) accepted: former staff and PhD alumni as lists (§7.1), publications by DOI without re-hosting publisher PDFs (§7.1, §10), `external_lecturers` free-text field (§7.2), archive page entries (§7.5), minimum EN coverage with front-matter-only course pages (§8). Course model extended: `level`, `semester`, `hours` (lectures/seminars/labs), `ects` (number), `assessment` (§7.2). Pages CMS sketch checked against current docs: `reference` uses `options.multiple` (not `list`), `rich-text` must set `format: markdown` (§9). Migration scripts kept outside the repository (§6). 40 courses migrated.

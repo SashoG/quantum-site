@@ -1,0 +1,16 @@
+{{- /*
+  Image render hook.
+  Images from assets/images, written as "/images/<path>" (Pages CMS media "images", ARCHITECTURE.md §9),
+  are resized by Hugo (max 1200 px wide, WebP) and get width/height and lazy loading.
+  Other sources are rendered as-is.
+*/ -}}
+{{- $src := .Destination -}}
+{{- $alt := .PlainText -}}
+{{- with and (strings.HasPrefix $src "/images/") (resources.Get (strings.TrimPrefix "/" $src)) -}}
+  {{- $img := . -}}
+  {{- if gt $img.Width 1200 }}{{ $img = $img.Resize "1200x webp" }}{{ else }}{{ $img = $img.Process "webp" }}{{ end -}}
+<img src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}" alt="{{ $alt }}" loading="lazy" decoding="async">
+{{- else -}}
+  {{- if strings.HasPrefix $src "/images/" }}{{ warnf "%s: image %q not found in assets/" $.Page.File.Path $src }}{{ end -}}
+<img src="{{ $src }}" alt="{{ $alt }}" loading="lazy">
+{{- end -}}

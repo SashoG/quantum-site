@@ -34,6 +34,7 @@ Design decisions and the security model are in [ARCHITECTURE.md](ARCHITECTURE.md
   (bachelor/master: curriculum table generated from course front matter) and `curriculum_notes` (Markdown).
 
 Raw HTML inside Markdown is not rendered (`markup.goldmark.renderer.unsafe = false`).
+Images from `assets/images/` are written as `![alt](/images/<path>)` and converted to WebP by the image render hook.
 Internal links are written site-relative, e.g. `[Матрична оптика](/courses/matrix-optics/)`; the link render hook
 resolves them for the current language and base URL and warns about broken targets.
 

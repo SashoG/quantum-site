@@ -34,12 +34,12 @@ Legacy site: frameset (`index.html` = `bul/menu.html` + `bul/home.html`; English
 | `Programs/MS/KELT-2.HTML`, `UPMKELT-2.HTML` | ✓ | | `education/master-quantum-electronics-laser-technology.md` | **done** |
 | `photonics/programs/*.html` (26), `Programs/MS/UPRG-2/*.HTML` (15) | ✓ | | `courses/<slug>.md` — 40 courses (§3) | convert |
 | `courses-en.html` | | ✓ | `en/courses/_index.md` + minimal EN course pages | convert |
-| `bul/publications.html` / `publicationsdept.html` | ✓ | ✓ | `research/publications.md` | convert |
-| `bul/projects.html` / `projectsdept.html` | ✓ | ✓ | `research/projects.md` | convert |
-| `bul/collaborators.html` / `collaborators.html` | ✓ | ✓ | `research/collaborations.md` | convert |
-| `bul/researchlabs.html` / `researchlabs.html` | ✓ | ✓ | `research/_index.md` | convert |
-| `fslab/` (index, team, projects; BG + EN) | ✓ | ✓ | `research/femtosecond-photonics.md` (one page per language) | convert |
-| Lab „Нелинейна оптика и твърдотелни лазери“ | | | `research/nonlinear-optics-solid-state-lasers.md` — link to external `buchvarov.phys.uni-sofia.bg` | new |
+| `bul/publications.html` / `publicationsdept.html` | ✓ | ✓ | `research/publications.md` | **done** |
+| `bul/projects.html` / `projectsdept.html` | ✓ | ✓ | `research/projects.md` | **done** |
+| `bul/collaborators.html` / `collaborators.html` | ✓ | ✓ | `research/collaborations.md` | **done** |
+| `bul/researchlabs.html` / `researchlabs.html` | ✓ | ✓ | `research/_index.md` | **done** |
+| `fslab/` (index, team, projects; BG + EN) | ✓ | ✓ | `research/femtosecond-photonics.md` (one page per language) | **done** |
+| Lab „Нелинейна оптика и твърдотелни лазери“ | | | link to the external `buchvarov.phys.uni-sofia.bg` from `research/_index.md` (no own page) | **done** |
 | `ELI-BG/` (2007–08, 6 PDFs, 7.7 MB) | | ✓ | section in `research/projects.md` or archive (D5) | convert |
 | `bul/links.html` / `links.html` | ✓ | ✓ | `about/links.md` (check external links) | convert |
 | `bul/archive.html` / `archive.html` | ✓ | ✓ | `about/archive.md` | convert |
@@ -149,7 +149,8 @@ Source HTML: hand-written HTML 4, FrontPage and Word exports (`mso-*` styles, `*
    - Optical communications: EN says Бъчваров, BG MSc syllabus (Оптични комуникационни мрежи) says Горунски. These may be different courses.
    - Fourier optics and applications (EN, Бъчваров): no BG syllabus; possibly = Оптична обработка на информация.
 3. **Missing from the mirror** (38 links, probably dead on the live site too): 16 pages of the 2003–2006 LFO programme (`Programs/MS/LFO/UPRG/*`), 8 UFNO 2009 sub-pages, 9 `.avi` animations in `dreischuh/`, 3 PDFs in `saltiel/`, 2 handouts in `Programs/Handouts/`, 1 ELI-BG PDF.
-4. Contact data on the old home page: address бул. „Джеймс Баучер“ 5, 1164 София; fax; webmaster e-mail — confirm for `contact.md`.
+4. **Lab heads** (legacy `researchlabs.html`: Христов, Бъчваров — both former members) and the fslab team (legacy titles outdated): the new pages list no heads and only current staff in the team — confirm.
+5. Contact data on the old home page: address бул. „Джеймс Баучер“ 5, 1164 София; fax; webmaster e-mail — confirm for `contact.md`.
 
 ## 7. Decisions
 
@@ -167,7 +168,7 @@ D2–D6 accepted as recommended on 2026-11-27 (ARCHITECTURE.md rev 4). D1 open.
 ## 8. Migration order
 
 1. Scripts in `_tools/migrate/` of the maintainer's project folder — **not** in the repository (the file policy forbids `.py`): decode per §5, strip Word/FrontPage markup, HTML → Markdown, write front matter. Done for courses: `migrate_courses.py <mirror> <repo>` (`--check` = dry run).
-2. ~~Courses (40 BG + 40 EN, §3)~~ **done** → ~~people~~ **done** → ~~education pages~~ **done** (`migrate_education.py`; multimedia → D1, „Интересно“ PDFs → rights check) → research → about.
+2. ~~Courses (40 BG + 40 EN, §3)~~ **done** → ~~people~~ **done** → ~~education pages~~ **done** (`migrate_education.py`; multimedia → D1, „Интересно“ PDFs → rights check) → ~~research~~ **done** (`migrate_research.py`; ELI-BG → archive, D5) → about.
 3. Materials: the legacy site has almost no course materials (one PDF in `Programs/BS/MISC/`, handouts missing); lecturers upload them via Pages CMS (phase 3).
 4. Images: `fslab/` and `InMemoriam/ks.jpg` → `assets/images/`; gif decorations dropped.
 5. After each step: `hugo` build, `check-files.sh`, review on the staging preview.
