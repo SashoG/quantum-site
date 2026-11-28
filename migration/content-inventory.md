@@ -28,7 +28,7 @@ Legacy site: frameset (`index.html` = `bul/menu.html` + `bul/home.html`; English
 | Frameset, menus, home frames | ✓ | ✓ | `layouts/` (header, nav); address → `contact.md` | **done** |
 | `bul/intro.html` / `intro.html` | ✓ | ✓ | `about/history.md` (staff sentence updated to the confirmed composition) | **done** |
 | `bul/staff.html` / `staff.html` | ✓ | ✓ | `people/<slug>.md` (9 current) + `people/_index.md` (former staff, defended PhDs) | convert |
-| `Programs/UPS-2.HTML` | ✓ | | `education/_index.md` | **done** |
+| `Programs/UPS-2.HTML` | ✓ | | `education/_index.md` (incl. electives note and the practicum exercise + `CW-laser.pdf` → `/materials/practicum/cw-laser.pdf`, added in the completeness check) | **done** |
 | `fotonika.html` | ✓ | | `education/photonics-laser-physics.md` (curriculum per year → tables linking course pages) | **done** |
 | `Programs/BS/*/UP-2.HTML` | ✓ | | `education/bachelor-laser-block.md` (the two plans are identical → one page) | **done** |
 | `Programs/MS/KELT-2.HTML`, `UPMKELT-2.HTML` | ✓ | | `education/master-quantum-electronics-laser-technology.md` | **done** |
@@ -129,10 +129,12 @@ Measured per file (126 scanned pages; the 98 abstract pages are uniform Word exp
 | Bytes are | Pages | Note |
 |---|---|---|
 | UTF-8 | 99 | 3 of them declare `windows-1251` in `<meta>` — wrong declaration |
-| cp1251 | 20 | Cyrillic pages (InMemoriam, UFNO, old programmes, `ooi`, `fvus`, ELI-BG) |
+| cp1251 | 19 | Cyrillic pages (InMemoriam, UFNO, old programmes, `ooi`, `fvus`, ELI-BG) |
+| UTF-16 (BOM) | 1 | `Programs/MS/LFO/fotonicStructures/KONSPEKT 2003.html` (Word export) |
 | cp1252 | 7 | `saltiel/*`, `lstoyanov/` — French/German accents (Chériaux, Université, Frühjahrstagung) |
 
 **A blanket `iconv -f cp1251` (ARCHITECTURE §17 phase 2) would corrupt the cp1252 pages** (é → й, ü → ь). Conversion rule for the migration script:
+0. If the file starts with a UTF-16 or UTF-8 byte-order mark → that encoding.
 1. If the bytes decode as strict UTF-8 → UTF-8 (ignore `<meta charset>`).
 2. Else if `<meta>` declares `windows-1252` → cp1252.
 3. Else → cp1251.
@@ -172,3 +174,22 @@ D2–D6 accepted as recommended on 2026-11-27 (ARCHITECTURE.md rev 4). D1 open.
 3. Materials: the legacy site has almost no course materials (one PDF in `Programs/BS/MISC/`, handouts missing); lecturers upload them via Pages CMS (phase 3).
 4. Images: `fslab/` and `InMemoriam/ks.jpg` → `assets/images/`; gif decorations dropped.
 5. After each step: `hugo` build, `check-files.sh`, review on the staging preview.
+
+## 9. Not migrated (completeness check 2026-11-28)
+
+Every file of the mirror was classified against the repository. Everything not listed here is migrated.
+
+| What | Size | Status |
+|---|---|---|
+| Personal sites `dreischuh/` (publication list, 98 abstract pages, 123 PDFs), `saltiel/` (CV, publications, teaching, collaborations, 135 PDFs, 1 `.ppt`), `lstoyanov/` (publication list) | 107 pages, 259 files, 195 MB | **Open — D3**: publication lists with DOI links on person pages; needs agreement from Prof. Dreischuh and Assoc. Prof. Stoyanov |
+| `photonics/Lasers/` „Интересно“ (reading list, 6 PDFs) | 21.5 MB | **Open** — rights of the PDFs to be checked |
+| `photonics/AV/` (8 clips × 3 formats) and its 9 pages | 374 MB | **Open — D1** (video) |
+| `UFNO2009/` (programme, call for papers, registration, transport) | 5 pages | Reduced to a one-line archive entry (D5); the programme (≈ 8 000 characters) could become an archive subpage if wanted |
+| MSc „Лазерна физика и оптика“ 2003–2006 (`UPMLFO.HTML`, `KONSPEKT 2003.html`, `REFS/LMDK.HTML`, `MS2004.HTML`) | 4 pages | Reduced to a one-line archive entry (D5) |
+| Memorial fund pages and PDFs (2005) | 4 files | Excluded: bank accounts, donor list |
+| `ELI-BG/…/Site_Choice_Kickoff_Paris_Feb08.pdf` | 0.8 MB | Excluded: `/Launch` actions (§11.1 rule 8) |
+| `lt1_l-H038.html` | 1 page | Excluded: duplicate of `lt1-H038` |
+| Frames, menus, `LINKS/index.html`, decorative images (flags, banners, `milleniu.gif`, QR code), e-mail images, CSS, Word-export `*_files/` | — | Excluded: replaced by the new theme |
+| Course notes linked from `REFS/LMDK.HTML` (`Programs/Handouts/Zapiski kym LMDK.pdf`, `… OFO_G1_G5.pdf`) | — | Missing from the mirror — ask the author (Х. Стоянов, former member) or drop |
+
+Courses in the legacy English list (`courses-en.html`) **without a syllabus** on the old site, hence without a course page: *Fourier optics and applications* (Бъчваров) and *Optical communications* (BSc, Бъчваров; also in the photonics curriculum as plain text). Lecturer differences between `courses-en.html` and the BG syllabi (the BG syllabi were used): Polarization optics (EN: Димитров, BG: Горунски), Laser spectroscopy (EN: Стоянов, BG: Жекова), Matrix optics (EN: Горунски, BG: Гайдарджиев).
