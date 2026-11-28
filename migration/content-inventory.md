@@ -162,7 +162,7 @@ D2–D6 accepted as recommended on 2026-11-27 (ARCHITECTURE.md rev 4). D1 open.
 |---|---|---|---|
 | D1 (open) | Legacy video (8 clips, 374 MB in 3 formats) | YouTube channel (separate task) · archive on the faculty server (§16 #4) · mp4 in the repo (2 clips exceed 25 MB, need re-encoding) | Wait for the YouTube decision; keep only mp4 (all current browsers play it); 2 clips (`stoyan2`, `stoyan3`) are not linked anywhere |
 | D2 | Former staff (29) and defended PhDs (47) | Lists in `people/_index.md` · one person file each (`active: false`) | Lists; person files only where there is content (Saltiel, Stamenov) |
-| D3 | Personal sites and 258 paper PDFs (194 MB) | Re-host PDFs · link by DOI · keep the publication lists only | Publication lists with DOI links; do not re-host publisher PDFs (copyright). Keep only files the authors may share (talks, preprints). Needs agreement from Prof. Dreischuh and Assoc. Prof. Stoyanov; Saltiel = memorial page |
+| D3 | Personal sites and 258 paper PDFs (194 MB) | Re-host PDFs · link by DOI · keep the publication lists only | **Revised 2026-11-28**: rights and consent confirmed → publication lists on person pages, legacy PDFs re-published. Migrated before the CMS configuration |
 | D4 | Course lecturers outside the department | Person file for each · free-text field | Optional free-text field `external_lecturers` on courses (content model change, §7.2) |
 | D5 | Archive material (UFNO 2009, LFO 2003–06, advertising PDFs, ELI-BG 2007–08) | Archive page with short entries + PDFs · drop | Archive page with one-line entries; keep PDFs < 3 MB |
 | D6 | English coverage | Full translation · minimal EN pages | EN: history, people, labs, research, course list; EN course pages with front matter only (title, lecturers, hours, ECTS) until translated |
@@ -181,15 +181,15 @@ Every file of the mirror was classified against the repository. Everything not l
 
 | What | Size | Status |
 |---|---|---|
-| Personal sites `dreischuh/` (publication list, 98 abstract pages, 123 PDFs), `saltiel/` (CV, publications, teaching, collaborations, 135 PDFs, 1 `.ppt`), `lstoyanov/` (publication list) | 107 pages, 259 files, 195 MB | **Open — D3**: publication lists with DOI links on person pages; needs agreement from Prof. Dreischuh and Assoc. Prof. Stoyanov |
-| `photonics/Lasers/` „Интересно“ (reading list, 6 PDFs) | 21.5 MB | **Open** — rights of the PDFs to be checked |
+| Personal sites `dreischuh/` (publication list, 98 abstract pages, 123 PDFs), `saltiel/` (CV, publications, teaching, collaborations, 135 PDFs, 1 `.ppt`), `lstoyanov/` (publication list) | 107 pages, 259 files, 195 MB | **Next — D3** (consent and rights confirmed) |
+| `photonics/Lasers/` „Интересно“ (reading list, 6 PDFs) | 21.5 MB | **Done** — `education/lasers-reading.md`, PDFs in `static/materials/reading/` (rights confirmed) |
 | `photonics/AV/` (8 clips × 3 formats) and its 9 pages | 374 MB | **Open — D1** (video) |
-| `UFNO2009/` (programme, call for papers, registration, transport) | 5 pages | Reduced to a one-line archive entry (D5); the programme (≈ 8 000 characters) could become an archive subpage if wanted |
-| MSc „Лазерна физика и оптика“ 2003–2006 (`UPMLFO.HTML`, `KONSPEKT 2003.html`, `REFS/LMDK.HTML`, `MS2004.HTML`) | 4 pages | Reduced to a one-line archive entry (D5) |
+| `UFNO2009/` (programme, call for papers, registration, transport) | 5 pages | **Done** — `about/ufno-2009.md` (BG + EN): overview and full programme; registration, fees, venue, visa pages not migrated (2009 logistics) |
+| MSc „Лазерна физика и оптика“ 2003–2006 (`UPMLFO.HTML`, `KONSPEKT 2003.html`, `REFS/LMDK.HTML`, `MS2004.HTML`) | 4 pages | **Done** — `about/msc-laser-physics-optics.md`: description, 2005 curriculum, „Фотонни структури“ syllabus; 2004 fees/admission rules and the entrance-exam syllabus not migrated |
 | Memorial fund pages and PDFs (2005) | 4 files | Excluded: bank accounts, donor list |
 | `ELI-BG/…/Site_Choice_Kickoff_Paris_Feb08.pdf` | 0.8 MB | Excluded: `/Launch` actions (§11.1 rule 8) |
 | `lt1_l-H038.html` | 1 page | Excluded: duplicate of `lt1-H038` |
 | Frames, menus, `LINKS/index.html`, decorative images (flags, banners, `milleniu.gif`, QR code), e-mail images, CSS, Word-export `*_files/` | — | Excluded: replaced by the new theme |
 | Course notes linked from `REFS/LMDK.HTML` (`Programs/Handouts/Zapiski kym LMDK.pdf`, `… OFO_G1_G5.pdf`) | — | Missing from the mirror — ask the author (Х. Стоянов, former member) or drop |
 
-Courses in the legacy English list (`courses-en.html`) **without a syllabus** on the old site, hence without a course page: *Fourier optics and applications* (Бъчваров) and *Optical communications* (BSc, Бъчваров; also in the photonics curriculum as plain text). Lecturer differences between `courses-en.html` and the BG syllabi (the BG syllabi were used): Polarization optics (EN: Димитров, BG: Горунски), Laser spectroscopy (EN: Стоянов, BG: Жекова), Matrix optics (EN: Горунски, BG: Гайдарджиев).
+Courses in the legacy English list (`courses-en.html`) **without a syllabus** on the old site, hence without a course page: *Fourier optics and applications* (Бъчваров) and *Optical communications* (BSc, Бъчваров; also in the photonics curriculum as plain text). Lecturer differences between `courses-en.html` and the BG syllabi — **resolved 2026-11-28 in favour of the BG syllabi**: Polarization optics — Горунски, Laser spectroscopy — Жекова, Matrix optics — Гайдарджиев.

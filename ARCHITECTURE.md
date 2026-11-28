@@ -2,8 +2,8 @@
 
 **Site:** https://quantum.phys.uni-sofia.bg
 **Owner:** Катедра „Квантова електроника“, Физически факултет, СУ „Св. Климент Охридски“
-**Status:** Phase 0 implemented; phase 2 (migration) done for all sections except personal publication pages (D3) and legacy video (D1). Hosting details pending sysadmin answers (§16).
-**Revision:** 8 (see §18)
+**Status:** Phase 0 implemented; phase 2 (migration) done for all sections except personal publication pages (D3, next) and legacy video (D1). Hosting details pending sysadmin answers (§16).
+**Revision:** 9 (see §18)
 
 ---
 
@@ -147,7 +147,7 @@ links:
 weight: 30                         # ordering on the staff page
 active: true                       # false → not shown among the staff cards; link it from the former-staff list
 ```
-Body: biography, selected publications. Publications are listed with DOI links; publisher PDFs are not re-hosted (§10).
+Body: biography, selected publications (DOI links; legacy PDFs may be linked, §10).
 
 Former staff and defended PhDs are **plain lists in `people/_index.md`** (rendered below the staff cards), not person files. Person file names are surnames in Latin (`stoyanov.md`); namesakes get an initial prefix (`v-saltiel.md`, `s-saltiel.md`). A former member gets a person file (`active: false`) only when there is content for it (e.g. a memorial page, a publication list).
 
@@ -209,7 +209,7 @@ With `curriculum_level`, the page renders one table per semester from all course
 
 ### 7.6 Static pages
 
-`about/`: `_index.md`, `history.md`, `in-memoriam-stamenov.md`, `links.md`, `archive.md`; `contact.md` at the top level. Single Markdown pages, editable in Pages CMS as single files.
+`about/`: `_index.md`, `history.md`, `in-memoriam-stamenov.md`, `links.md`, `archive.md` with archive subpages `ufno-2009.md`, `msc-laser-physics-optics.md`; `contact.md` at the top level. `education/lasers-reading.md`: reading list with PDFs in `static/materials/reading/`. Single Markdown pages, editable in Pages CMS as single files.
 
 **Archive** (`about/archive.md`): legacy material that is no longer current (UFNO 2009, MSc programme 2003–2006, advertising leaflets, ELI-BG 2007–08) gets a one-line entry each; attached PDFs are kept only if < 3 MB.
 
@@ -329,7 +329,7 @@ The `extensions` lists are a UI convenience only. **Enforcement happens in CI** 
 | Video | Preferably external links (YouTube / Moodle). Short optimized clips allowed: mp4/webm, ≤ 25 MB |
 | Repository budget | Keep total < 1 GB; GitHub hard limit is 100 MB per file |
 | Naming | lowercase, Latin, hyphens: `matrix-optics-lecture-01.pdf` |
-| Publications | Listed with DOI links. Publisher PDFs of papers are **not** re-hosted (copyright); only files the authors may share (talks, preprints, theses) |
+| Publications | Listed with DOI links where available. Files published on the legacy site (incl. paper PDFs on personal pages) may be re-published: rights and the authors' consent confirmed by the maintainer (Nov 2026). New uploads: only files the authors may share |
 | Not allowed | html, htm, svg, js, php, sh, exe, `.htaccess`, any other type not on the allowlist; symlinks |
 
 If the repository approaches its budget, move old course materials to a yearly archive folder on the faculty server and link to them.
@@ -555,6 +555,7 @@ Email sent to the faculty sysadmin (Nov 2026) proposing the static approach (ins
 
 ## 18. Revision history
 
+- **Rev 9** — Rights to re-publish all legacy files and the authors' consent for the personal pages confirmed (§10; replaces the Rev 4 "no re-hosting" rule for legacy files). D3 scheduled before the CMS configuration: the CMS edits the migrated Markdown, so the order does not matter for editing, and the content is there for the pilot. Lecturers confirmed as in the BG syllabi (Polarization optics — Горунски, Laser spectroscopy — Жекова, Matrix optics — Гайдарджиев). Reading list, UFNO'2009 programme and the MSc 2003–2006 curriculum migrated as pages (§7.6).
 - **Rev 8** — About section and contact migrated (§7.6); history updated to the confirmed staff; memorial fund pages (bank accounts, donor list) and one ELI-BG PDF with `/Launch` actions not migrated. File policy rule 8: PDFs with active content fail the build (§11.1, §13). Phase 2 done except D1/D3.
 - **Rev 7** — Research pages migrated (§7.4, plain pages; lab team as links to person pages). Image render hook for `assets/images` (§10). The legacy fslab team and lab heads are outdated: only current staff are listed; lab heads pending confirmation.
 - **Rev 6** — Education pages migrated (§7.5): programme model with `curriculum_level` (curriculum generated from course front matter) and `curriculum_notes`; the identical BSc blocks for Physics and Engineering Physics merged into one page. Link render hook for site-relative internal links (§11.1). Static pages renumbered §7.6.
