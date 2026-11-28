@@ -2,8 +2,8 @@
 
 **Site:** https://quantum.phys.uni-sofia.bg
 **Owner:** Катедра „Квантова електроника“, Физически факултет, СУ „Св. Климент Охридски“
-**Status:** Phase 0 implemented; phase 2 (migration) in progress — courses and people migrated. Hosting details pending sysadmin answers (§16).
-**Revision:** 5 (see §18)
+**Status:** Phase 0 implemented; phase 2 (migration) in progress — courses, people and education pages migrated. Hosting details pending sysadmin answers (§16).
+**Revision:** 6 (see §18)
 
 ---
 
@@ -197,7 +197,21 @@ people: ["..."]
 image: ""
 ```
 
-### 7.5 Static pages
+### 7.5 Education — `content/<lang>/education/<slug>.md`
+
+One page per programme (BG; EN has an overview only, §8): `photonics-laser-physics`, `bachelor-laser-block` (one page for the identical Physics and Engineering Physics blocks), `master-quantum-electronics-laser-technology`.
+
+```yaml
+title: "Квантова електроника и лазерна техника"
+summary: "Магистърска програма, 3 семестъра"
+weight: 30
+curriculum_level: "master"         # optional: append a curriculum generated from course front matter
+curriculum_notes: "1. ..."         # optional Markdown, rendered below the generated curriculum
+```
+
+With `curriculum_level`, the page renders one table per semester from all courses of that level (title, type, assessment, ECTS, hours, lecturers), so lecturer or ECTS changes made in a course appear in the programme automatically. Bachelor curricula stay as Markdown tables: they mix department courses with faculty-wide courses that have no course page.
+
+### 7.6 Static pages
 
 About, history, education programmes, contact: single Markdown pages, editable in Pages CMS as single files.
 
@@ -346,6 +360,8 @@ Source checks (`sh scripts/check-files.sh`):
 | 8 | Warning only: material file names should be lowercase Latin, digits, hyphens |
 
 Output checks (`sh scripts/check-files.sh --output public`): no symlinks, no server-side/config files, allowlisted types under `/materials`, no file over 25 MB.
+
+Internal links in Markdown are written site-relative (`/courses/matrix-optics/`). The link render hook (`layouts/_markup/render-link.html`) resolves them to the page in the current language, so they work under any `baseURL` (staging subpath, production), and warns at build time about unknown targets; external links get `rel="noopener"`.
 
 Additionally, raw HTML in Markdown is not rendered (`markup.goldmark.renderer.unsafe = false`), so editors cannot inject `<script>`, `<iframe>` or forms through page text.
 
@@ -534,7 +550,7 @@ Email sent to the faculty sysadmin (Nov 2026) proposing the static approach (ins
 |---|---|
 | 0 — Setup | Repo (`SashoG/quantum-site`), Hugo skeleton, CI with file checks, staging preview — **done** (Rev 3) |
 | 1 — Design | Custom responsive theme; home, people, courses, news layouts |
-| 2 — Migration | **In progress** — courses (40 BG + 40 EN) and people (6 + former/PhD lists) done. Mirror of the old site (done), per-file encoding detection (UTF-8 / cp1251 / cp1252 — **not** a blanket `iconv -f cp1251`, see `migration/content-inventory.md` §5), HTML → Markdown with Claude Code, map to content model per `migration/inventory.csv` |
+| 2 — Migration | **In progress** — courses (40 BG + 40 EN), people (6 + former/PhD lists) and education pages done. Mirror of the old site (done), per-file encoding detection (UTF-8 / cp1251 / cp1252 — **not** a blanket `iconv -f cp1251`, see `migration/content-inventory.md` §5), HTML → Markdown with Claude Code, map to content model per `migration/inventory.csv` |
 | 3 — CMS | `.pages.yml`, invite 1–2 pilot lecturers, adjust forms |
 | 4 — Server | Sysadmin answers, vhost fragment applied, deploy script + cron, HTTPS, go-live |
 | 5 — Onboarding | Invite all lecturers, one-page how-to with screenshots; inform department head about Pages CMS data handling |
@@ -542,6 +558,7 @@ Email sent to the faculty sysadmin (Nov 2026) proposing the static approach (ins
 
 ## 18. Revision history
 
+- **Rev 6** — Education pages migrated (§7.5): programme model with `curriculum_level` (curriculum generated from course front matter) and `curriculum_notes`; the identical BSc blocks for Physics and Engineering Physics merged into one page. Link render hook for site-relative internal links (§11.1). Static pages renumbered §7.6.
 - **Rev 5** — Staff confirmed by the maintainer (2026-11-28): head Assoc. Prof. L. Stoyanov; 6 current members; Prof. Dreischuh, Assoc. Prof. Buchvarov and all others are former members — their courses list them in `external_lecturers`. Person model: optional `role`, position value `физик`, `active: false` semantics, file naming with initials for namesakes (§7.1, §9).
 - **Rev 4** — Migration decisions D2–D6 (`migration/content-inventory.md` §7) accepted: former staff and PhD alumni as lists (§7.1), publications by DOI without re-hosting publisher PDFs (§7.1, §10), `external_lecturers` free-text field (§7.2), archive page entries (§7.5), minimum EN coverage with front-matter-only course pages (§8). Course model extended: `level`, `semester`, `hours` (lectures/seminars/labs), `ects` (number), `assessment` (§7.2). Pages CMS sketch checked against current docs: `reference` uses `options.multiple` (not `list`), `rich-text` must set `format: markdown` (§9). Migration scripts kept outside the repository (§6). 40 courses migrated.
 - **Rev 3** — Phase 0 implemented. Repository initially under the maintainer's account `SashoG/quantum-site` (public), transfer to a department organization later (§2, §15). Staging preview on GitHub Pages, `noindex` (§2, §4). Workflow renamed to `build.yml`; no third-party actions, Hugo 0.170.1 downloaded and SHA-256-verified, first-party actions pinned by SHA (§11.2). File policy check extended to `content/`, `assets/images/`, rest of `static/` and to the build output; raw HTML in Markdown disabled (§11.1). Course field `type` renamed to `course_type` (reserved in Hugo, §7.2). SVG removed from the Pages CMS images media (§9). `server-pull.sh` fixed: explicit fetch into `origin/deploy`, deployed-commit state file, `.well-known/` kept on clean (§11.3). Legacy video (≈ 374 MB) not migrated into the repository, decision pending (§10, §16). Phase 2: content inventory added (`migration/`), per-file encoding rule replaces blanket cp1251 conversion (§17).

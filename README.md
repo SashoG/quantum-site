@@ -30,7 +30,12 @@ Design decisions and the security model are in [ARCHITECTURE.md](ARCHITECTURE.md
   Note: `type` is reserved by Hugo (it selects the layout) — use `course_type`.
 - **News** `content/<lang>/news/<yyyy-mm-dd>-<slug>.md` — `title`, `date`, `summary`, `image`.
 
+- **Programme** `content/<lang>/education/<slug>.md` — `title`, `summary`, `weight`, optional `curriculum_level`
+  (bachelor/master: curriculum table generated from course front matter) and `curriculum_notes` (Markdown).
+
 Raw HTML inside Markdown is not rendered (`markup.goldmark.renderer.unsafe = false`).
+Internal links are written site-relative, e.g. `[Матрична оптика](/courses/matrix-optics/)`; the link render hook
+resolves them for the current language and base URL and warns about broken targets.
 
 ## Local preview
 

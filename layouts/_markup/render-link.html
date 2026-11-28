@@ -1,0 +1,24 @@
+{{- /*
+  Link render hook.
+  - Site-internal links written as "/courses/matrix-optics/" resolve to the page's RelPermalink in the
+    current language, so they work under any baseURL (staging subpath, production).
+  - Unknown internal targets produce a build warning.
+  - External links get rel="noopener".
+*/ -}}
+{{- $u := urls.Parse .Destination -}}
+{{- $href := .Destination -}}
+{{- $external := $u.IsAbs -}}
+{{- if and (not $external) (strings.HasPrefix $u.Path "/") -}}
+  {{- $path := strings.TrimSuffix "/" $u.Path -}}
+  {{- with or (site.GetPage $path) (and (eq $path "") site.Home) -}}
+    {{- $href = .RelPermalink -}}
+  {{- else -}}
+    {{- $href = strings.TrimPrefix "/" $u.Path | relURL -}}
+    {{- if not (strings.HasPrefix $u.Path "/materials/") -}}
+      {{- warnf "%s: link target %q not found" $.Page.File.Path .Destination -}}
+    {{- end -}}
+  {{- end -}}
+  {{- with $u.Fragment }}{{ $href = printf "%s#%s" $href . }}{{ end -}}
+{{- end -}}
+<a href="{{ $href }}"{{ with .Title }} title="{{ . }}"{{ end }}{{ if $external }} rel="noopener"{{ end }}>{{ .Text }}</a>
+{{- /* chomp trailing newline */ -}}

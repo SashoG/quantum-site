@@ -1,0 +1,20 @@
+{{ define "main" }}
+<article class="programme">
+  <h1>{{ .Title }}</h1>
+  {{ .Content }}
+  {{- /* Curriculum generated from course front matter (ARCHITECTURE.md §7.2): one table per semester. */}}
+  {{- with .Params.curriculum_level }}
+    {{- $courses := where (where site.RegularPages "Section" "courses") "Params.level" . }}
+    {{- range $sem := slice "I" "II" "III" "IV" "V" "VI" "VII" "VIII" }}
+      {{- with where $courses "Params.semester" $sem }}
+  <h3>{{ $sem }} {{ i18n "semester" | lower }}</h3>
+  {{ partial "curriculum-table.html" . }}
+      {{- end }}
+    {{- end }}
+  {{- end }}
+  {{- with .Params.curriculum_notes }}
+  <h2>{{ i18n "notes" }}</h2>
+  {{ . | markdownify }}
+  {{- end }}
+</article>
+{{ end }}

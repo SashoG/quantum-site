@@ -1,0 +1,25 @@
+{{- /* Usage: partial "curriculum-table.html" <course pages> */ -}}
+<table class="course-table">
+  <thead>
+    <tr>
+      <th scope="col">{{ i18n "course" }}</th>
+      <th scope="col">{{ i18n "course_type" }}</th>
+      <th scope="col">{{ i18n "assessment" }}</th>
+      <th scope="col">ECTS</th>
+      <th scope="col">{{ i18n "hours_short" }}</th>
+      <th scope="col">{{ i18n "lecturers" }}</th>
+    </tr>
+  </thead>
+  <tbody>
+    {{- range sort (sort . "Title") "Params.course_type" }}
+    <tr>
+      <td><a href="{{ .RelPermalink }}">{{ .Title }}</a></td>
+      <td>{{ .Params.course_type }}</td>
+      <td>{{ .Params.assessment }}</td>
+      <td>{{ with .Params.ects }}{{ lang.FormatNumber 1 . }}{{ end }}</td>
+      <td>{{ with .Params.hours }}{{ .lectures | default 0 }} + {{ .seminars | default 0 }} + {{ .labs | default 0 }}{{ end }}</td>
+      <td>{{ partial "course-lecturers.html" . }}</td>
+    </tr>
+    {{- end }}
+  </tbody>
+</table>

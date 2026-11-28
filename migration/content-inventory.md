@@ -28,10 +28,10 @@ Legacy site: frameset (`index.html` = `bul/menu.html` + `bul/home.html`; English
 | Frameset, menus, home frames | ✓ | ✓ | `layouts/` (header, nav); address/e-mail → `contact.md` | drop |
 | `bul/intro.html` / `intro.html` | ✓ | ✓ | `about/history.md` | convert |
 | `bul/staff.html` / `staff.html` | ✓ | ✓ | `people/<slug>.md` (9 current) + `people/_index.md` (former staff, defended PhDs) | convert |
-| `Programs/UPS-2.HTML` | ✓ | | `education/_index.md` | convert |
-| `fotonika.html` | ✓ | | `education/photonics-laser-physics.md` (curriculum per year → tables linking course pages) | convert |
-| `Programs/BS/*/UP-2.HTML` | ✓ | | `education/bachelor-physics-laser-block.md`, `education/bachelor-engineering-physics-qe-block.md` | convert |
-| `Programs/MS/KELT-2.HTML`, `UPMKELT-2.HTML` | ✓ | | `education/master-quantum-electronics-laser-technology.md` | convert (merge) |
+| `Programs/UPS-2.HTML` | ✓ | | `education/_index.md` | **done** |
+| `fotonika.html` | ✓ | | `education/photonics-laser-physics.md` (curriculum per year → tables linking course pages) | **done** |
+| `Programs/BS/*/UP-2.HTML` | ✓ | | `education/bachelor-laser-block.md` (the two plans are identical → one page) | **done** |
+| `Programs/MS/KELT-2.HTML`, `UPMKELT-2.HTML` | ✓ | | `education/master-quantum-electronics-laser-technology.md` | **done** |
 | `photonics/programs/*.html` (26), `Programs/MS/UPRG-2/*.HTML` (15) | ✓ | | `courses/<slug>.md` — 40 courses (§3) | convert |
 | `courses-en.html` | | ✓ | `en/courses/_index.md` + minimal EN course pages | convert |
 | `bul/publications.html` / `publicationsdept.html` | ✓ | ✓ | `research/publications.md` | convert |
@@ -167,7 +167,7 @@ D2–D6 accepted as recommended on 2026-11-27 (ARCHITECTURE.md rev 4). D1 open.
 ## 8. Migration order
 
 1. Scripts in `_tools/migrate/` of the maintainer's project folder — **not** in the repository (the file policy forbids `.py`): decode per §5, strip Word/FrontPage markup, HTML → Markdown, write front matter. Done for courses: `migrate_courses.py <mirror> <repo>` (`--check` = dry run).
-2. ~~Courses (40 BG + 40 EN, §3)~~ **done** → ~~people~~ **done** → education pages → research → about.
+2. ~~Courses (40 BG + 40 EN, §3)~~ **done** → ~~people~~ **done** → ~~education pages~~ **done** (`migrate_education.py`; multimedia → D1, „Интересно“ PDFs → rights check) → research → about.
 3. Materials: the legacy site has almost no course materials (one PDF in `Programs/BS/MISC/`, handouts missing); lecturers upload them via Pages CMS (phase 3).
 4. Images: `fslab/` and `InMemoriam/ks.jpg` → `assets/images/`; gif decorations dropped.
 5. After each step: `hugo` build, `check-files.sh`, review on the staging preview.

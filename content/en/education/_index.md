@@ -1,6 +1,16 @@
 ---
 title: "Education"
-menus:
+menus: 
   main:
     weight: 50
 ---
+
+The department teaches in the following programmes (curricula are available in Bulgarian):
+
+| Level | Programme | Mode |
+|---|---|---|
+| Bachelor | Photonics and Laser Physics | full-time |
+| Bachelor | Physics and Engineering Physics — laser physics block | full-time |
+| Master | Engineering Physics — Quantum Electronics and Laser Technology | full-time and part-time |
+
+Course descriptions: [Courses](/courses/).
