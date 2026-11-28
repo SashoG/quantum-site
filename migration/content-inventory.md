@@ -25,8 +25,8 @@ Legacy site: frameset (`index.html` = `bul/menu.html` + `bul/home.html`; English
 
 | Legacy | BG | EN | New target | Action |
 |---|---|---|---|---|
-| Frameset, menus, home frames | ✓ | ✓ | `layouts/` (header, nav); address/e-mail → `contact.md` | drop |
-| `bul/intro.html` / `intro.html` | ✓ | ✓ | `about/history.md` | convert |
+| Frameset, menus, home frames | ✓ | ✓ | `layouts/` (header, nav); address → `contact.md` | **done** |
+| `bul/intro.html` / `intro.html` | ✓ | ✓ | `about/history.md` (staff sentence updated to the confirmed composition) | **done** |
 | `bul/staff.html` / `staff.html` | ✓ | ✓ | `people/<slug>.md` (9 current) + `people/_index.md` (former staff, defended PhDs) | convert |
 | `Programs/UPS-2.HTML` | ✓ | | `education/_index.md` | **done** |
 | `fotonika.html` | ✓ | | `education/photonics-laser-physics.md` (curriculum per year → tables linking course pages) | **done** |
@@ -40,12 +40,12 @@ Legacy site: frameset (`index.html` = `bul/menu.html` + `bul/home.html`; English
 | `bul/researchlabs.html` / `researchlabs.html` | ✓ | ✓ | `research/_index.md` | **done** |
 | `fslab/` (index, team, projects; BG + EN) | ✓ | ✓ | `research/femtosecond-photonics.md` (one page per language) | **done** |
 | Lab „Нелинейна оптика и твърдотелни лазери“ | | | link to the external `buchvarov.phys.uni-sofia.bg` from `research/_index.md` (no own page) | **done** |
-| `ELI-BG/` (2007–08, 6 PDFs, 7.7 MB) | | ✓ | section in `research/projects.md` or archive (D5) | convert |
-| `bul/links.html` / `links.html` | ✓ | ✓ | `about/links.md` (check external links) | convert |
-| `bul/archive.html` / `archive.html` | ✓ | ✓ | `about/archive.md` | convert |
-| `InMemoriam/` (Stamenov memorial, 18 condolence pages, memorial fund) | | ✓ | `about/in-memoriam-stamenov.md` (one page) | convert |
-| `UFNO2009/` (conference 2009) | | ✓ | `news/2009-09-14-ufno-2009.md` or archive entry (D5) | archive |
-| `Programs/MS/LFO/*` (programme 2003–2006) | ✓ | | archive entry (D5) | archive |
+| `ELI-BG/` (2007–08, 6 PDFs, 7.7 MB) | | ✓ | archive entry + 5 PDFs; `Site_Choice_Kickoff_Paris_Feb08.pdf` excluded (`/Launch` actions) | **done** |
+| `bul/links.html` / `links.html` | ✓ | ✓ | `about/links.md` (external links not checked; note on the page) | **done** |
+| `bul/archive.html` / `archive.html` | ✓ | ✓ | `about/archive.md` + 8 PDFs in `static/materials/archive/` | **done** |
+| `InMemoriam/` (Stamenov memorial, 18 condolence pages, memorial fund) | | ✓ | `about/in-memoriam-stamenov.md` (BG + EN; letters without e-mail headers and contact data; 6 PDF letters); fund pages not migrated (bank accounts, donor list) | **done** |
+| `UFNO2009/` (conference 2009) | | ✓ | one-line archive entry (D5) | **done** |
+| `Programs/MS/LFO/*` (programme 2003–2006) | ✓ | | archive entry + 2 PDFs (D5) | **done** |
 | `photonics/AV/` (8 clips) | ✓ | | multimedia section of the programme page (D1) | pending |
 | `photonics/Lasers/` („Интересно“, 6 PDFs, 21.5 MB) | ✓ | | `education/lasers-reading.md` (check PDF rights, D3) | convert |
 | `dreischuh/` (personal site, 99 pages, 123 PDFs, 144 MB) | | ✓ | `people/dreischuh.md` body (D3) | convert |
@@ -150,7 +150,7 @@ Source HTML: hand-written HTML 4, FrontPage and Word exports (`mso-*` styles, `*
    - Fourier optics and applications (EN, Бъчваров): no BG syllabus; possibly = Оптична обработка на информация.
 3. **Missing from the mirror** (38 links, probably dead on the live site too): 16 pages of the 2003–2006 LFO programme (`Programs/MS/LFO/UPRG/*`), 8 UFNO 2009 sub-pages, 9 `.avi` animations in `dreischuh/`, 3 PDFs in `saltiel/`, 2 handouts in `Programs/Handouts/`, 1 ELI-BG PDF.
 4. **Lab heads** (legacy `researchlabs.html`: Христов, Бъчваров — both former members) and the fslab team (legacy titles outdated): the new pages list no heads and only current staff in the team — confirm.
-5. Contact data on the old home page: address бул. „Джеймс Баучер“ 5, 1164 София; fax; webmaster e-mail — confirm for `contact.md`.
+5. **Contact**: address and fax taken from the old home page; the old webmaster e-mail belonged to a former member and was dropped — confirm the fax number and whether the department wants a general e-mail address.
 
 ## 7. Decisions
 
@@ -168,7 +168,7 @@ D2–D6 accepted as recommended on 2026-11-27 (ARCHITECTURE.md rev 4). D1 open.
 ## 8. Migration order
 
 1. Scripts in `_tools/migrate/` of the maintainer's project folder — **not** in the repository (the file policy forbids `.py`): decode per §5, strip Word/FrontPage markup, HTML → Markdown, write front matter. Done for courses: `migrate_courses.py <mirror> <repo>` (`--check` = dry run).
-2. ~~Courses (40 BG + 40 EN, §3)~~ **done** → ~~people~~ **done** → ~~education pages~~ **done** (`migrate_education.py`; multimedia → D1, „Интересно“ PDFs → rights check) → ~~research~~ **done** (`migrate_research.py`; ELI-BG → archive, D5) → about.
+2. ~~Courses (40 BG + 40 EN, §3)~~ **done** → ~~people~~ **done** → ~~education pages~~ **done** (`migrate_education.py`; multimedia → D1, „Интересно“ PDFs → rights check) → ~~research~~ **done** (`migrate_research.py`) → ~~about~~ **done** (`migrate_about.py`). Remaining: D3 personal publication pages (Dreischuh, S. Saltiel, L. Stoyanov), D1 video, „Интересно“ PDFs.
 3. Materials: the legacy site has almost no course materials (one PDF in `Programs/BS/MISC/`, handouts missing); lecturers upload them via Pages CMS (phase 3).
 4. Images: `fslab/` and `InMemoriam/ks.jpg` → `assets/images/`; gif decorations dropped.
 5. After each step: `hugo` build, `check-files.sh`, review on the staging preview.

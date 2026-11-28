@@ -10,11 +10,21 @@ set -eu
 
 MAX_BYTES=26214400   # 25 MB
 MATERIALS_RE='\.(pdf|zip|docx|pptx|xlsx|mp4|webm|jpe?g|png)$'
+# PDF actions that run code or open other files (name token followed by a PDF delimiter).
+# Best effort: names inside compressed object streams are not visible to grep.
+PDF_ACTIVE_RE='/(JavaScript|JS|Launch|EmbeddedFile|RichMedia|XFA)[][[:space:]/<>()]'
 SERVER_SIDE_RE='(^|/)\.(htaccess|htpasswd)$|\.(php[0-9]*|phtml|phar|cgi|pl|py|rb|sh|shtml|exe|bat|cmd|ps1)$'
 
 fail=0
 
 # report <message> <newline-separated list>
+# pdf_active <newline-separated list of files>
+pdf_active() {
+  printf '%s\n' "$1" | while IFS= read -r f; do
+    [ -n "$f" ] && [ -f "$f" ] && LC_ALL=C grep -aqE "$PDF_ACTIVE_RE" "$f" && printf '%s\n' "$f"
+  done || true
+}
+
 report() {
   if [ -n "$2" ]; then
     echo "ERROR: $1" >&2
@@ -43,6 +53,8 @@ if [ "${1:-}" = "--output" ]; then
       "$(find "$dir/materials" -type f | grep -viE "$MATERIALS_RE" || true)"
   fi
   report "files over 25 MB in build output" "$(find "$dir" -type f -size +25M)"
+  report "PDFs with active content (JavaScript, Launch, embedded files) in build output" \
+    "$(pdf_active "$(find "$dir" -type f -iname '*.pdf')")"
   exit $fail
 fi
 
@@ -81,7 +93,11 @@ report "files over 25 MB" \
        [ -f "$f" ] && [ "$(wc -c < "$f")" -gt "$MAX_BYTES" ] && printf '%s\n' "$f"
      done || true)"
 
-# 8. Naming convention for materials (warning only, does not fail the build)
+# 8. PDFs must not contain active content (re-export with "Print to PDF" if this fails)
+report "PDFs with active content (JavaScript, Launch actions, embedded files) — re-export the file with 'Print to PDF'" \
+  "$(pdf_active "$(printf '%s\n' "$files" | grep -iE '\.pdf$' || true)")"
+
+# 9. Naming convention for materials (warning only, does not fail the build)
 warn "material file names should be lowercase Latin, digits and hyphens (e.g. matrix-optics-lecture-01.pdf)" \
   "$(printf '%s\n' "$files" | grep '^static/materials/' | grep -vE '^static/materials/[a-z0-9-]+/[a-z0-9._-]+$' || true)"
 

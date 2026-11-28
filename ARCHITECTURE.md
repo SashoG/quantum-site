@@ -2,8 +2,8 @@
 
 **Site:** https://quantum.phys.uni-sofia.bg
 **Owner:** Катедра „Квантова електроника“, Физически факултет, СУ „Св. Климент Охридски“
-**Status:** Phase 0 implemented; phase 2 (migration) in progress — courses, people, education and research pages migrated. Hosting details pending sysadmin answers (§16).
-**Revision:** 7 (see §18)
+**Status:** Phase 0 implemented; phase 2 (migration) done for all sections except personal publication pages (D3) and legacy video (D1). Hosting details pending sysadmin answers (§16).
+**Revision:** 8 (see §18)
 
 ---
 
@@ -209,7 +209,7 @@ With `curriculum_level`, the page renders one table per semester from all course
 
 ### 7.6 Static pages
 
-About, history, education programmes, contact: single Markdown pages, editable in Pages CMS as single files.
+`about/`: `_index.md`, `history.md`, `in-memoriam-stamenov.md`, `links.md`, `archive.md`; `contact.md` at the top level. Single Markdown pages, editable in Pages CMS as single files.
 
 **Archive** (`about/archive.md`): legacy material that is no longer current (UFNO 2009, MSc programme 2003–2006, advertising leaflets, ELI-BG 2007–08) gets a one-line entry each; attached PDFs are kept only if < 3 MB.
 
@@ -353,9 +353,10 @@ Source checks (`sh scripts/check-files.sh`):
 | 5 | `content/`: Markdown only (no page-bundle html/svg/js) |
 | 6 | Rest of `static/`: ico, png, jpg, webp, txt, woff2 only |
 | 7 | No file over 25 MB |
-| 8 | Warning only: material file names should be lowercase Latin, digits, hyphens |
+| 8 | PDFs without active content: `/JavaScript`, `/JS`, `/Launch`, `/EmbeddedFile`, `/RichMedia`, `/XFA` (best effort — names inside compressed object streams are not visible); fix: re-export with "Print to PDF" |
+| 9 | Warning only: material file names should be lowercase Latin, digits, hyphens |
 
-Output checks (`sh scripts/check-files.sh --output public`): no symlinks, no server-side/config files, allowlisted types under `/materials`, no file over 25 MB.
+Output checks (`sh scripts/check-files.sh --output public`): no symlinks, no server-side/config files, allowlisted types under `/materials`, no file over 25 MB, no PDFs with active content.
 
 Internal links in Markdown are written site-relative (`/courses/matrix-optics/`). The link render hook (`layouts/_markup/render-link.html`) resolves them to the page in the current language, so they work under any `baseURL` (staging subpath, production), and warns at build time about unknown targets; external links get `rel="noopener"`.
 
@@ -496,7 +497,7 @@ Notes:
 | Server-side code execution (`.php`, `.htaccess`) | Server compromise → other faculty sites | Static-only vhost, `AllowOverride None`, deny script extensions, CI forbids such files |
 | Symlinks exposing server files | Leak of `/etc/...`, other sites' files | `-FollowSymLinks`, `core.symlinks false`, CI rejects symlinks |
 | XSS / phishing via uploaded html/svg | Same-site subdomain: cookie tossing for `.phys.uni-sofia.bg`, CSRF against other faculty apps, fake login pages on a trusted domain | CI extension allowlist, CSP, `sandbox` CSP on `/materials`, `nosniff` |
-| Malware hosting | Safe Browsing blocklisting can affect the whole domain | Allowlist (no executables), size limits, push notifications to maintainers |
+| Malware hosting | Safe Browsing blocklisting can affect the whole domain | Allowlist (no executables), size limits, PDF active-content check (§11.1 rule 8), push notifications to maintainers |
 | Compromised editor account | Defacement / abuse of content | 2FA mandatory on every GitHub account with write access (org-wide requirement after transfer); Pages CMS logins are as strong as the editor's email; Git history = audit trail, revert in seconds |
 | Supply chain in CI | Malicious build output | No third-party actions; first-party actions pinned by SHA; Hugo pinned and SHA-256-verified; build output re-checked |
 | Server-side deploy | Lateral movement | Dedicated Unix user, no access to other docroots, cron not as root, read-only deploy key |
@@ -546,7 +547,7 @@ Email sent to the faculty sysadmin (Nov 2026) proposing the static approach (ins
 |---|---|
 | 0 — Setup | Repo (`SashoG/quantum-site`), Hugo skeleton, CI with file checks, staging preview — **done** (Rev 3) |
 | 1 — Design | Custom responsive theme; home, people, courses, news layouts |
-| 2 — Migration | **In progress** — courses (40 BG + 40 EN), people (6 + former/PhD lists), education and research pages done. Mirror of the old site (done), per-file encoding detection (UTF-8 / cp1251 / cp1252 — **not** a blanket `iconv -f cp1251`, see `migration/content-inventory.md` §5), HTML → Markdown with Claude Code, map to content model per `migration/inventory.csv` |
+| 2 — Migration | **Done** except personal publication pages (D3) and legacy video (D1) — courses (40 BG + 40 EN), people, education, research, about, contact. Mirror of the old site (done), per-file encoding detection (UTF-8 / cp1251 / cp1252 — **not** a blanket `iconv -f cp1251`, see `migration/content-inventory.md` §5), HTML → Markdown with Claude Code, map to content model per `migration/inventory.csv` |
 | 3 — CMS | `.pages.yml`, invite 1–2 pilot lecturers, adjust forms |
 | 4 — Server | Sysadmin answers, vhost fragment applied, deploy script + cron, HTTPS, go-live |
 | 5 — Onboarding | Invite all lecturers, one-page how-to with screenshots; inform department head about Pages CMS data handling |
@@ -554,6 +555,7 @@ Email sent to the faculty sysadmin (Nov 2026) proposing the static approach (ins
 
 ## 18. Revision history
 
+- **Rev 8** — About section and contact migrated (§7.6); history updated to the confirmed staff; memorial fund pages (bank accounts, donor list) and one ELI-BG PDF with `/Launch` actions not migrated. File policy rule 8: PDFs with active content fail the build (§11.1, §13). Phase 2 done except D1/D3.
 - **Rev 7** — Research pages migrated (§7.4, plain pages; lab team as links to person pages). Image render hook for `assets/images` (§10). The legacy fslab team and lab heads are outdated: only current staff are listed; lab heads pending confirmation.
 - **Rev 6** — Education pages migrated (§7.5): programme model with `curriculum_level` (curriculum generated from course front matter) and `curriculum_notes`; the identical BSc blocks for Physics and Engineering Physics merged into one page. Link render hook for site-relative internal links (§11.1). Static pages renumbered §7.6.
 - **Rev 5** — Staff confirmed by the maintainer (2026-11-28): head Assoc. Prof. L. Stoyanov; 6 current members; Prof. Dreischuh, Assoc. Prof. Buchvarov and all others are former members — their courses list them in `external_lecturers`. Person model: optional `role`, position value `физик`, `active: false` semantics, file naming with initials for namesakes (§7.1, §9).
