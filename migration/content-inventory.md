@@ -48,9 +48,9 @@ Legacy site: frameset (`index.html` = `bul/menu.html` + `bul/home.html`; English
 | `Programs/MS/LFO/*` (programme 2003–2006) | ✓ | | archive entry + 2 PDFs (D5) | **done** |
 | `photonics/AV/` (8 clips) | ✓ | | multimedia section of the programme page (D1) | pending |
 | `photonics/Lasers/` („Интересно“, 6 PDFs, 21.5 MB) | ✓ | | `education/lasers-reading.md` (check PDF rights, D3) | convert |
-| `dreischuh/` (personal site, 99 pages, 123 PDFs, 144 MB) | | ✓ | `people/dreischuh.md` body (D3) | convert |
-| `saltiel/` (personal site, 7 pages, 135 PDFs, 50 MB) | | ✓ | `people/s-saltiel.md`, `active: false` (D3) | convert |
-| `lstoyanov/` (publication list) | | ✓ | `people/stoyanov.md` body | convert |
+| `dreischuh/` (personal site, 99 pages, 123 PDFs, 144 MB) | | ✓ | `people/dreischuh.md`, `active: false` (D3) — **done** | convert |
+| `saltiel/` (personal site, 7 pages, 135 PDFs, 50 MB) | | ✓ | `people/s-saltiel.md`, `active: false` (D3) — **done** | convert |
+| `lstoyanov/` (publication list) | | ✓ | `people/stoyanov.md` body — **done** | convert |
 
 ## 3. Courses (40)
 
@@ -162,7 +162,7 @@ D2–D6 accepted as recommended on 2026-11-27 (ARCHITECTURE.md rev 4). D1 open.
 |---|---|---|---|
 | D1 (open) | Legacy video (8 clips, 374 MB in 3 formats) | YouTube channel (separate task) · archive on the faculty server (§16 #4) · mp4 in the repo (2 clips exceed 25 MB, need re-encoding) | Wait for the YouTube decision; keep only mp4 (all current browsers play it); 2 clips (`stoyan2`, `stoyan3`) are not linked anywhere |
 | D2 | Former staff (29) and defended PhDs (47) | Lists in `people/_index.md` · one person file each (`active: false`) | Lists; person files only where there is content (Saltiel, Stamenov) |
-| D3 | Personal sites and 258 paper PDFs (194 MB) | Re-host PDFs · link by DOI · keep the publication lists only | **Revised 2026-11-28**: rights and consent confirmed → publication lists on person pages, legacy PDFs re-published. Migrated before the CMS configuration |
+| D3 | Personal sites and 258 paper PDFs (194 MB) | Re-host PDFs · link by DOI · keep the publication lists only | **Revised 2026-11-28**: rights and consent confirmed → publication lists on person pages, legacy PDFs re-published. Migrated before the CMS configuration — **done** (Rev 10) |
 | D4 | Course lecturers outside the department | Person file for each · free-text field | Optional free-text field `external_lecturers` on courses (content model change, §7.2) |
 | D5 | Archive material (UFNO 2009, LFO 2003–06, advertising PDFs, ELI-BG 2007–08) | Archive page with short entries + PDFs · drop | Archive page with one-line entries; keep PDFs < 3 MB |
 | D6 | English coverage | Full translation · minimal EN pages | EN: history, people, labs, research, course list; EN course pages with front matter only (title, lecturers, hours, ECTS) until translated |
@@ -170,7 +170,7 @@ D2–D6 accepted as recommended on 2026-11-27 (ARCHITECTURE.md rev 4). D1 open.
 ## 8. Migration order
 
 1. Scripts in `_tools/migrate/` of the maintainer's project folder — **not** in the repository (the file policy forbids `.py`): decode per §5, strip Word/FrontPage markup, HTML → Markdown, write front matter. Done for courses: `migrate_courses.py <mirror> <repo>` (`--check` = dry run).
-2. ~~Courses (40 BG + 40 EN, §3)~~ **done** → ~~people~~ **done** → ~~education pages~~ **done** (`migrate_education.py`; multimedia → D1, „Интересно“ PDFs → rights check) → ~~research~~ **done** (`migrate_research.py`) → ~~about~~ **done** (`migrate_about.py`). Remaining: D3 personal publication pages (Dreischuh, S. Saltiel, L. Stoyanov), D1 video, „Интересно“ PDFs.
+2. ~~Courses (40 BG + 40 EN, §3)~~ **done** → ~~people~~ **done** → ~~education pages~~ **done** (`migrate_education.py`; multimedia → D1, „Интересно“ PDFs → rights check) → ~~research~~ **done** (`migrate_research.py`) → ~~about~~ **done** (`migrate_about.py`). → ~~D3 personal publication pages~~ **done** (`migrate_personal.py`; PDFs copied by `copy-personal-pdfs.bat`, sanitized PDFs and the converted `.ppt` committed directly). Remaining: D1 video.
 3. Materials: the legacy site has almost no course materials (one PDF in `Programs/BS/MISC/`, handouts missing); lecturers upload them via Pages CMS (phase 3).
 4. Images: `fslab/` and `InMemoriam/ks.jpg` → `assets/images/`; gif decorations dropped.
 5. After each step: `hugo` build, `check-files.sh`, review on the staging preview.
@@ -181,13 +181,13 @@ Every file of the mirror was classified against the repository. Everything not l
 
 | What | Size | Status |
 |---|---|---|
-| Personal sites `dreischuh/` (publication list, 98 abstract pages, 123 PDFs), `saltiel/` (CV, publications, teaching, collaborations, 135 PDFs, 1 `.ppt`), `lstoyanov/` (publication list) | 107 pages, 259 files, 195 MB | **Next — D3** (consent and rights confirmed) |
+| Personal sites `dreischuh/` (publication list, 98 abstract pages, 123 PDFs), `saltiel/` (CV, publications, teaching, collaborations, 135 PDFs, 1 `.ppt`), `lstoyanov/` (publication list) | 107 pages, 259 files, 195 MB | **Done — D3**: `people/dreischuh.md`, `people/s-saltiel.md` (BG + EN, content in English), publications on `people/stoyanov.md`; all 259 files in `static/materials/{dreischuh,s-saltiel}/` (lowercase names), `SaltielNATO_02.ppt` → PDF. 10 PDFs sanitized (`/Launch` buttons in A42, embedded Springer `.joboptions` in 8 APB/Acton papers, rule-8 false positive in A44). Not migrated: 98 abstract pages (abstracts are in the PDFs), 9 `.avi` (D1), Салтиел's personal data (date of birth, nationality, marital status), contact block and footer; 7 links to files missing from the old site (`Ben+Saltiel+JOSAB+591.pdf`, `Robert+ApplPhysLett_89_2006.pdf`, `OE+BFJohnston_Erratum.pdf`, `FailacheJKoP.pdf`, `DutierJPhys2004.pdf`, `Horacio-COLOQ6_2000.pdf`, `kivshar99OL.pdf`) |
 | `photonics/Lasers/` „Интересно“ (reading list, 6 PDFs) | 21.5 MB | **Done** — `education/lasers-reading.md`, PDFs in `static/materials/reading/` (rights confirmed) |
 | `photonics/AV/` (8 clips × 3 formats) and its 9 pages | 374 MB | **Open — D1** (video) |
 | `UFNO2009/` (programme, call for papers, registration, transport) | 5 pages | **Done** — `about/ufno-2009.md` (BG + EN): overview and full programme; registration, fees, venue, visa pages not migrated (2009 logistics) |
 | MSc „Лазерна физика и оптика“ 2003–2006 (`UPMLFO.HTML`, `KONSPEKT 2003.html`, `REFS/LMDK.HTML`, `MS2004.HTML`) | 4 pages | **Done** — `about/msc-laser-physics-optics.md`: description, 2005 curriculum, „Фотонни структури“ syllabus; 2004 fees/admission rules and the entrance-exam syllabus not migrated |
 | Memorial fund pages and PDFs (2005) | 4 files | Excluded: bank accounts, donor list |
-| `ELI-BG/…/Site_Choice_Kickoff_Paris_Feb08.pdf` | 0.8 MB | Excluded: `/Launch` actions (§11.1 rule 8) |
+| `ELI-BG/…/Site_Choice_Kickoff_Paris_Feb08.pdf` | 0.8 MB | Excluded: `/Launch` actions (§11.1 rule 8). Can now be sanitized like the D3 PDFs (Rev 10) and added to the archive page |
 | `lt1_l-H038.html` | 1 page | Excluded: duplicate of `lt1-H038` |
 | Frames, menus, `LINKS/index.html`, decorative images (flags, banners, `milleniu.gif`, QR code), e-mail images, CSS, Word-export `*_files/` | — | Excluded: replaced by the new theme |
 | Course notes linked from `REFS/LMDK.HTML` (`Programs/Handouts/Zapiski kym LMDK.pdf`, `… OFO_G1_G5.pdf`) | — | Missing from the mirror — ask the author (Х. Стоянов, former member) or drop |

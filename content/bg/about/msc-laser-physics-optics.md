@@ -62,19 +62,18 @@ weight: 70
 8. Двумерни и тримерни линейни фотонни структури. Видове. Приложения. Дефекти в линейните фотонни струтури.
 9. Едномерни нелинейни фотонни структури – решетки за квазифазов синхронизъм (QPM решетки). Математично описание. Основни параметри Методи за получаване.
 10. Двумерни нелинейни фотонни кристали (2DNPC) - кристали с двумерно периодично изменение на квадратичната нелинейна възприемчивост. Обратна решетка. Условие за синхронизъм за генерация на втора хармонична. Възможност за двоен синхронизъм в 2DNPC.
-11. А. Ярив, П, Юх, “Оптические волни в кристалах”, Издателство “МИР”, 1987. Глава 6. [pdf 2.0M]
-12. P. Yeh, A. Yariv, and Chi-Shain Hong, ‘‘Electromagnetic propagation in periodic stratified media. I. General theory,’’ J. Opt. Soc. Am. 67, 423–438 (1976).
-13. B. E. Nelson et al. “Use of a dielectric stack as a one-dimensional photonic crystal for wavelength demultiplexing by beam shifting”. Optics Letters, vol. 25, pp. 1502-1504 (2000). [pdf].
-14. John Lekner, “Light in periodically stratified media”, J. Opt. Soc. Am. B 11, 2892-2899 (1994). [pdf].
-15. M. M. Fejer, G. A. Magel, D. H. Jundt, and R. L. Byer, “Quasi-phasematched second-harmonic generation: Tuning and tolerances,” IEEE J. Quantum Electron., vol. 28, pp. 2631–2654, Nov. 1992. – Part I. [pdf].
-16. V. Berger, “Nonlinear Photonic Crystals”, Phys. Rev. Lett. 81, 4136 (1998). [pdf]
-17. S. Saltiel, Yuri S. Kivshar, "Phase Matching in chi(2) Nonlinear Photoncs Crystals", Optics Letters, vol. 25, pp. 1204-1206 (2000). [pdf].
-18. Solomon M. Saltiel, and Yuri S. Kivshar, "Phase-matching for nonlinear optical parametric processes with multistep-cascading", Bulg. J. Phys., vol. 27 (No1), pp. 57-64 (2000). [pdf].
-19. M. H. Chou, K. R. Parameswaran, M. M. Fejer, and I. Brener. “Multiple-channel wavelength conversion by use of engineered quasi-phase-matching structures in LiNbO3 waveguides”, Opt. Lett. **24** , pp. 1157-1159 (1999). [pdf].
-20. O. Bang, C. B. Clausen, P. L. Christiansen, and L. Torner. “Engineering competing nonlinearities”, Opt. Lett. **24,** pp.1413-1415 (1999). [pdf].
-21. Srivatsan Balasubramanian, “Photonic Band Gap Crystals” Power Point Presentation [ppt 1.1M], [pdf 2.6M]
-22. S. Saltiel “CASCADED NONLINEAR OPTICAL PROCESSES” Part III. Power Point presentation at NATO ASI "Ultrafast Photonics" 1-14 September 2002, University St. Andrews, Scotland, [ppt 0.9M]
 
 ### Литература
 
-
+- А. Ярив, П, Юх, “Оптические волни в кристалах”, Издателство “МИР”, 1987. Глава 6.
+- P. Yeh, A. Yariv, and Chi-Shain Hong, ‘‘Electromagnetic propagation in periodic stratified media. I. General theory,’’ J. Opt. Soc. Am. 67, 423–438 (1976).
+- B. E. Nelson et al. “Use of a dielectric stack as a one-dimensional photonic crystal for wavelength demultiplexing by beam shifting”. Optics Letters, vol. 25, pp. 1502-1504 (2000).
+- John Lekner, “Light in periodically stratified media”, J. Opt. Soc. Am. B 11, 2892-2899 (1994).
+- M. M. Fejer, G. A. Magel, D. H. Jundt, and R. L. Byer, “Quasi-phasematched second-harmonic generation: Tuning and tolerances,” IEEE J. Quantum Electron., vol. 28, pp. 2631–2654, Nov. 1992. – Part I.
+- V. Berger, “Nonlinear Photonic Crystals”, Phys. Rev. Lett. 81, 4136 (1998).
+- S. Saltiel, Yuri S. Kivshar, "Phase Matching in chi(2) Nonlinear Photoncs Crystals", Optics Letters, vol. 25, pp. 1204-1206 (2000). [PDF](/materials/s-saltiel/saltiel2000ol.pdf)
+- Solomon M. Saltiel, and Yuri S. Kivshar, "Phase-matching for nonlinear optical parametric processes with multistep-cascading", Bulg. J. Phys., vol. 27 (No1), pp. 57-64 (2000). [PDF](/materials/s-saltiel/saltiel01bjp.pdf)
+- M. H. Chou, K. R. Parameswaran, M. M. Fejer, and I. Brener. “Multiple-channel wavelength conversion by use of engineered quasi-phase-matching structures in LiNbO3 waveguides”, Opt. Lett. **24** , pp. 1157-1159 (1999).
+- O. Bang, C. B. Clausen, P. L. Christiansen, and L. Torner. “Engineering competing nonlinearities”, Opt. Lett. **24,** pp.1413-1415 (1999).
+- Srivatsan Balasubramanian, “Photonic Band Gap Crystals” Power Point Presentation
+- S. Saltiel “CASCADED NONLINEAR OPTICAL PROCESSES” Part III. Power Point presentation at NATO ASI "Ultrafast Photonics" 1-14 September 2002, University St. Andrews, Scotland [PDF](/materials/s-saltiel/saltielnato-02.pdf)

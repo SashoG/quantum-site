@@ -8,11 +8,11 @@ menus:
 ## Former members
 
 - Assoc. Prof. Konstantin Stamenov
-- Acad. Prof. Alexander Dreischuh, Dr. Sci.
+- [Acad. Prof. Alexander Dreischuh, Dr. Sci.](/people/dreischuh/)
 - Prof. Dr. Sci. Georgi Georgiev
 - Prof. Dr. Sci. Ivan Christov
 - Prof. Dr. Sci. Ivan Tomov
-- Prof. Dr. Sci. Solomon Saltiel
+- [Prof. Dr. Sci. Solomon Saltiel](/people/s-saltiel/)
 - Prof. Dr. Sci. Stoyan Dinev
 - Assoc. Prof. Dr. Christian Stoyanov
 - Assoc. Prof. Dr. Ivan Buchvarov

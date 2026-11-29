@@ -2,8 +2,8 @@
 
 **Site:** https://quantum.phys.uni-sofia.bg
 **Owner:** Катедра „Квантова електроника“, Физически факултет, СУ „Св. Климент Охридски“
-**Status:** Phase 0 implemented; phase 2 (migration) done for all sections except personal publication pages (D3, next) and legacy video (D1). Hosting details pending sysadmin answers (§16).
-**Revision:** 9 (see §18)
+**Status:** Phase 0 implemented; phase 2 (migration) done, incl. the personal publication pages (D3); legacy video (D1) not migrated. Hosting details pending sysadmin answers (§16).
+**Revision:** 10 (see §18)
 
 ---
 
@@ -327,10 +327,12 @@ The `extensions` lists are a UI convenience only. **Enforcement happens in CI** 
 | Lecture materials | PDF preferred, ≤ 20 MB per file, in `static/materials/<person-slug>/` |
 | Images | In `assets/images/`, referenced as `/images/<path>`; the image render hook (`layouts/_markup/render-image.html`) converts them to WebP, max 1200 px wide, with width/height and lazy loading. Originals ≤ 5 MB; originals are never published |
 | Video | Preferably external links (YouTube / Moodle). Short optimized clips allowed: mp4/webm, ≤ 25 MB |
-| Repository budget | Keep total < 1 GB; GitHub hard limit is 100 MB per file |
+| Repository budget | Keep total < 1 GB; GitHub hard limit is 100 MB per file. Current size of the built site ≈ 220 MB, of which ≈ 190 MB are the legacy paper PDFs on the personal pages (Rev 10) |
 | Naming | lowercase, Latin, hyphens: `matrix-optics-lecture-01.pdf` |
 | Publications | Listed with DOI links where available. Files published on the legacy site (incl. paper PDFs on personal pages) may be re-published: rights and the authors' consent confirmed by the maintainer (Nov 2026). New uploads: only files the authors may share |
 | Not allowed | html, htm, svg, js, php, sh, exe, `.htaccess`, any other type not on the allowlist; symlinks |
+
+**Legacy PDFs with active content** are sanitized before they are committed, never exempted from rule 8 (§11.1): Launch / JavaScript link actions are removed, embedded attachments (e.g. publishers' Acrobat `.joboptions`) are dropped, and the file is rewritten with `qpdf --object-streams=generate --recompress-flate`. Page content is unchanged. The same rewrite clears a rule-8 false positive (a name-like byte sequence inside compressed data). Rev 10: 10 of 259 personal-page files.
 
 If the repository approaches its budget, move old course materials to a yearly archive folder on the faculty server and link to them.
 
@@ -353,7 +355,7 @@ Source checks (`sh scripts/check-files.sh`):
 | 5 | `content/`: Markdown only (no page-bundle html/svg/js) |
 | 6 | Rest of `static/`: ico, png, jpg, webp, txt, woff2 only |
 | 7 | No file over 25 MB |
-| 8 | PDFs without active content: `/JavaScript`, `/JS`, `/Launch`, `/EmbeddedFile`, `/RichMedia`, `/XFA` (best effort — names inside compressed object streams are not visible); fix: re-export with "Print to PDF" |
+| 8 | PDFs without active content: `/JavaScript`, `/JS`, `/Launch`, `/EmbeddedFile`, `/RichMedia`, `/XFA` (best effort — names inside compressed object streams are not visible); fix: re-export with "Print to PDF" or sanitize (§10). No per-file exceptions |
 | 9 | Warning only: material file names should be lowercase Latin, digits, hyphens |
 
 Output checks (`sh scripts/check-files.sh --output public`): no symlinks, no server-side/config files, allowlisted types under `/materials`, no file over 25 MB, no PDFs with active content.
@@ -537,7 +539,7 @@ Email sent to the faculty sysadmin (Nov 2026) proposing the static approach (ins
 | 1 | Docroot path and Unix user; SSH access for initial setup | Pending |
 | 2 | Outbound HTTPS from the server to github.com | Pending — if no, use push model (§11.3, option 3) |
 | 3 | Cron for the site user (`git pull` at fixed interval) | Pending — if no, system cron entry by sysadmin (§11.3, option 2) |
-| 4 | Disk quota, file size limits (PDFs; short optimized video; possible archive of ≈ 374 MB legacy video, §10) | Pending |
+| 4 | Disk quota, file size limits (PDFs; short optimized video; possible archive of ≈ 374 MB legacy video, §10). Needed now: ≈ 220 MB docroot + ≈ 220 MB git object store (`/srv/quantum-site.git`), growing with new materials | Pending |
 | 5 | Caching + security headers in vhost, `AllowOverride None` | Proposed — send §12 fragment |
 | — | HTTPS certificate for `quantum.phys.uni-sofia.bg` | Assumed handled by the faculty as a subdomain of `phys.uni-sofia.bg`; confirm renewal process |
 
@@ -547,7 +549,7 @@ Email sent to the faculty sysadmin (Nov 2026) proposing the static approach (ins
 |---|---|
 | 0 — Setup | Repo (`SashoG/quantum-site`), Hugo skeleton, CI with file checks, staging preview — **done** (Rev 3) |
 | 1 — Design | Custom responsive theme; home, people, courses, news layouts |
-| 2 — Migration | **Done** except personal publication pages (D3) and legacy video (D1) — courses (40 BG + 40 EN), people, education, research, about, contact. Mirror of the old site (done), per-file encoding detection (UTF-8 / cp1251 / cp1252 — **not** a blanket `iconv -f cp1251`, see `migration/content-inventory.md` §5), HTML → Markdown with Claude Code, map to content model per `migration/inventory.csv` |
+| 2 — Migration | **Done** except legacy video (D1) — personal publication pages (D3: Драйшу, С. Салтиел, Л. Стоянов), courses (40 BG + 40 EN), people, education, research, about, contact. Mirror of the old site (done), per-file encoding detection (UTF-8 / cp1251 / cp1252 — **not** a blanket `iconv -f cp1251`, see `migration/content-inventory.md` §5), HTML → Markdown with Claude Code, map to content model per `migration/inventory.csv` |
 | 3 — CMS | `.pages.yml`, invite 1–2 pilot lecturers, adjust forms |
 | 4 — Server | Sysadmin answers, vhost fragment applied, deploy script + cron, HTTPS, go-live |
 | 5 — Onboarding | Invite all lecturers, one-page how-to with screenshots; inform department head about Pages CMS data handling |
@@ -555,6 +557,7 @@ Email sent to the faculty sysadmin (Nov 2026) proposing the static approach (ins
 
 ## 18. Revision history
 
+- **Rev 10** — D3 done: person pages for former members Драйшу and С. Салтиел (`active: false`, linked from the former-staff list, §7.1) with their publication lists and 259 legacy files (258 PDFs + one `.ppt` converted to PDF with LibreOffice); publication list added to Стоянов's page. Not migrated: Драйшу's 98 abstract pages (the abstracts are in the PDFs) and .avi animations (D1), Салтиел's contact block and links to files the legacy site no longer had. Legacy PDFs with active content sanitized, no exceptions to rule 8 (§10, §11.1). Repository/site size ≈ 220 MB; disk need added to §16 #4.
 - **Rev 9** — Rights to re-publish all legacy files and the authors' consent for the personal pages confirmed (§10; replaces the Rev 4 "no re-hosting" rule for legacy files). D3 scheduled before the CMS configuration: the CMS edits the migrated Markdown, so the order does not matter for editing, and the content is there for the pilot. Lecturers confirmed as in the BG syllabi (Polarization optics — Горунски, Laser spectroscopy — Жекова, Matrix optics — Гайдарджиев). Reading list, UFNO'2009 programme and the MSc 2003–2006 curriculum migrated as pages (§7.6).
 - **Rev 8** — About section and contact migrated (§7.6); history updated to the confirmed staff; memorial fund pages (bank accounts, donor list) and one ELI-BG PDF with `/Launch` actions not migrated. File policy rule 8: PDFs with active content fail the build (§11.1, §13). Phase 2 done except D1/D3.
 - **Rev 7** — Research pages migrated (§7.4, plain pages; lab team as links to person pages). Image render hook for `assets/images` (§10). The legacy fslab team and lab heads are outdated: only current staff are listed; lab heads pending confirmation.

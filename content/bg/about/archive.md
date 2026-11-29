@@ -20,4 +20,4 @@ weight: 50
 ## In Memoriam
 
 - [доц. Константин Стаменов (1925–2003)](/about/in-memoriam-stamenov/)
-- проф. Соломон Салтиел
+- [проф. Соломон Салтиел](/people/s-saltiel/)

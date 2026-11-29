@@ -14,4 +14,4 @@ Material from past years. Some external links in it may no longer work.
 ## In Memoriam
 
 - [Assoc. Prof. Konstantin Stamenov (1925–2003)](/about/in-memoriam-stamenov/)
-- Prof. Solomon Saltiel
+- [Prof. Solomon Saltiel](/people/s-saltiel/)

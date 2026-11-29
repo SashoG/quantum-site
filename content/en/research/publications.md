@@ -20,4 +20,4 @@ weight: 20
 
 ## Research papers
 
-Publications of the staff are listed on their [profiles](/people/). Publication lists of former members will be added to their pages.
+Publications of the staff are listed on their [profiles](/people/). Publication lists of former members: [Acad. Prof. A. Dreischuh](/people/dreischuh/), [Prof. S. Saltiel](/people/s-saltiel/).
