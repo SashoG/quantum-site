@@ -44,12 +44,7 @@ a:hover { color: #6df0a8; }
 .seal img { width: 48px; height: 48px; display: block; }
 .seal { padding-right: var(--s2); border-right: 1px solid var(--line); }
 .brand { flex-direction: row; align-items: center; gap: 0.75rem; }
-.mark {
-  flex: none; width: 34px; height: 34px; border-radius: 50%;
-  background: conic-gradient(from 0deg, var(--green), var(--cyan), var(--amber), var(--green));
-  -webkit-mask: radial-gradient(circle, transparent 46%, #000 47.5%);
-          mask: radial-gradient(circle, transparent 46%, #000 47.5%);
-}
+.mark { flex: none; width: 60px; height: 30px; display: block; }
 .brand-text { display: flex; flex-direction: column; }
 .brand-title { font-size: 1.5rem; color: var(--white); line-height: 1; }
 .brand-sub { color: var(--muted); margin-top: 0.2rem; }
@@ -170,7 +165,7 @@ main.container > article.course { max-width: none; }
 .site-footer strong { color: var(--white); }
 .footer-seal img { width: 80px; height: 80px; margin-bottom: var(--s2); opacity: 0.9; }
 
-@media (forced-colors: active) { .mark { forced-color-adjust: none; } }
+
 
 @media (min-width: 52.01rem) {
   .site-nav { font-size: 1rem; }

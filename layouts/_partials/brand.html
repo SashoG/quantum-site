@@ -1,4 +1,4 @@
-{{- /* Header brand: faculty seal + department mark (optical vortex: doughnut whose colour turns through 2π) + name. */}}
+{{- /* Header brand: faculty seal + department mark (femtosecond pulse) + name. */}}
 <div class="brand-group">
   {{- with resources.Get "images/brand/faculty-seal-white.png" }}
   {{- $seal := .Resize "96x webp q90" }}
@@ -7,7 +7,7 @@
   </a>
   {{- end }}
   <a class="brand" href="{{ site.Home.RelPermalink }}">
-    <span class="mark" aria-hidden="true"></span>
+    {{ partial "logo-mark.html" . }}
     <span class="brand-text">
       <span class="brand-title">{{ site.Params.short_title | default site.Title }}</span>
       <span class="brand-sub">{{ site.Params.brand_sub }}</span>
