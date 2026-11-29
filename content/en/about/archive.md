@@ -1,6 +1,7 @@
 ---
 title: "Archive"
 weight: 50
+summary: "Former programmes, conferences and projects."
 ---
 
 Material from past years. Some external links in it may no longer work.

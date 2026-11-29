@@ -1,0 +1,7 @@
+{{- /* Page header for inner pages: parent section, title, optional lead (front matter `summary`). */}}
+<header class="page-head">
+  {{- with .Parent }}{{ if not .IsHome }}<a class="crumb" href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}{{ end }}
+  <h1>{{ .Title }}</h1>
+  {{- with .Params.summary }}<p class="lead">{{ . }}</p>{{ end }}
+  {{- with .Params.subtitle }}<p class="lead">{{ . }}</p>{{ end }}
+</header>

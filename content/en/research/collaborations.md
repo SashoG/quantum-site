@@ -1,6 +1,7 @@
 ---
 title: "International collaboration"
 weight: 40
+summary: "Universities and institutes we have worked with."
 ---
 
 - [Friedrich-Schiller-University, Institute of Optics and Quantum Electronics, Jena, Germany](https://www.physik.uni-jena.de/en/60/institute-for-optics-and-quantum-electronics/)

@@ -1,7 +1,7 @@
 {{ define "main" }}
 <article>
-  <h1>{{ .Title }}</h1>
-  <p class="muted">{{ partial "date.html" .Date }}</p>
-  {{ .Content }}
+  {{ partial "page-head.html" . }}
+  <p class="meta-line">{{ partial "date.html" .Date }}</p>
+  <div class="prose">{{ .Content }}</div>
 </article>
 {{ end }}

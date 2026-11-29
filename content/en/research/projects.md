@@ -1,6 +1,7 @@
 ---
 title: "Completed projects"
 weight: 30
+summary: "Research and education projects of the department."
 ---
 
 - 1998-2000 "Development and contraction of nanosecond laser system for T-jump apparatus" funded by TEMPUS Project of the Laboratory of Thermodynamics and Physicochemical Hydrodynamics, Chemical Department, Sofia University. Coordinator: Prof. Ivan Buchvarov

@@ -1,6 +1,6 @@
 {{ define "main" }}
 <article class="course">
-  <h1>{{ .Title }}</h1>
+  {{ partial "page-head.html" . }}
   <div class="course-body">
   <dl class="meta course-facts">
     {{- if or .Params.lecturers .Params.external_lecturers }}

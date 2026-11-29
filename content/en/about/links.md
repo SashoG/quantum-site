@@ -1,6 +1,7 @@
 ---
 title: "Useful links"
 weight: 40
+summary: "External sites on lasers, optics and physics."
 ---
 
 *External links were carried over from the old site; some may no longer work.*

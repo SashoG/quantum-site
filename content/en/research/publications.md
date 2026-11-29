@@ -1,6 +1,7 @@
 ---
 title: "Publications"
 weight: 20
+summary: "Textbooks and monographs. Research papers are on the staff members' pages."
 ---
 
 ## Textbooks and monographs

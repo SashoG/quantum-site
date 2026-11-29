@@ -1,13 +1,17 @@
 {{ define "main" }}
 {{- $slug := .File.ContentBaseName }}
 <article class="person">
-  <header class="person-header">
-    {{- partial "person-photo.html" (dict "page" . "width" 240) }}
-    <div>
-      <h1>{{ .Title }}</h1>
-      {{ with .Params.role }}<p class="role">{{ . }}</p>{{ end }}
-      {{ with .Params.position }}<p class="muted">{{ . }}</p>{{ end }}
+  <header class="page-head">
+    {{- with .Parent }}<a class="crumb" href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}
+    <h1>{{ .Title }}</h1>
+    {{- with .Params.role }}<p class="lead role">{{ . }}</p>{{ end }}
+  </header>
+
+  <div class="person-body">
+    <aside class="person-card-aside">
+      {{- partial "person-photo.html" (dict "page" . "width" 240) }}
       <dl class="contact">
+        {{ with .Params.position }}<dt>{{ i18n "position" }}</dt><dd>{{ . }}</dd>{{ end }}
         {{ with .Params.email }}<dt>{{ i18n "email" }}</dt><dd><a href="mailto:{{ . }}">{{ . }}</a></dd>{{ end }}
         {{ with .Params.office }}<dt>{{ i18n "office" }}</dt><dd>{{ . }}</dd>{{ end }}
         {{ with .Params.phone }}<dt>{{ i18n "phone" }}</dt><dd>{{ . }}</dd>{{ end }}
@@ -18,29 +22,31 @@
         {{ with .orcid }}<li><a href="{{ . }}" rel="noopener">ORCID</a></li>{{ end }}
       </ul>
       {{- end }}
+    </aside>
+
+    <div class="prose">
+      {{- with .Params.research_interests }}
+      <h2>{{ i18n "research_interests" }}</h2>
+      <ul class="chips">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>
+      {{- end }}
+
+      {{- /* Lecturer's personal space: every course that lists this person. */}}
+      {{- $courses := slice }}
+      {{- range where site.RegularPages "Section" "courses" }}
+        {{- $c := . }}
+        {{- range .Params.lecturers }}{{ if eq (path.BaseName .) $slug }}{{ $courses = $courses | append $c }}{{ end }}{{ end }}
+      {{- end }}
+      {{- with $courses }}
+      <h2>{{ i18n "courses" }}</h2>
+      <ul class="link-list">
+        {{- range .ByTitle }}
+        <li><a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ with .Params.semester }} <span class="badge">{{ . }} {{ i18n "semester" | lower }}</span>{{ end }}</li>
+        {{- end }}
+      </ul>
+      {{- end }}
+
+      {{ .Content }}
     </div>
-  </header>
-
-  {{- with .Params.research_interests }}
-  <h2>{{ i18n "research_interests" }}</h2>
-  <ul class="inline-list tags">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>
-  {{- end }}
-
-  {{ .Content }}
-
-  {{- /* Lecturer's personal space: every course that lists this person. */}}
-  {{- $courses := slice }}
-  {{- range where site.RegularPages "Section" "courses" }}
-    {{- $c := . }}
-    {{- range .Params.lecturers }}{{ if eq (path.BaseName .) $slug }}{{ $courses = $courses | append $c }}{{ end }}{{ end }}
-  {{- end }}
-  {{- with $courses }}
-  <h2>{{ i18n "courses" }}</h2>
-  <ul class="link-list">
-    {{- range .ByTitle }}
-    <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
-    {{- end }}
-  </ul>
-  {{- end }}
+  </div>
 </article>
 {{ end }}

@@ -1,6 +1,6 @@
 {{ define "main" }}
 <article>
-  <h1>{{ .Title }}</h1>
-  {{ .Content }}
+  {{ partial "page-head.html" . }}
+  <div class="prose">{{ .Content }}</div>
 </article>
 {{ end }}

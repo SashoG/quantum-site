@@ -2,9 +2,10 @@
 title: "Laboratory of Femtosecond Photonics"
 summary: "The first laboratory for femtosecond laser pulses in Bulgaria"
 weight: 10
+card_image: "images/home/lab-optical-table.jpg"
 ---
 
-![Laboratory of Femtosecond Photonics](/images/research/fslab/lab_small.jpg)
+![Laboratory of Femtosecond Photonics](/images/home/lab-optical-table.jpg)
 
 Under project ВУФ-02/2005 titled "Modern Laboratory of femtosecond photonics" with project coordinator Prof. Ivan Christov, the first in Bulgaria and on the east Balcans, Laboratory of femtosecond photonics was created. The project was financed by the Ministry of Education and Science for three year.
 

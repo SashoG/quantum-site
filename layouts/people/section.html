@@ -1,5 +1,5 @@
 {{ define "main" }}
-<h1>{{ .Title }}</h1>
+{{ partial "page-head.html" . }}
 {{- /* Current staff: person files with active != false. Former staff and PhD alumni are lists in _index.md (ARCHITECTURE.md §7.1). */}}
 {{- with where .Pages "Params.active" "ne" false }}
 <ul class="people-list">

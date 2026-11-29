@@ -1,14 +1,5 @@
 {{ define "main" }}
-<h1>{{ .Title }}</h1>
-{{ .Content }}
-{{- with .Pages }}
-<ul class="card-list">
-  {{- range . }}
-  <li class="card">
-    <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
-    {{ with .Params.summary }}<p>{{ . }}</p>{{ end }}
-  </li>
-  {{- end }}
-</ul>
-{{- end }}
+{{ partial "page-head.html" . }}
+{{ partial "tiles.html" .Pages }}
+{{- with .Content }}<div class="prose">{{ . }}</div>{{ end }}
 {{ end }}

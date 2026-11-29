@@ -14,11 +14,11 @@
     {{- range sort (sort . "Title") "Params.course_type" }}
     <tr>
       <td><a href="{{ .RelPermalink }}">{{ .Title }}</a></td>
-      <td>{{ .Params.course_type }}</td>
-      <td>{{ .Params.assessment }}</td>
-      <td>{{ with .Params.ects }}{{ lang.FormatNumber 1 . }}{{ end }}</td>
-      <td>{{ with .Params.hours }}{{ .lectures | default 0 }} + {{ .seminars | default 0 }} + {{ .labs | default 0 }}{{ end }}</td>
-      <td>{{ partial "course-lecturers.html" . }}</td>
+      <td data-label="{{ i18n "course_type" }}">{{ .Params.course_type }}</td>
+      <td data-label="{{ i18n "assessment" }}">{{ .Params.assessment }}</td>
+      <td data-label="ECTS">{{ with .Params.ects }}{{ lang.FormatNumber 1 . }}{{ end }}</td>
+      <td data-label="{{ i18n "hours_short" }}">{{ with .Params.hours }}{{ .lectures | default 0 }} + {{ .seminars | default 0 }} + {{ .labs | default 0 }}{{ end }}</td>
+      <td data-label="{{ i18n "lecturers" }}">{{ partial "course-lecturers.html" . }}</td>
     </tr>
     {{- end }}
   </tbody>

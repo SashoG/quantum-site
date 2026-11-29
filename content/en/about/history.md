@@ -1,6 +1,7 @@
 ---
 title: "History"
 weight: 10
+summary: "From the first Nd:glass laser in Bulgaria (1966) to today."
 ---
 
 The Department of Quantum Electronics was established in 1978. However, work in the field of Quantum Electronics in the Faculty of Physics started in 1966 when group of scientists in the Department of Radiophysics and Electronics built the first in Bulgaria Nd:glass laser. Presently, the Department of Quantum Electronics consists of one associate professor, four chief assistant professors and one physicist. As an average, in the last years 5 to 10 students per year graduate at Bachelor and M.Sc.-level in Quantum Electronics and Laser Technique, and in Laser Physics specialties.

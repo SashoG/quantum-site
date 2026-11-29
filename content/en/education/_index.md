@@ -3,6 +3,7 @@ title: "Education"
 menus: 
   main:
     weight: 50
+summary: "Bachelor's and master's programmes, courses and lab exercises."
 ---
 
 The department teaches in the following programmes (curricula are available in Bulgarian):

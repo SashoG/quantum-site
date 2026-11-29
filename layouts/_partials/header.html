@@ -1,8 +1,9 @@
 <header class="site-header">
   <div class="container header-inner">
     {{ partial "brand.html" . }}
-    <button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" hidden>
-      {{ i18n "menu" }}
+    <button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false"
+            data-label-open="{{ i18n "menu" }}" data-label-close="{{ i18n "menu_close" }}" aria-label="{{ i18n "menu" }}" hidden>
+      <span class="burger" aria-hidden="true"></span>
     </button>
     <nav id="site-nav" class="site-nav" aria-label="{{ i18n "main_navigation" }}">
       <ul>
