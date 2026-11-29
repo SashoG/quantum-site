@@ -1,7 +1,7 @@
 ---
 title: Polarization Optics
 lecturers:
-- gorunski
+- gorunski.md
 level: master
 semester: I
 hours:

@@ -1,7 +1,7 @@
 ---
 title: Лазерна техника 1 - практикум
 lecturers:
-- stoyanov
+- stoyanov.md
 level: bachelor
 hours:
   lectures: 0

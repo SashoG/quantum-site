@@ -1,7 +1,7 @@
 ---
 title: Measurement of Laser Radiation Parameters
 lecturers:
-- gaydardzhiev
+- gaydardzhiev.md
 level: master
 semester: I
 hours:

@@ -24,7 +24,7 @@ Design decisions and the security model are in [ARCHITECTURE.md](ARCHITECTURE.md
 - **Person** `content/<lang>/people/<slug>.md` — `title`, `position`, `degree`, `photo`, `email`, `office`, `phone`,
   `research_interests`, `links.scholar`, `links.orcid`, `weight`, `active`.
   The file name (`<slug>`) is the key used by courses.
-- **Course** `content/<lang>/courses/<slug>.md` — `title`, `lecturers` (person slugs), `external_lecturers` (free text),
+- **Course** `content/<lang>/courses/<slug>.md` — `title`, `lecturers` (person file names, e.g. `gaydardzhiev.md`), `external_lecturers` (free text),
   `level` (bachelor/master), `programme`, `course_type`, `semester`, `hours` (`lectures`, `seminars`, `labs`), `ects`,
   `assessment`, `materials` (`title`, `file`, `date`). EN course files: front matter only until translated.
   Note: `type` is reserved by Hugo (it selects the layout) — use `course_type`.
@@ -37,6 +37,12 @@ Raw HTML inside Markdown is not rendered (`markup.goldmark.renderer.unsafe = fal
 Images from `assets/images/` are written as `![alt](/images/<path>)` and converted to WebP by the image render hook.
 Internal links are written site-relative, e.g. `[Матрична оптика](/courses/matrix-optics/)`; the link render hook
 resolves them for the current language and base URL and warns about broken targets.
+
+## Editing (Pages CMS)
+
+Colleagues edit content at https://app.pagescms.org (invited by e-mail, no GitHub account needed).
+The forms are defined in [`.pages.yml`](.pages.yml) — see ARCHITECTURE.md §9 before changing it.
+Keep `settings.content.merge: true`, otherwise a save deletes front-matter keys that have no form field.
 
 ## Local preview
 

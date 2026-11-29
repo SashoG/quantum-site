@@ -1,7 +1,7 @@
 ---
 title: Laser Technique, Part I
 lecturers:
-- stoyanov
+- stoyanov.md
 level: bachelor
 semester: VII
 hours:

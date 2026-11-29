@@ -1,7 +1,7 @@
 ---
 title: Матрична оптика – лабораторен практикум
 lecturers:
-- gorunski
+- gorunski.md
 level: bachelor
 semester: VIII или VI
 hours:

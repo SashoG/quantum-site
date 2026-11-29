@@ -1,7 +1,7 @@
 ---
 title: Лазерна техника 1
 lecturers:
-- stoyanov
+- stoyanov.md
 level: bachelor
 semester: VII
 hours:

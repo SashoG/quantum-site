@@ -1,7 +1,7 @@
 ---
 title: Измерване на параметрите на лазерното лъчение
 lecturers:
-- gaydardzhiev
+- gaydardzhiev.md
 level: master
 semester: I
 hours:

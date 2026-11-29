@@ -1,7 +1,7 @@
 ---
 title: Optical Communication Networks
 lecturers:
-- gorunski
+- gorunski.md
 level: master
 semester: II
 hours:

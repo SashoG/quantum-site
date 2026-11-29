@@ -1,7 +1,7 @@
 ---
 title: High-Power Solid-State Lasers
 lecturers:
-- gorunski
+- gorunski.md
 level: master
 semester: I
 hours:

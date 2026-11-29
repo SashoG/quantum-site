@@ -1,7 +1,7 @@
 ---
 title: Оптични параметрични устройства
 lecturers:
-- gaydardzhiev
+- gaydardzhiev.md
 level: master
 semester: II
 hours:

@@ -1,7 +1,7 @@
 ---
 title: Лазерна техника ii част
 lecturers:
-- stoyanov
+- stoyanov.md
 level: master
 semester: I
 hours:

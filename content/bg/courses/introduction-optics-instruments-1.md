@@ -1,7 +1,7 @@
 ---
 title: Увод в оптиката и оптичните уреди – част 1
 lecturers:
-- gorunski
+- gorunski.md
 level: bachelor
 semester: I
 hours:

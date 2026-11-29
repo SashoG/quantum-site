@@ -1,7 +1,7 @@
 ---
 title: Introduction to Optics and Optical Instruments, Part 2
 lecturers:
-- gorunski
+- gorunski.md
 level: bachelor
 semester: II
 hours:

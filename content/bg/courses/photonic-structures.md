@@ -1,7 +1,7 @@
 ---
 title: Фотонни структури
 lecturers:
-- zhekova
+- zhekova.md
 level: master
 semester: III
 hours:

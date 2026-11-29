@@ -1,7 +1,7 @@
 ---
 title: Fundamentals of Nonlinear Optics
 lecturers:
-- stoyanov
+- stoyanov.md
 level: bachelor
 semester: VIII
 hours:

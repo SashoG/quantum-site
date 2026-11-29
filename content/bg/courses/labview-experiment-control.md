@@ -1,7 +1,7 @@
 ---
 title: Увод в системата за управление на експеримента LabView
 lecturers:
-- dimitrov
+- dimitrov.md
 level: bachelor
 semester: V
 hours:

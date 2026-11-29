@@ -1,0 +1,570 @@
+# Pages CMS configuration (https://app.pagescms.org) — see ARCHITECTURE.md §9.
+# Checked against Pages CMS 2.1.8: docs at https://pagescms.org/docs and the config schema
+# (lib/config-schema.ts in github.com/pages-cms/pages-cms), Nov 2026.
+#
+# Rules for this file:
+# - settings.content.merge must stay true. With merge, front-matter keys that have no form field
+#   (menus, outputs, degree, curriculum_notes on most pages, ...) are kept on save. Without it,
+#   every save rewrites the file from the form and deletes them.
+# - Media extensions are a UI convenience only. scripts/check-files.sh enforces the file policy in CI.
+# - Bodies are Markdown (rich-text, format: markdown). Hugo does not render raw HTML.
+# - Reference fields store the person's file name ("gaydardzhiev.md"); templates use path.BaseName.
+# - Patterns must also accept "": Pages CMS applies them to empty optional fields.
+# - BG and EN files are paired by identical file names: renaming is disabled everywhere.
+
+settings:
+  content:
+    merge: true
+  commit:
+    identity: app
+    templates:
+      create: "Create {path} ({user}, Pages CMS)"
+      update: "Update {path} ({user}, Pages CMS)"
+      delete: "Delete {path} ({user}, Pages CMS)"
+      rename: "Rename {oldPath} to {newPath} ({user}, Pages CMS)"
+
+# The first entry is the default for rich-text images.
+media:
+  - name: images
+    label: Снимки
+    input: assets/images
+    output: /images
+    extensions: [jpg, jpeg, png, webp]   # no svg (ARCHITECTURE.md §10)
+    rename: safe                         # lowercase Latin file names (Cyrillic is transliterated)
+  - name: materials
+    label: Учебни материали
+    input: static/materials
+    output: /materials
+    extensions: [pdf, zip, docx, pptx, xlsx, mp4, webm, jpg, jpeg, png]
+    rename: safe
+
+components:
+  body:
+    label: Текст
+    type: rich-text
+    options:
+      format: markdown
+      media: images
+  summary:
+    label: Кратко описание
+    type: text
+    description: Показва се под заглавието и в плочките на раздела.
+  weight:
+    label: Подредба
+    type: number
+    description: По-малкото число е по-напред в списъка.
+    options: { min: 0, step: 1 }
+  card_image:
+    label: Снимка за плочката
+    type: image
+    description: Широка снимка (16:9), показва се в плочката на раздела.
+    options: { media: images }
+  hidden_in_list:
+    label: Скрий от списъка на раздела
+    type: boolean
+    default: false
+  photo:
+    label: Снимка
+    type: image
+    description: Портрет, jpg/png/webp, до 5 MB, в папка people. Само със съгласието на снимания.
+    options: { media: images, path: assets/images/people }
+  email:
+    label: E-mail
+    type: string
+    pattern:
+      regex: "^([^@\\s]+@[^@\\s]+\\.[^@\\s]+)?$"
+      message: Невалиден e-mail адрес.
+  links:
+    label: Профили
+    type: object
+    fields:
+      - name: scholar
+        label: Google Scholar
+        type: string
+        pattern: { regex: "^(https://scholar\\.google\\..*)?$", message: "Пълен адрес: https://scholar.google.com/citations?user=…" }
+      - name: orcid
+        label: ORCID
+        type: string
+        pattern: { regex: "^(https://orcid\\.org/.*)?$", message: "Пълен адрес: https://orcid.org/0000-…" }
+  hours:
+    label: Хорариум (часове)
+    type: object
+    fields:
+      - { name: lectures, label: Лекции, type: number, default: 0, options: { min: 0, step: 1 } }
+      - { name: seminars, label: Семинарни упражнения, type: number, default: 0, options: { min: 0, step: 1 } }
+      - { name: labs, label: Практически упражнения, type: number, default: 0, options: { min: 0, step: 1 } }
+  ects:
+    label: ECTS кредити
+    type: number
+    options: { min: 0, step: 0.5 }
+  materials:
+    label: Учебни материали
+    type: object
+    description: "Качвайте файловете във вашата папка (static/materials/<фамилия>). PDF, до 20 MB."
+    list:
+      collapsible: { collapsed: true, summary: "{title}" }
+    fields:
+      - { name: title, label: Заглавие, type: string, required: true }
+      - { name: file, label: Файл, type: file, required: true, options: { media: materials } }
+      - { name: date, label: Дата, type: date, options: { format: yyyy-MM-dd } }
+
+content:
+  # -------------------------------------------------------------------------
+  - name: people
+    label: Преподаватели
+    type: group
+    items:
+      - name: people-bg
+        label: Профили (BG)
+        type: collection
+        path: content/bg/people
+        exclude: [_index.md]
+        operations: { create: false, rename: false, delete: false }   # new people: maintainer (Git)
+        view:
+          fields: [title, position, active]
+          primary: title
+          sort: [weight, title]
+          default: { sort: weight, order: asc }
+        fields:
+          - name: title
+            label: Име
+            type: string
+            required: true
+            description: С длъжност и научна степен, напр. „гл. ас. д-р Александър Гайдарджиев“.
+          - name: position
+            label: Длъжност
+            type: select
+            options:
+              values: [професор, доцент, главен асистент, асистент, физик, докторант, хоноруван преподавател]
+          - { name: role, label: Роля, type: string, description: "По избор, напр. „ръководител на катедрата“." }
+          - { name: photo, component: photo }
+          - { name: email, component: email }
+          - { name: office, label: Кабинет, type: string }
+          - { name: phone, label: Телефон, type: string }
+          - { name: research_interests, label: Научни интереси, type: string, list: true }
+          - { name: links, component: links }
+          - { name: active, label: Показва се сред преподавателите, type: boolean, default: true }
+          - { name: weight, component: weight }
+          - { name: body, component: body, label: Биография и публикации }
+
+      - name: people-en
+        label: Профили (EN)
+        type: collection
+        path: content/en/people
+        exclude: [_index.md]
+        operations: { create: false, rename: false, delete: false }
+        view:
+          fields: [title, position, active]
+          primary: title
+          sort: [weight, title]
+          default: { sort: weight, order: asc }
+        fields:
+          - name: title
+            label: Име (EN)
+            type: string
+            required: true
+            description: "Напр. „Chief Assist. Prof. Alexander Gaydardzhiev, PhD“."
+          - name: position
+            label: Длъжност (EN)
+            type: select
+            options:
+              values: [Professor, Associate Professor, Chief Assistant Professor, Assistant Professor, Physicist, PhD Student, Part-time Lecturer]
+          - { name: role, label: Роля (EN), type: string, description: "По избор, напр. „Head of Department“." }
+          - { name: photo, component: photo }
+          - { name: email, component: email }
+          - { name: office, label: Office, type: string }
+          - { name: phone, label: Phone, type: string }
+          - { name: research_interests, label: Research interests, type: string, list: true }
+          - { name: links, component: links }
+          - { name: active, label: Показва се сред преподавателите, type: boolean, default: true }
+          - { name: weight, component: weight }
+          - { name: body, component: body, label: Biography and publications }
+
+      - name: people-index-bg
+        label: Бивши членове и докторанти (BG)
+        type: file
+        path: content/bg/people/_index.md
+        operations: { delete: false }
+        fields:
+          - { name: title, label: Заглавие, type: string, required: true }
+          - { name: summary, component: summary }
+          - { name: body, component: body, label: Списъци (под картите на преподавателите) }
+
+      - name: people-index-en
+        label: Бивши членове и докторанти (EN)
+        type: file
+        path: content/en/people/_index.md
+        operations: { delete: false }
+        fields:
+          - { name: title, label: Title, type: string, required: true }
+          - { name: summary, component: summary }
+          - { name: body, component: body, label: Lists (below the staff cards) }
+
+  # -------------------------------------------------------------------------
+  - name: courses
+    label: Курсове
+    type: group
+    items:
+      - name: courses-bg
+        label: Курсове (BG)
+        type: collection
+        path: content/bg/courses
+        exclude: [_index.md]
+        filename: { template: "{primary}.md", field: create }
+        operations: { rename: false, delete: false }
+        view:
+          fields: [title, level, semester]
+          primary: title
+          search: [title]
+          sort: [title, semester]
+          default: { sort: title, order: asc }
+        fields:
+          - { name: title, label: Наименование, type: string, required: true }
+          - name: lecturers
+            label: Преподаватели от катедрата
+            type: reference
+            options: { collection: people-bg, multiple: true, value: "{name}", label: "{title}", search: title }
+          - name: external_lecturers
+            label: Други преподаватели
+            type: string
+            list: true
+            description: Без профил на сайта (други катедри, бивши членове) — свободен текст.
+          - name: level
+            label: Степен
+            type: select
+            required: true
+            options:
+              values: [{ name: bachelor, label: Бакалавър }, { name: master, label: Магистър }]
+          - name: programme
+            label: Програма
+            type: select
+            options:
+              multiple: true
+              values: [Фотоника и лазерна физика, Квантова електроника и лазерна техника]
+          - name: course_type
+            label: Вид
+            type: select
+            options: { values: [задължителна, избираема, факултативна] }
+          - name: semester
+            label: Семестър
+            type: string
+            description: Римска цифра; за избираеми напр. „VI или VIII“.
+            pattern:
+              regex: "^((I|II|III|IV|V|VI|VII|VIII|IX|X)( или (I|II|III|IV|V|VI|VII|VIII|IX|X))*)?$"
+              message: "Римска цифра, напр. „VI“ или „VI или VIII“."
+          - { name: hours, component: hours }
+          - { name: ects, component: ects }
+          - name: assessment
+            label: Форма на контрол
+            type: select
+            options: { values: [изпит, текуща оценка] }
+          - { name: materials, component: materials }
+          - name: body
+            component: body
+            label: Учебна програма
+            description: "Секции (заглавие 2): Анотация, Предварителни изисквания, Програма на курса, Форма на контрол, Литература."
+
+      - name: courses-en
+        label: Курсове (EN)
+        type: collection
+        path: content/en/courses
+        exclude: [_index.md]
+        filename: { template: "{primary}.md", field: create }
+        operations: { rename: false, delete: false }
+        view:
+          fields: [title, level, semester]
+          primary: title
+          search: [title]
+          sort: [title, semester]
+          default: { sort: title, order: asc }
+        fields:
+          - { name: title, label: Title, type: string, required: true }
+          - name: lecturers
+            label: Преподаватели от катедрата
+            type: reference
+            options: { collection: people-en, multiple: true, value: "{name}", label: "{title}", search: title }
+          - name: external_lecturers
+            label: Other lecturers
+            type: string
+            list: true
+            description: Без профил на сайта — свободен текст на английски.
+          - name: level
+            label: Степен
+            type: select
+            required: true
+            options:
+              values: [{ name: bachelor, label: Bachelor }, { name: master, label: Master }]
+          - name: programme
+            label: Programme
+            type: select
+            options:
+              multiple: true
+              values: [Photonics and Laser Physics, Quantum Electronics and Laser Technology]
+          - name: course_type
+            label: Type
+            type: select
+            options: { values: [compulsory, elective, optional] }
+          - name: semester
+            label: Semester
+            type: string
+            description: "Roman numeral; electives e.g. „VI or VIII“."
+            pattern:
+              regex: "^((I|II|III|IV|V|VI|VII|VIII|IX|X)( or (I|II|III|IV|V|VI|VII|VIII|IX|X))*)?$"
+              message: "Roman numeral, e.g. „VI“ or „VI or VIII“."
+          - { name: hours, component: hours }
+          - { name: ects, component: ects }
+          - name: assessment
+            label: Assessment
+            type: select
+            options: { values: [exam, continuous assessment] }
+          - { name: materials, component: materials }
+          - name: body
+            component: body
+            label: Syllabus
+            description: Оставете празно до превода — страницата сочи към българската програма.
+
+  # -------------------------------------------------------------------------
+  - name: news
+    label: Новини
+    type: group
+    items:
+      - name: news-bg
+        label: Новини (BG)
+        type: collection
+        path: content/bg/news
+        exclude: [_index.md]
+        filename: { template: "{year}-{month}-{day}-{primary}.md", field: create }
+        operations: { rename: false }
+        view:
+          fields: [title, date]
+          primary: title
+          sort: [date, title]
+          default: { sort: date, order: desc }
+        fields:
+          - { name: title, label: Заглавие, type: string, required: true }
+          - { name: date, label: Дата, type: date, required: true, options: { format: yyyy-MM-dd } }
+          - { name: summary, label: Резюме, type: text, description: Един-два реда за списъка с новини. }
+          - { name: body, component: body }
+
+      - name: news-en
+        label: Новини (EN)
+        type: collection
+        path: content/en/news
+        exclude: [_index.md]
+        filename: { template: "{year}-{month}-{day}-{primary}.md", field: create }
+        operations: { rename: false }
+        view:
+          fields: [title, date]
+          primary: title
+          sort: [date, title]
+          default: { sort: date, order: desc }
+        fields:
+          - { name: title, label: Title, type: string, required: true }
+          - { name: date, label: Date, type: date, required: true, options: { format: yyyy-MM-dd } }
+          - { name: summary, label: Summary, type: text }
+          - { name: body, component: body }
+
+  # -------------------------------------------------------------------------
+  # Section pages: the collections include the section's _index.md (title, summary, intro text).
+  - name: education
+    label: Обучение
+    type: group
+    items:
+      - name: education-bg
+        label: Обучение (BG)
+        type: collection
+        path: content/bg/education
+        filename: { template: "{primary}.md", field: create }
+        operations: { rename: false, delete: false }
+        view:
+          fields: [title, weight]
+          primary: title
+          sort: [weight, title]
+          default: { sort: weight, order: asc }
+        fields:
+          - { name: title, label: Заглавие, type: string, required: true }
+          - { name: summary, component: summary }
+          - { name: weight, component: weight }
+          - name: curriculum_level
+            label: Генериран учебен план
+            type: select
+            description: Добавя таблица по семестри от курсовете с тази степен. Само за магистърската програма.
+            options:
+              values: [{ name: bachelor, label: Бакалавър }, { name: master, label: Магистър }]
+          - name: curriculum_notes
+            label: Бележки под учебния план
+            type: text
+            description: Markdown.
+          - { name: card_image, component: card_image }
+          - { name: body, component: body }
+
+      - name: education-en
+        label: Обучение (EN)
+        type: collection
+        path: content/en/education
+        filename: { template: "{primary}.md", field: create }
+        operations: { rename: false, delete: false }
+        view:
+          fields: [title]
+          primary: title
+        fields:
+          - { name: title, label: Title, type: string, required: true }
+          - { name: summary, component: summary }
+          - { name: weight, component: weight }
+          - { name: card_image, component: card_image }
+          - { name: body, component: body }
+
+  - name: research
+    label: Изследвания
+    type: group
+    items:
+      - name: research-bg
+        label: Изследвания (BG)
+        type: collection
+        path: content/bg/research
+        filename: { template: "{primary}.md", field: create }
+        operations: { rename: false, delete: false }
+        view:
+          fields: [title, weight]
+          primary: title
+          sort: [weight, title]
+          default: { sort: weight, order: asc }
+        fields:
+          - { name: title, label: Заглавие, type: string, required: true }
+          - { name: summary, component: summary }
+          - { name: weight, component: weight }
+          - { name: card_image, component: card_image }
+          - { name: body, component: body }
+
+      - name: research-en
+        label: Изследвания (EN)
+        type: collection
+        path: content/en/research
+        filename: { template: "{primary}.md", field: create }
+        operations: { rename: false, delete: false }
+        view:
+          fields: [title, weight]
+          primary: title
+          sort: [weight, title]
+          default: { sort: weight, order: asc }
+        fields:
+          - { name: title, label: Title, type: string, required: true }
+          - { name: summary, component: summary }
+          - { name: weight, component: weight }
+          - { name: card_image, component: card_image }
+          - { name: body, component: body }
+
+  - name: about
+    label: За катедрата
+    type: group
+    items:
+      - name: about-bg
+        label: За катедрата (BG)
+        type: collection
+        path: content/bg/about
+        filename: { template: "{primary}.md", field: create }
+        operations: { rename: false, delete: false }
+        view:
+          fields: [title, weight]
+          primary: title
+          sort: [weight, title]
+          default: { sort: weight, order: asc }
+        fields:
+          - { name: title, label: Заглавие, type: string, required: true }
+          - { name: summary, component: summary }
+          - { name: weight, component: weight }
+          - { name: card_image, component: card_image }
+          - { name: hidden_in_list, component: hidden_in_list }
+          - { name: body, component: body }
+
+      - name: about-en
+        label: За катедрата (EN)
+        type: collection
+        path: content/en/about
+        filename: { template: "{primary}.md", field: create }
+        operations: { rename: false, delete: false }
+        view:
+          fields: [title, weight]
+          primary: title
+          sort: [weight, title]
+          default: { sort: weight, order: asc }
+        fields:
+          - { name: title, label: Title, type: string, required: true }
+          - { name: summary, component: summary }
+          - { name: weight, component: weight }
+          - { name: card_image, component: card_image }
+          - { name: hidden_in_list, component: hidden_in_list }
+          - { name: body, component: body }
+
+  # -------------------------------------------------------------------------
+  - name: site
+    label: Начална страница и контакти
+    type: group
+    items:
+      - name: home-bg
+        label: Начална страница (BG)
+        type: file
+        path: content/bg/_index.md
+        operations: { delete: false }
+        fields:
+          - { name: title, label: Заглавие, type: string, required: true }
+          - { name: summary, component: summary, description: Описание за търсачките и социалните мрежи. }
+          - name: cta
+            label: Бутони
+            type: object
+            list: { max: 2, collapsible: false }   # collapsible is required in the object form (schema 2.1.8)
+            fields:
+              - { name: label, label: Текст, type: string, required: true }
+              - { name: page, label: Страница, type: string, required: true, description: "Адрес в сайта, напр. /education/photonics-laser-physics" }
+          - name: facts
+            label: Факти
+            type: object
+            list: { max: 4, collapsible: { collapsed: true, summary: "{value} — {label}" } }
+            description: "Числото накрая (брой курсове) се добавя автоматично. ^…^ = горен индекс, напр. 10^−15^ s."
+            fields:
+              - { name: value, label: Стойност, type: string, required: true }
+              - { name: label, label: Пояснение, type: string, required: true }
+          - { name: body, component: body, label: Въвеждащ текст }
+
+      - name: home-en
+        label: Начална страница (EN)
+        type: file
+        path: content/en/_index.md
+        operations: { delete: false }
+        fields:
+          - { name: title, label: Заглавие, type: string, required: true }
+          - { name: summary, component: summary, description: Описание за търсачките и социалните мрежи. }
+          - name: cta
+            label: Бутони
+            type: object
+            list: { max: 2, collapsible: false }   # collapsible is required in the object form (schema 2.1.8)
+            fields:
+              - { name: label, label: Текст, type: string, required: true }
+              - { name: page, label: Страница, type: string, required: true, description: "Адрес в сайта, напр. /education/photonics-laser-physics" }
+          - name: facts
+            label: Факти
+            type: object
+            list: { max: 4, collapsible: { collapsed: true, summary: "{value} — {label}" } }
+            description: "Числото накрая (брой курсове) се добавя автоматично. ^…^ = горен индекс, напр. 10^−15^ s."
+            fields:
+              - { name: value, label: Стойност, type: string, required: true }
+              - { name: label, label: Пояснение, type: string, required: true }
+          - { name: body, component: body, label: Въвеждащ текст }
+
+      - name: contact-bg
+        label: Контакти (BG)
+        type: file
+        path: content/bg/contact.md
+        operations: { delete: false }
+        fields:
+          - { name: title, label: Заглавие, type: string, required: true }
+          - { name: body, component: body }
+
+      - name: contact-en
+        label: Контакти (EN)
+        type: file
+        path: content/en/contact.md
+        operations: { delete: false }
+        fields:
+          - { name: title, label: Title, type: string, required: true }
+          - { name: body, component: body }

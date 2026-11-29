@@ -1,7 +1,7 @@
 ---
 title: Основи на нелинейната оптика
 lecturers:
-- stoyanov
+- stoyanov.md
 level: bachelor
 semester: VIII
 hours:

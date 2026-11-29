@@ -1,7 +1,7 @@
 ---
 title: Optoelectronics and Integrated Optics
 lecturers:
-- zhekova
+- zhekova.md
 level: bachelor
 semester: V
 hours:

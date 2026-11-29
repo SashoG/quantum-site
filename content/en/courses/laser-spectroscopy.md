@@ -1,7 +1,7 @@
 ---
 title: Laser Spectroscopy
 lecturers:
-- zhekova
+- zhekova.md
 level: master
 semester: II
 hours:

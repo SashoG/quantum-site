@@ -1,7 +1,7 @@
 ---
 title: Computational Methods in Optics
 lecturers:
-- gaydardzhiev
+- gaydardzhiev.md
 level: bachelor
 semester: VI or VIII
 hours:

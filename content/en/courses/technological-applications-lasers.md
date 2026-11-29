@@ -1,7 +1,7 @@
 ---
 title: Technological Applications of Lasers
 lecturers:
-- gaydardzhiev
+- gaydardzhiev.md
 level: bachelor
 semester: III
 hours:

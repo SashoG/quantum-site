@@ -1,7 +1,7 @@
 ---
 title: Laser Methods for Diagnostics and Control
 lecturers:
-- stoyanov
+- stoyanov.md
 level: master
 semester: III
 hours:

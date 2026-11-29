@@ -1,7 +1,7 @@
 ---
 title: Физични основи на лазерните технологии
 lecturers:
-- gaydardzhiev
+- gaydardzhiev.md
 level: master
 semester: I
 hours:

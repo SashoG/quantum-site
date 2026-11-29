@@ -1,7 +1,7 @@
 ---
 title: Физика на мощните оптични полета
 lecturers:
-- dimitrov
+- dimitrov.md
 level: master
 semester: I
 hours:

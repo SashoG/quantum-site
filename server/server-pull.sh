@@ -4,7 +4,7 @@
 #
 # One-time setup:
 #   git clone --bare --single-branch --branch deploy \
-#     https://github.com/<org>/quantum-site.git /srv/quantum-site.git
+#     https://github.com/SashoG/quantum-site.git /srv/quantum-site.git
 #   git --git-dir=/srv/quantum-site.git config core.symlinks false
 #
 # Cron (site user):  */5 * * * * /srv/scripts/server-pull.sh

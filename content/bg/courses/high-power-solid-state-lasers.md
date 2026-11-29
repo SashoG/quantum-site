@@ -1,7 +1,7 @@
 ---
 title: Мощни твърдотелни лазери
 lecturers:
-- gorunski
+- gorunski.md
 level: master
 semester: I
 hours:

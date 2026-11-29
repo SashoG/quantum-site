@@ -2,7 +2,7 @@
 title: "Лаборатория по фемтосекундна фотоника"
 summary: "Първата в България лаборатория за фемтосекундни лазерни импулси"
 weight: 10
-card_image: "images/home/lab-optical-table.jpg"
+card_image: "/images/home/lab-optical-table.jpg"
 ---
 
 ![Лаборатория по фемтосекундна фотоника](/images/home/lab-optical-table.jpg)

@@ -1,7 +1,7 @@
 ---
 title: Компютърни методи в оптиката
 lecturers:
-- gaydardzhiev
+- gaydardzhiev.md
 level: bachelor
 semester: VI или VIII
 hours:

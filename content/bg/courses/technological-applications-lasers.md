@@ -1,7 +1,7 @@
 ---
 title: Технологични приложения на лазерите
 lecturers:
-- gaydardzhiev
+- gaydardzhiev.md
 level: bachelor
 semester: III
 hours:

@@ -1,7 +1,7 @@
 ---
 title: Оптоелектроника и интегрална оптика
 lecturers:
-- zhekova
+- zhekova.md
 level: bachelor
 semester: V
 hours:

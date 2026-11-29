@@ -1,7 +1,7 @@
 {{- /*
   Lecturers of a course: person pages (`lecturers`) + free-text `external_lecturers`.
-  `lecturers` entries may be slugs ("gaydardzhiev") or paths written by Pages CMS
-  ("content/bg/people/gaydardzhiev.md"); path.BaseName normalizes both.
+  `lecturers` entries are person file names as stored by Pages CMS ("gaydardzhiev.md");
+  path.BaseName also accepts bare slugs and full paths.
   Usage: partial "course-lecturers.html" .
 */ -}}
 {{- $out := slice }}

@@ -1,7 +1,7 @@
 ---
 title: Matrix Optics
 lecturers:
-- gaydardzhiev
+- gaydardzhiev.md
 level: bachelor
 semester: VI
 hours:

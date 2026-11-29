@@ -1,7 +1,7 @@
 ---
 title: Laser Technique, Part I — Laboratory
 lecturers:
-- stoyanov
+- stoyanov.md
 level: bachelor
 hours:
   lectures: 0

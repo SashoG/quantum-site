@@ -1,7 +1,7 @@
 ---
 title: Optical Parametric Devices
 lecturers:
-- gaydardzhiev
+- gaydardzhiev.md
 level: master
 semester: II
 hours:

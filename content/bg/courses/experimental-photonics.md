@@ -1,7 +1,7 @@
 ---
 title: Експериментална фотоника
 lecturers:
-- stoyanov
+- stoyanov.md
 level: bachelor
 semester: VII
 hours:

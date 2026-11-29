@@ -1,7 +1,7 @@
 ---
 title: Power Supplies for Lasers
 lecturers:
-- gorunski
+- gorunski.md
 level: bachelor
 semester: VIII or VI
 hours:

@@ -1,7 +1,7 @@
 ---
 title: Physics of High-Intensity Optical Fields
 lecturers:
-- dimitrov
+- dimitrov.md
 level: master
 semester: I
 hours:

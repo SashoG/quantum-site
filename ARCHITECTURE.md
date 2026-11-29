@@ -2,8 +2,8 @@
 
 **Site:** https://quantum.phys.uni-sofia.bg
 **Owner:** Катедра „Квантова електроника“, Физически факултет, СУ „Св. Климент Охридски“
-**Status:** Phase 0 implemented; phase 2 (migration) done, incl. the personal publication pages (D3); legacy video (D1) not migrated. Hosting details pending sysadmin answers (§16).
-**Revision:** 13 (see §18)
+**Status:** Phase 0 implemented; phase 2 (migration) done, incl. the personal publication pages (D3); legacy video (D1) not migrated. Phase 3: `.pages.yml` written, pilot pending. Hosting details pending sysadmin answers (§16).
+**Revision:** 14 (see §18)
 
 ---
 
@@ -157,7 +157,7 @@ Former staff and defended PhDs are **plain lists in `people/_index.md`** (render
 
 ```yaml
 title: "Матрична оптика"
-lecturers: ["gaydardzhiev"]        # person file names; Pages CMS may store paths — templates use path.BaseName
+lecturers: ["gaydardzhiev.md"]     # person file names as stored by Pages CMS (§9); templates use path.BaseName
 external_lecturers: []             # free text, lecturers without a person file (other departments, former staff)
 level: "bachelor"                  # bachelor / master
 programme: ["Фотоника и лазерна физика"]
@@ -213,7 +213,7 @@ With `curriculum_level`, the page renders one table per semester from all course
 
 `about/`: `_index.md`, `history.md`, `in-memoriam-stamenov.md`, `links.md`, `archive.md` with archive subpages `ufno-2009.md`, `msc-laser-physics-optics.md`; `contact.md` at the top level. `education/lasers-reading.md`: reading list with PDFs in `static/materials/reading/`. Single Markdown pages, editable in Pages CMS as single files.
 
-**Page header and listings (Rev 13).** Every inner page shows its parent section, the title and the front-matter `summary` as a lead. Section pages without their own layout list their child pages as tiles: `summary` is the tile text, optional `card_image` (path under `assets/images/`) makes a wide image tile, `hidden_in_list: true` keeps a page out of the list (archive subpages). Section bodies therefore hold only text that is not a list of their own children.
+**Page header and listings (Rev 13).** Every inner page shows its parent section, the title and the front-matter `summary` as a lead. Section pages without their own layout list their child pages as tiles: `summary` is the tile text, optional `card_image` (`/images/<path>`, file in `assets/images/`) makes a wide image tile, `hidden_in_list: true` keeps a page out of the list (archive subpages). Section bodies therefore hold only text that is not a list of their own children.
 
 **Archive** (`about/archive.md`): legacy material that is no longer current (UFNO 2009, MSc programme 2003–2006, advertising leaflets, ELI-BG 2007–08) gets a one-line entry each; attached PDFs are kept only if < 3 MB.
 
@@ -225,102 +225,40 @@ With `curriculum_level`, the page renders one table per semester from all course
 - English may lag behind Bulgarian; untranslated pages show no language switch.
 - Minimum English coverage: history, people, labs, research, course list. English course pages have front matter only (title, lecturers, level, semester, hours, ECTS) and link to the Bulgarian syllabus until a translation is added.
 
-## 9. Pages CMS configuration (sketch)
+## 9. Pages CMS configuration
 
-Field syntax checked against https://pagescms.org/docs (Nov 2026): `select` uses `options.values` (strings or `{name, label}`), `options.multiple`; `number` has `options.min` / `options.max`, decimals allowed; `object` nests `fields`, `list: true` makes it repeatable; `reference` uses `options.collection`, `options.multiple` and an `options.value` template (`{path}`, `{name}`, …); `rich-text` has `options.format: markdown | html` with no documented default — **always set `format: markdown`**, because raw HTML in Markdown is not rendered (§11.1). Still to verify in the phase 3 pilot: what `value: "{name}"` stores (with or without `.md`); templates accept both.
+The configuration is **`.pages.yml` in the repository root**; that file is the source of truth. Checked against Pages CMS 2.1.8 — the docs (https://pagescms.org/docs) and the config schema `lib/config-schema.ts` of github.com/pages-cms/pages-cms — and validated with that schema (Nov 2026).
 
-```yaml
-media:
-  - name: materials
-    label: Учебни материали
-    input: static/materials
-    output: /materials
-    extensions: [pdf, zip, docx, pptx, xlsx, mp4, webm, jpg, png]
-  - name: images
-    label: Снимки
-    input: assets/images
-    output: /images
-    extensions: [jpg, jpeg, png, webp]   # no svg (§10)
+**Structure** (sidebar groups, BG and EN side by side):
 
-content:
-  - name: people-bg
-    label: Преподаватели (BG)
-    type: collection
-    path: content/bg/people
-    view:
-      fields: [title, position, active]
-    fields:
-      - { name: title, label: Име и титла, type: string, required: true }
-      - name: position
-        label: Длъжност
-        type: select
-        options:
-          values: [професор, доцент, главен асистент, асистент, физик, докторант, хоноруван преподавател]
-      - { name: role, label: Роля, type: string }
-      - { name: photo, label: Снимка, type: image, options: { media: images } }
-      - { name: email, label: Email, type: string }
-      - { name: research_interests, label: Научни интереси, type: string, list: true }
-      - { name: active, label: Активен, type: boolean, default: true }
-      - { name: body, label: Биография, type: rich-text, options: { format: markdown } }
+| Group | Entries | Operations |
+|---|---|---|
+| Преподаватели | `people-bg`, `people-en` (collections, `_index.md` excluded); `people-index-bg/en` (file: former-staff and PhD lists) | Profiles: no create, rename or delete — new people are added by the maintainer |
+| Курсове | `courses-bg`, `courses-en` | Create (file name editable on create); no rename or delete |
+| Новини | `news-bg`, `news-en`; new files `{year}-{month}-{day}-{title}.md` | No rename |
+| Обучение, Изследвания, За катедрата | One collection per section and language, **including** the section's `_index.md` | Create; no rename or delete |
+| Начална страница и контакти | `home-bg/en` (hero: title, summary, ≤ 2 buttons, ≤ 4 facts, intro text), `contact-bg/en` | No delete |
 
-  - name: courses-bg
-    label: Курсове (BG)
-    type: collection
-    path: content/bg/courses
-    view:
-      fields: [title, level, semester]
-    fields:
-      - { name: title, label: Наименование, type: string, required: true }
-      - name: lecturers
-        label: Преподаватели
-        type: reference
-        options: { collection: people-bg, multiple: true, value: "{name}", label: "{title}" }
-      - { name: external_lecturers, label: Други преподаватели, type: string, list: true }
-      - name: level
-        label: Степен
-        type: select
-        options:
-          values: [{ name: bachelor, label: Бакалавър }, { name: master, label: Магистър }]
-      - { name: programme, label: Програма, type: string, list: true }
-      - name: course_type
-        label: Вид
-        type: select
-        options: { values: [задължителна, избираема, факултативна] }
-      - { name: semester, label: Семестър, type: string }
-      - name: hours
-        label: Хорариум
-        type: object
-        fields:
-          - { name: lectures, label: Лекции, type: number, options: { min: 0 } }
-          - { name: seminars, label: Семинарни, type: number, options: { min: 0 } }
-          - { name: labs, label: Практически, type: number, options: { min: 0 } }
-      - { name: ects, label: ECTS, type: number, options: { min: 0 } }
-      - name: assessment
-        label: Форма на контрол
-        type: select
-        options: { values: [изпит, текуща оценка] }
-      - name: materials
-        label: Материали
-        type: object
-        list: true
-        fields:
-          - { name: title, label: Заглавие, type: string }
-          - { name: file, label: Файл, type: file, options: { media: materials } }
-          - { name: date, label: Дата, type: date }
-      - { name: body, label: Учебна програма, type: rich-text, options: { format: markdown } }
+Rename is disabled everywhere: BG and EN files are paired by identical file names (§8). Shared field definitions are `components` (body, summary, weight, photo, e-mail, links, hours, ECTS, materials, card image). Media sources: `images` → `assets/images` (written as `/images/…`, default for images in rich text) and `materials` → `static/materials` (`/materials/…`), both with `rename: safe`. Fields that templates do not use (`degree`, news `image`) have no form field; merge mode keeps their values.
 
-  - name: news-bg
-    label: Новини (BG)
-    type: collection
-    path: content/bg/news
-    fields:
-      - { name: title, label: Заглавие, type: string }
-      - { name: date, label: Дата, type: date }
-      - { name: summary, label: Резюме, type: text }
-      - { name: body, label: Текст, type: rich-text, options: { format: markdown } }
+**Behaviour verified in the Pages CMS source** — it decides the configuration:
 
-  # ... same collections for EN, plus research, education and single pages
-```
+| Behaviour (2.1.8) | Consequence |
+|---|---|
+| Without merge mode a save rewrites the file from the form; keys without a field are deleted | `settings.content.merge: true` (the docs' `content: true` is rejected by the schema). `menus`, `outputs`, `degree`, … survive edits |
+| Empty values are removed on save | Clearing a field deletes the key |
+| `rich-text` (Tiptap) re-serializes a body only when it is edited; Markdown is the default format | Round trip tested on 53 files (all 40 BG course bodies, person pages incl. 70 KB publication lists, about/education/research pages): 47 unchanged; in 6 the tables get padded columns and `\` line breaks become two trailing spaces — same HTML. `format: markdown` is still set explicitly |
+| `reference` with `value: "{name}"` stores the file name with extension (`gaydardzhiev.md`); a stored value that matches no entry is shown unresolved and is lost when the selection is edited | `lecturers` migrated to `<slug>.md` (Rev 14); templates use `path.BaseName` |
+| `pattern` is applied to empty optional strings too | Every pattern accepts `""` (`^(…)?$`) |
+| The object form of `list` requires `collapsible` | `list: { max: 2, collapsible: false }` |
+| `number` inputs use the browser's step (default 1) | `ects`: `step: 0.5` (all current values are multiples of 0.5) |
+| Creating a folder in the media browser commits `<folder>/.gitkeep` | `check-files.sh` exempts empty `.gitkeep` files from the type allowlists (§11.1); `assets/images/people/` and a materials folder per current staff member are pre-created |
+| Image and file fields store `output` + path (`/images/people/x.jpg`, `/materials/…`) | Templates strip the leading `/` for `resources.Get`; `card_image` values migrated to `/images/…` |
+| `rename: safe` slugifies upload names with transliteration (`Лекция 1.pdf` → `lekciya-1.pdf`) | Material names meet rule 9 |
+| Commit identity `app` (default): the committer is the Pages CMS GitHub App | Messages `Update <path> (<user>, Pages CMS)`; `{user}` is the editor's name, or the e-mail if no name is set — visible in the public history |
+| Collaborators (e-mail invites) edit content and media, not `.pages.yml` or collaborators; no per-collection permissions | Convention "edit only your own space" (§15) |
+
+Still to check in the pilot (phase 3): the invite e-mail and sign-in, the media browser in a lecturer's folder, a course save with materials → CI → staging.
 
 The `extensions` lists are a UI convenience only. **Enforcement happens in CI** (§11.1).
 
@@ -358,11 +296,12 @@ Source checks (`sh scripts/check-files.sh`):
 | 4 | `assets/images/`: jpg, jpeg, png, webp only (no svg) |
 | 5 | `content/`: Markdown only (no page-bundle html/svg/js) |
 | 6 | Rest of `static/`: ico, png, jpg, webp, txt, woff2 only |
+| 6a | Empty `.gitkeep` folder placeholders (written by Pages CMS when an editor creates a folder) are exempt from rules 3–6; a non-empty `.gitkeep` fails |
 | 7 | No file over 25 MB |
 | 8 | PDFs without active content: `/JavaScript`, `/JS`, `/Launch`, `/EmbeddedFile`, `/RichMedia`, `/XFA` (best effort — names inside compressed object streams are not visible); fix: re-export with "Print to PDF" or sanitize (§10). No per-file exceptions |
 | 9 | Warning only: material file names should be lowercase Latin, digits, hyphens |
 
-Output checks (`sh scripts/check-files.sh --output public`): no symlinks, no server-side/config files, allowlisted types under `/materials`, no file over 25 MB, no PDFs with active content.
+Output checks (`sh scripts/check-files.sh --output public`): no symlinks, no server-side/config files, allowlisted types under `/materials` (plus empty `.gitkeep`), no non-empty `.gitkeep`, no file over 25 MB, no PDFs with active content.
 
 Internal links in Markdown are written site-relative (`/courses/matrix-optics/`). The link render hook (`layouts/_markup/render-link.html`) resolves them to the page in the current language, so they work under any `baseURL` (staging subpath, production), and warns at build time about unknown targets; external links get `rel="noopener"`.
 
@@ -530,7 +469,7 @@ Compared with WordPress (PHP + plugins → server-side code execution, a frequen
 | Editor | Selected colleagues | Pages CMS: all collections (news, research, static pages) |
 | Lecturer | Every lecturer | Pages CMS: own profile, courses, uploads to own materials folder (by convention) |
 
-- Every save in Pages CMS is a commit with the editor's name.
+- Every save in Pages CMS is a commit whose message names the editor (`{user}`: name, or e-mail if no name is set; §9).
 - Maintainers receive GitHub notifications for every push to `main`.
 - Repository transfer to a department organization: GitHub redirects the old repository URL; the staging URL changes to `<org>.github.io/quantum-site/`; the server's clone URL (§11.3) and the Pages CMS GitHub App installation must be updated.
 - Per-folder permissions are not enforced technically; the convention "edit only your own space" applies, backed by history and revert.
@@ -556,13 +495,14 @@ Email sent to the faculty sysadmin (Nov 2026) proposing the static approach (ins
 | 0 — Setup | Repo (`SashoG/quantum-site`), Hugo skeleton, CI with file checks, staging preview — **done** (Rev 3) |
 | 1 — Design | Custom responsive theme; home, people, courses, news layouts — **in progress**: direction, palette, type, home and course page done (Rev 11), department logo (Rev 12), all section layouts and the mobile menu (Rev 13); accessibility review (Lighthouse, keyboard, screen reader) open |
 | 2 — Migration | **Done** except legacy video (D1) — personal publication pages (D3: Драйшу, С. Салтиел, Л. Стоянов), courses (40 BG + 40 EN), people, education, research, about, contact. Mirror of the old site (done), per-file encoding detection (UTF-8 / cp1251 / cp1252 — **not** a blanket `iconv -f cp1251`, see `migration/content-inventory.md` §5), HTML → Markdown with Claude Code, map to content model per `migration/inventory.csv` |
-| 3 — CMS | `.pages.yml`, invite 1–2 pilot lecturers, adjust forms |
+| 3 — CMS | **In progress** (Rev 14): `.pages.yml` written and schema-validated, lecturer references migrated; open: inform the department head, install the GitHub App, invite 1–2 pilot lecturers, adjust forms |
 | 4 — Server | Sysadmin answers, vhost fragment applied, deploy script + cron, HTTPS, go-live |
 | 5 — Onboarding | Invite all lecturers, one-page how-to with screenshots; inform department head about Pages CMS data handling |
 | 6 — Extensions | English content, ORCID-based publication lists (build-time), events calendar |
 
 ## 18. Revision history
 
+- **Rev 14** — Phase 3: `.pages.yml` (§9) replaces the sketch: sidebar groups per content type, BG/EN side by side, components for shared fields, merge mode, no rename (BG/EN pairing), profiles not creatable from the CMS. Behaviour checked in the Pages CMS 2.1.8 source and recorded in §9. `lecturers` values migrated to file names `<slug>.md` (50 course files) and `card_image` to `/images/…` (2 files); `tiles.html` strips the leading `/`. `check-files.sh`: empty `.gitkeep` placeholders allowed (rule 6a); `.gitkeep` folders for staff photos and materials added.
 - **Rev 13** — All section layouts in the theme: page header with parent link and lead, child pages as tiles (`summary`, `card_image`, `hidden_in_list`, §7.6), person page with a facts panel, labelled course tables on mobile, hamburger menu. Summaries added to section and research/about pages; link lists that duplicated the tiles removed from section bodies.
 - **Rev 12** — Department logo chosen: femtosecond pulse with Gaussian envelope (§14); replaces the provisional "vortex ring" mark and favicon.
 - **Rev 11** — Phase 1 design direction chosen: optical-vortex hero + the flyer's night-lab palette, Sofia Sans self-hosted (§14, §6). Course page shows its facts in a margin panel. Home hero content in front matter (CMS-editable). Faculty seal in header and footer; favicon from the department-logo candidate "vortex ring". Two other candidates (bench, syllabus) dropped.

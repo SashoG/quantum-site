@@ -1,10 +1,10 @@
 {{- /* Grid of child pages. Usage: partial "tiles.html" (pages). Optional front matter per page:
-       summary (text), card_image (path under assets/images), hidden_in_list (true = skip). */}}
+       summary (text), card_image ("/images/<path>", file in assets/images), hidden_in_list (true = skip). */}}
 {{- with where . "Params.hidden_in_list" "ne" true }}
 <ul class="tiles">
   {{- range .ByWeight }}
   <li class="tile{{ with .Params.card_image }} tile--image{{ end }}">
-    {{- with .Params.card_image }}{{ with resources.Get . }}
+    {{- with .Params.card_image }}{{ with resources.Get (strings.TrimPrefix "/" .) }}
     {{- $img := .Fill "800x450 Center webp q78" }}
     <img src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}" alt="" loading="lazy">
     {{- end }}{{ end }}

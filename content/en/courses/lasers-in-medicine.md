@@ -1,7 +1,7 @@
 ---
 title: Medical Applications of Lasers
 lecturers:
-- dimitrov
+- dimitrov.md
 level: bachelor
 semester: VII
 hours:

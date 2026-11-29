@@ -1,7 +1,7 @@
 ---
 title: Лазерни методи за диагностика и контрол
 lecturers:
-- stoyanov
+- stoyanov.md
 level: master
 semester: III
 hours:

@@ -1,7 +1,7 @@
 ---
 title: Experimental Photonics
 lecturers:
-- stoyanov
+- stoyanov.md
 level: bachelor
 semester: VII
 hours:

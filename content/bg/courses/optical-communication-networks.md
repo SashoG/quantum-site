@@ -1,7 +1,7 @@
 ---
 title: Оптични комуникационни мрежи
 lecturers:
-- gorunski
+- gorunski.md
 level: master
 semester: II
 hours:

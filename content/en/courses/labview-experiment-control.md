@@ -1,7 +1,7 @@
 ---
 title: Introduction to Experiment Control with LabVIEW
 lecturers:
-- dimitrov
+- dimitrov.md
 level: bachelor
 semester: V
 hours:

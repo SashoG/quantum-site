@@ -1,7 +1,7 @@
 ---
 title: Physical Fundamentals of Laser Technologies
 lecturers:
-- gaydardzhiev
+- gaydardzhiev.md
 level: master
 semester: I
 hours:

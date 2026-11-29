@@ -1,7 +1,7 @@
 ---
 title: Захранващи устройства за лазери
 lecturers:
-- gorunski
+- gorunski.md
 level: bachelor
 semester: VIII или VI
 hours:

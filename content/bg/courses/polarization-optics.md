@@ -1,7 +1,7 @@
 ---
 title: Поляризационна оптика
 lecturers:
-- gorunski
+- gorunski.md
 level: master
 semester: I
 hours:

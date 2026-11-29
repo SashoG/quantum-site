@@ -1,7 +1,7 @@
 ---
 title: Матрична оптика
 lecturers:
-- gaydardzhiev
+- gaydardzhiev.md
 level: bachelor
 semester: VI
 hours:

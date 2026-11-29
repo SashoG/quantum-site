@@ -1,7 +1,7 @@
 ---
 title: Matrix Optics — Laboratory
 lecturers:
-- gorunski
+- gorunski.md
 level: bachelor
 semester: VIII or VI
 hours:

@@ -1,7 +1,7 @@
 ---
 title: Приложение на лазерите в медицината
 lecturers:
-- dimitrov
+- dimitrov.md
 level: bachelor
 semester: VII
 hours:

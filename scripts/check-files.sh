@@ -13,6 +13,8 @@ MATERIALS_RE='\.(pdf|zip|docx|pptx|xlsx|mp4|webm|jpe?g|png)$'
 # PDF actions that run code or open other files (name token followed by a PDF delimiter).
 # Best effort: names inside compressed object streams are not visible to grep.
 PDF_ACTIVE_RE='/(JavaScript|JS|Launch|EmbeddedFile|RichMedia|XFA)[][[:space:]/<>()]'
+# Empty placeholder files: Pages CMS writes <folder>/.gitkeep when an editor creates a folder.
+GITKEEP_RE='(^|/)\.gitkeep$'
 SERVER_SIDE_RE='(^|/)\.(htaccess|htpasswd)$|\.(php[0-9]*|phtml|phar|cgi|pl|py|rb|sh|shtml|exe|bat|cmd|ps1)$'
 
 fail=0
@@ -50,8 +52,9 @@ if [ "${1:-}" = "--output" ]; then
     "$(find "$dir" -type f | grep -iE "$SERVER_SIDE_RE" || true)"
   if [ -d "$dir/materials" ]; then
     report "disallowed file types under /materials in build output" \
-      "$(find "$dir/materials" -type f | grep -viE "$MATERIALS_RE" || true)"
+      "$(find "$dir/materials" -type f | grep -vE "$GITKEEP_RE" | grep -viE "$MATERIALS_RE" || true)"
   fi
+  report "non-empty .gitkeep files in build output" "$(find "$dir" -type f -name .gitkeep -size +0)"
   report "files over 25 MB in build output" "$(find "$dir" -type f -size +25M)"
   report "PDFs with active content (JavaScript, Launch, embedded files) in build output" \
     "$(pdf_active "$(find "$dir" -type f -iname '*.pdf')")"
@@ -73,19 +76,25 @@ report "server-side or server-config files are not allowed" \
 
 # 3. Lecture materials: allowlisted types only
 report "disallowed file types in static/materials (allowed: pdf zip docx pptx xlsx mp4 webm jpg jpeg png)" \
-  "$(printf '%s\n' "$files" | grep '^static/materials/' | grep -viE "$MATERIALS_RE" || true)"
+  "$(printf '%s\n' "$files" | grep '^static/materials/' | grep -vE "$GITKEEP_RE" | grep -viE "$MATERIALS_RE" || true)"
 
 # 4. Uploaded images: raster only (SVG can carry script)
 report "disallowed file types in assets/images (allowed: jpg jpeg png webp)" \
-  "$(printf '%s\n' "$files" | grep '^assets/images/' | grep -viE '\.(jpe?g|png|webp)$' || true)"
+  "$(printf '%s\n' "$files" | grep '^assets/images/' | grep -vE "$GITKEEP_RE" | grep -viE '\.(jpe?g|png|webp)$' || true)"
 
 # 5. Content: Markdown only (no page-bundle html/svg/js)
 report "content/ may contain only Markdown (.md)" \
-  "$(printf '%s\n' "$files" | grep '^content/' | grep -viE '\.md$' || true)"
+  "$(printf '%s\n' "$files" | grep '^content/' | grep -vE "$GITKEEP_RE" | grep -viE '\.md$' || true)"
 
 # 6. Rest of static/: no active content (html, svg, js, xml, ...)
 report "disallowed file types in static/ (allowed outside materials: ico png jpg webp txt woff2)" \
-  "$(printf '%s\n' "$files" | grep '^static/' | grep -v '^static/materials/' | grep -viE '\.(ico|png|jpe?g|webp|txt|woff2)$' || true)"
+  "$(printf '%s\n' "$files" | grep '^static/' | grep -v '^static/materials/' | grep -vE "$GITKEEP_RE" | grep -viE '\.(ico|png|jpe?g|webp|txt|woff2)$' || true)"
+
+# 6a. Folder placeholders (.gitkeep) are exempt from rules 3-6 but must be empty
+report ".gitkeep files must be empty" \
+  "$(printf '%s\n' "$files" | grep -E "$GITKEEP_RE" | while IFS= read -r f; do
+       [ -s "$f" ] && printf '%s\n' "$f"
+     done || true)"
 
 # 7. Size limit per file
 report "files over 25 MB" \
