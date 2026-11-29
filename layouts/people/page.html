@@ -36,9 +36,9 @@
   {{- end }}
   {{- with $courses }}
   <h2>{{ i18n "courses" }}</h2>
-  <ul class="card-list">
+  <ul class="link-list">
     {{- range .ByTitle }}
-    <li class="card"><h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3></li>
+    <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
     {{- end }}
   </ul>
   {{- end }}

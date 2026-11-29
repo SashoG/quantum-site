@@ -1,6 +1,21 @@
 <footer class="site-footer">
-  <div class="container">
-    <p>{{ site.Title }} · {{ site.Params.university }}</p>
-    <p>© {{ now.Year }}</p>
+  <div class="container footer-inner">
+    <div>
+      <p><strong>{{ site.Title }}</strong></p>
+      <p>{{ site.Params.university }}</p>
+      <p>{{ i18n "address" }}</p>
+    </div>
+    <div>
+      {{- with site.GetPage "/contact" }}<p><a href="{{ .RelPermalink }}">{{ .Title }}</a></p>{{ end }}
+      {{- with site.GetPage "/about/archive" }}<p><a href="{{ .RelPermalink }}">{{ .Title }}</a></p>{{ end }}
+      {{- with site.GetPage "/about/links" }}<p><a href="{{ .RelPermalink }}">{{ .Title }}</a></p>{{ end }}
+    </div>
+    <div class="footer-seal">
+      {{- with resources.Get "images/brand/faculty-seal-white.png" }}
+      {{- $seal := .Resize "160x webp q90" }}
+      <img src="{{ $seal.RelPermalink }}" width="80" height="80" alt="{{ site.Params.university }}" loading="lazy">
+      {{- end }}
+      <p>© {{ now.Year }} {{ site.Params.university }}</p>
+    </div>
   </div>
 </footer>

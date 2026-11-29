@@ -1,9 +1,6 @@
 <header class="site-header">
   <div class="container header-inner">
-    <a class="brand" href="{{ site.Home.RelPermalink }}">
-      <span class="brand-title">{{ site.Title }}</span>
-      <span class="brand-sub">{{ site.Params.university }}</span>
-    </a>
+    {{ partial "brand.html" . }}
     <button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" hidden>
       {{ i18n "menu" }}
     </button>

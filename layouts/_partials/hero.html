@@ -1,0 +1,33 @@
+{{- /* Home hero: computed interferogram of an optical vortex (singular optics) on the night-lab ground. */}}
+<section class="hero">
+  {{- with resources.Get "images/design/vortex-interferogram.jpg" }}
+  {{- $img := .Resize "1800x webp q80" }}
+  {{- $sm := .Resize "900x webp q78" }}
+  <figure class="hero-figure">
+    <img src="{{ $img.RelPermalink }}" srcset="{{ $sm.RelPermalink }} 900w, {{ $img.RelPermalink }} 1800w" sizes="100vw"
+         width="{{ $img.Width }}" height="{{ $img.Height }}" alt="" fetchpriority="high">
+    <figcaption>{{ i18n "vortex_caption" }}</figcaption>
+  </figure>
+  {{- end }}
+  <div class="hero-text">
+    <h1>{{ .Title }}</h1>
+    <div class="lead">{{ .Content }}</div>
+    {{- with .Params.cta }}
+    <p class="cta">
+      {{- range $i, $c := . }}
+      {{- with site.GetPage $c.page }}<a class="button{{ if $i }} button--ghost{{ end }}" href="{{ .RelPermalink }}">{{ $c.label }}</a>{{ end }}
+      {{- end }}
+    </p>
+    {{- end }}
+  </div>
+</section>
+{{- /* Fact values: plain text; ^…^ marks a superscript, e.g. "10^−15^ s". */}}
+{{- with .Params.facts }}
+<dl class="facts">
+  {{- range . }}
+  <div><dt>{{ .value | htmlEscape | replaceRE `\^([^^]+)\^` "<sup>$1</sup>" | safeHTML }}</dt><dd>{{ .label }}</dd></div>
+  {{- end }}
+  <div><dt>{{ len (where site.RegularPages "Section" "courses") }}</dt><dd>{{ i18n "courses_fact" }}</dd></div>
+</dl>
+{{- end }}
+<div class="spectrum" aria-hidden="true"></div>

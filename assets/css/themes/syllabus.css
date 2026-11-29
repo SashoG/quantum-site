@@ -1,0 +1,58 @@
+/* Design C — «Учебна програма» (syllabus).
+   Reads like a well-set university syllabus: serif text column, facts in the margin. Source Serif 4
+   (Bulgarian locl) for text, Sofia Sans for navigation, tables and facts. */
+
+:root {
+  --bg: #ffffff;
+  --ink: #1c1d22;
+  --muted: #5a5d68;
+  --rule: #dadde4;
+  --wash: #f1f3f8;
+  --accent: #233e99;
+  --font-body: "Source Serif 4", Georgia, serif;
+  --font-head: "Source Serif 4", Georgia, serif;
+  --font-ui: "Sofia Sans", system-ui, sans-serif;
+  --head-weight: 600;
+  --head-leading: 1.12;
+  --head-tracking: -0.01em;
+  --body-size: 1.125rem;
+  --body-leading: 1.68;
+  --measure: 66ch;
+}
+
+.site-header { border-bottom: 1px solid var(--ink); }
+.brand-title { font-size: var(--step-2); }
+.site-nav { font-size: 1rem; }
+.site-nav a { color: var(--ink); }
+.site-nav a[aria-current="page"] { color: var(--accent); text-decoration: underline 1px; text-underline-offset: 0.35em; }
+
+h1, h2 { color: var(--ink); }
+h3 { color: var(--accent); }
+
+/* Hero: title and lead in the text column, facts in the margin. */
+.hero--syllabus { display: grid; gap: var(--s4) var(--s5); }
+@media (min-width: 60rem) { .hero--syllabus { grid-template-columns: minmax(0, 1fr) 14rem; align-items: end; } }
+.hero--syllabus h1 { font-weight: 600; max-width: 14ch; }
+.hero--syllabus .lead { font-size: var(--step-1); max-width: 46ch; }
+.hero-facts { margin: 0; font-family: var(--font-ui); display: grid; grid-template-columns: 1fr auto; gap: 0; border-top: 1px solid var(--ink); }
+.hero-facts dt, .hero-facts dd { padding: 0.5rem 0; border-bottom: 1px solid var(--rule); margin: 0; }
+.hero-facts dt { color: var(--muted); }
+.hero-facts dd { text-align: right; font-variant-numeric: tabular-nums lining-nums; font-weight: 600; font-size: var(--step-1); line-height: 1.2; }
+
+.section-head h2 { font-size: var(--step-3); }
+.programmes h3 { font-size: var(--step-1); }
+.programmes h3 a { color: var(--accent); }
+.programmes p { font-size: 1rem; color: var(--muted); }
+.staff-name { font-size: 1.125rem; }
+.news-list h3 { font-size: 1.125rem; }
+
+/* Course page: syllabus text with the facts in the right margin. */
+main.container > article.course { max-width: none; }
+.course-body { display: grid; gap: var(--s4) var(--s5); }
+@media (min-width: 60rem) {
+  .course-body { grid-template-columns: minmax(0, var(--measure)) 16rem; align-items: start; }
+  .course-facts { order: 2; position: sticky; top: var(--s3); grid-template-columns: 1fr; gap: 0; border-top: 1px solid var(--ink); }
+  .course-facts dt { padding-top: 0.6rem; font-size: var(--step--1); }
+  .course-facts dd { padding-bottom: 0.6rem; border-bottom: 1px solid var(--rule); }
+}
+.course .prose h2 { font-size: var(--step-2); }

@@ -8,6 +8,10 @@ enableRobotsTXT = true
 disableKinds = ['taxonomy', 'term']
 timeZone = 'Europe/Sofia'
 
+[params]
+  # Visual design: assets/css/themes/<design>.css (night-lab palette of the A5 flyer + optical vortex).
+  design = 'vortex'
+
 [languages]
   [languages.bg]
     contentDir = 'content/bg'
@@ -18,6 +22,8 @@ timeZone = 'Europe/Sofia'
     [languages.bg.params]
       description = 'Катедра „Квантова електроника“, Физически факултет, Софийски университет „Св. Климент Охридски“'
       university = 'Физически факултет, СУ „Св. Климент Охридски“'
+      short_title = 'Квантова електроника'
+      brand_sub = 'Катедра във Физическия факултет на СУ'
   [languages.en]
     contentDir = 'content/en'
     label = 'English'
@@ -27,6 +33,8 @@ timeZone = 'Europe/Sofia'
     [languages.en.params]
       description = 'Department of Quantum Electronics, Faculty of Physics, Sofia University "St. Kliment Ohridski"'
       university = 'Faculty of Physics, Sofia University'
+      short_title = 'Quantum Electronics'
+      brand_sub = 'Department, Faculty of Physics, Sofia University'
 
 [markup.goldmark.renderer]
   # Raw HTML in Markdown is dropped. Editors cannot inject <script>, <iframe>, forms, etc.

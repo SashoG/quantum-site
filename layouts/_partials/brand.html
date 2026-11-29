@@ -1,0 +1,16 @@
+{{- /* Header brand: faculty seal + department mark (optical vortex: doughnut whose colour turns through 2π) + name. */}}
+<div class="brand-group">
+  {{- with resources.Get "images/brand/faculty-seal-white.png" }}
+  {{- $seal := .Resize "96x webp q90" }}
+  <a class="seal" href="https://www.phys.uni-sofia.bg/" rel="noopener" title="{{ site.Params.university }}">
+    <img src="{{ $seal.RelPermalink }}" width="48" height="48" alt="{{ site.Params.university }}">
+  </a>
+  {{- end }}
+  <a class="brand" href="{{ site.Home.RelPermalink }}">
+    <span class="mark" aria-hidden="true"></span>
+    <span class="brand-text">
+      <span class="brand-title">{{ site.Params.short_title | default site.Title }}</span>
+      <span class="brand-sub">{{ site.Params.brand_sub }}</span>
+    </span>
+  </a>
+</div>

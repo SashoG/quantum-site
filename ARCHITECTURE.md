@@ -3,7 +3,7 @@
 **Site:** https://quantum.phys.uni-sofia.bg
 **Owner:** Катедра „Квантова електроника“, Физически факултет, СУ „Св. Климент Охридски“
 **Status:** Phase 0 implemented; phase 2 (migration) done, incl. the personal publication pages (D3); legacy video (D1) not migrated. Hosting details pending sysadmin answers (§16).
-**Revision:** 10 (see §18)
+**Revision:** 11 (see §18)
 
 ---
 
@@ -101,12 +101,14 @@ quantum-site/
 │   │   └── contact.md
 │   └── en/                          # same structure, English
 ├── static/
+│   ├── fonts/                       # self-hosted woff2 (Sofia Sans, Sofia Sans Extra Condensed) + OFL licence
+│   ├── favicon.png, apple-touch-icon.png
 │   └── materials/
 │       └── <person-slug>/           # lecture files, one folder per lecturer
 ├── assets/
-│   ├── css/
+│   ├── css/                         # fonts.css, base.css, themes/<design>.css (concatenated by Hugo Pipes)
 │   ├── js/
-│   └── images/
+│   └── images/                      # brand/ (faculty seal), design/ (hero), home/, research/, …
 ├── layouts/                         # custom theme (no third-party theme)
 ├── i18n/
 │   ├── bg.toml
@@ -508,6 +510,8 @@ Compared with WordPress (PHP + plugins → server-side code execution, a frequen
 
 ## 14. SEO and quality
 
+**Visual design (Rev 11).** Theme `vortex` (`hugo.toml: params.design`): the night-lab palette of the A5 admissions flyer — ground `#070B14`, panels `#0F1626`, lines `#1E2A40`, laser green `#22E07A` (lead accent, links, primary buttons), cyan `#35C6F4`, amber `#FFC24B`; the flyer's green→cyan→amber spectrum rule. Signature element: a computed interferogram of an optical vortex (singular optics, a department research line) in the home hero, honestly captioned as a numerical model. Type: Sofia Sans (Lettersoup) — Bulgarian Cyrillic forms by default — with Sofia Sans Extra Condensed for headings; self-hosted woff2 under `static/fonts/` (CSP `font-src 'self'`; Google Fonts not used). The flyer's Fira Sans has Russian Cyrillic forms only. Home hero content (title, lead, two calls to action, checkable facts such as "1966 — first Nd:glass laser in Bulgaria") is front matter of `content/<lang>/_index.md`, editable in Pages CMS; `^…^` in a fact value marks a superscript. Faculty seal used with permission; department logo pending (candidates in the maintainer's `_design/`). Photos of people need the consent of the people shown.
+
 - Semantic HTML, `lang` attributes, `hreflang` for BG/EN.
 - `sitemap.xml` and `robots.txt` (Hugo built-in).
 - Open Graph meta, schema.org JSON-LD: `EducationalOrganization`, `Person`, `Course`.
@@ -548,7 +552,7 @@ Email sent to the faculty sysadmin (Nov 2026) proposing the static approach (ins
 | Phase | Scope |
 |---|---|
 | 0 — Setup | Repo (`SashoG/quantum-site`), Hugo skeleton, CI with file checks, staging preview — **done** (Rev 3) |
-| 1 — Design | Custom responsive theme; home, people, courses, news layouts |
+| 1 — Design | Custom responsive theme; home, people, courses, news layouts — **in progress**: direction, palette, type, home and course page done (Rev 11); department logo, remaining section layouts, dark-only accessibility review open |
 | 2 — Migration | **Done** except legacy video (D1) — personal publication pages (D3: Драйшу, С. Салтиел, Л. Стоянов), courses (40 BG + 40 EN), people, education, research, about, contact. Mirror of the old site (done), per-file encoding detection (UTF-8 / cp1251 / cp1252 — **not** a blanket `iconv -f cp1251`, see `migration/content-inventory.md` §5), HTML → Markdown with Claude Code, map to content model per `migration/inventory.csv` |
 | 3 — CMS | `.pages.yml`, invite 1–2 pilot lecturers, adjust forms |
 | 4 — Server | Sysadmin answers, vhost fragment applied, deploy script + cron, HTTPS, go-live |
@@ -557,6 +561,7 @@ Email sent to the faculty sysadmin (Nov 2026) proposing the static approach (ins
 
 ## 18. Revision history
 
+- **Rev 11** — Phase 1 design direction chosen: optical-vortex hero + the flyer's night-lab palette, Sofia Sans self-hosted (§14, §6). Course page shows its facts in a margin panel. Home hero content in front matter (CMS-editable). Faculty seal in header and footer; favicon from the department-logo candidate "vortex ring". Two other candidates (bench, syllabus) dropped.
 - **Rev 10** — D3 done: person pages for former members Драйшу and С. Салтиел (`active: false`, linked from the former-staff list, §7.1) with their publication lists and 259 legacy files (258 PDFs + one `.ppt` converted to PDF with LibreOffice); publication list added to Стоянов's page. Not migrated: Драйшу's 98 abstract pages (the abstracts are in the PDFs) and .avi animations (D1), Салтиел's contact block and links to files the legacy site no longer had. Legacy PDFs with active content sanitized, no exceptions to rule 8 (§10, §11.1). Repository/site size ≈ 220 MB; disk need added to §16 #4.
 - **Rev 9** — Rights to re-publish all legacy files and the authors' consent for the personal pages confirmed (§10; replaces the Rev 4 "no re-hosting" rule for legacy files). D3 scheduled before the CMS configuration: the CMS edits the migrated Markdown, so the order does not matter for editing, and the content is there for the pilot. Lecturers confirmed as in the BG syllabi (Polarization optics — Горунски, Laser spectroscopy — Жекова, Matrix optics — Гайдарджиев). Reading list, UFNO'2009 programme and the MSc 2003–2006 curriculum migrated as pages (§7.6).
 - **Rev 8** — About section and contact migrated (§7.6); history updated to the confirmed staff; memorial fund pages (bank accounts, donor list) and one ELI-BG PDF with `/Launch` actions not migrated. File policy rule 8: PDFs with active content fail the build (§11.1, §13). Phase 2 done except D1/D3.

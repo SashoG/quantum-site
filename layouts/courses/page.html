@@ -1,7 +1,8 @@
 {{ define "main" }}
 <article class="course">
   <h1>{{ .Title }}</h1>
-  <dl class="meta">
+  <div class="course-body">
+  <dl class="meta course-facts">
     {{- if or .Params.lecturers .Params.external_lecturers }}
     <dt>{{ i18n "lecturers" }}</dt>
     <dd>{{ partial "course-lecturers.html" . }}</dd>
@@ -18,7 +19,7 @@
     {{ with .Params.ects }}<dt>ECTS</dt><dd>{{ lang.FormatNumber 1 . }}</dd>{{ end }}
     {{ with .Params.assessment }}<dt>{{ i18n "assessment" }}</dt><dd>{{ . }}</dd>{{ end }}
   </dl>
-
+  <div class="prose">
   {{- if .Content }}
   {{ .Content }}
   {{- else }}
@@ -38,5 +39,7 @@
     {{- end }}
   </ul>
   {{- end }}
+  </div>
+  </div>
 </article>
 {{ end }}

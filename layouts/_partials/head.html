@@ -7,6 +7,9 @@
 {{- if not hugo.IsProduction }}
 <meta name="robots" content="noindex, nofollow">
 {{- end }}
+<link rel="icon" type="image/png" sizes="32x32" href="{{ "favicon.png" | relURL }}">
+<link rel="apple-touch-icon" href="{{ "apple-touch-icon.png" | relURL }}">
+<meta name="theme-color" content="#070b14">
 <link rel="canonical" href="{{ .Permalink }}">
 {{- range .AllTranslations }}
 <link rel="alternate" hreflang="{{ .Language.Lang }}" href="{{ .Permalink }}">
@@ -18,7 +21,9 @@
 {{- with .OutputFormats.Get "rss" }}
 <link rel="alternate" type="application/rss+xml" href="{{ .RelPermalink }}" title="{{ site.Title }}">
 {{- end }}
-{{- $css := resources.Get "css/main.css" | minify | fingerprint }}
+{{- $design := site.Params.design | default "bench" }}
+{{- $css := slice (resources.Get "css/fonts.css") (resources.Get "css/base.css") (resources.Get (printf "css/themes/%s.css" $design)) | resources.Concat "css/main.css" | minify | fingerprint }}
+<link rel="preload" href="{{ "fonts/sofia-sans-cyrillic-wght-normal.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
 {{- $js := resources.Get "js/main.js" | minify | fingerprint }}
 <script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>

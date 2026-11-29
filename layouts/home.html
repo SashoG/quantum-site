@@ -1,23 +1,91 @@
 {{ define "main" }}
-<section class="intro">
-  <h1>{{ .Title }}</h1>
-  {{ .Content }}
-</section>
+<div class="home">
+  {{ partial "hero.html" . }}
 
-{{- $news := where site.RegularPages "Section" "news" }}
-{{- with first 3 $news.ByDate.Reverse }}
-<section class="latest-news">
-  <h2>{{ i18n "latest_news" }}</h2>
-  <ul class="card-list">
-    {{- range . }}
-    <li class="card">
-      <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
-      {{ partial "date.html" .Date }}
-      {{ with .Params.summary }}<p>{{ . }}</p>{{ end }}
-    </li>
-    {{- end }}
-  </ul>
-  {{ with site.GetPage "/news" }}<p><a href="{{ .RelPermalink }}">{{ i18n "all_news" }} →</a></p>{{ end }}
-</section>
-{{- end }}
+  {{- with site.GetPage "/education" }}
+  <section class="home-programmes" aria-labelledby="h-programmes">
+    <div class="section-head">
+      <h2 id="h-programmes">{{ .Title }}</h2>
+      {{ with site.GetPage "/courses" }}<a href="{{ .RelPermalink }}">{{ i18n "all_courses" }}</a>{{ end }}
+    </div>
+    <div class="split">
+      {{- with resources.Get "images/home/lab-students.jpg" }}
+      {{- $img := .Resize "1100x webp q78" }}
+      <img class="photo" src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}" alt="{{ i18n "photo_students" }}" loading="lazy">
+      {{- end }}
+      {{- $progs := where .RegularPages "File.ContentBaseName" "ne" "lasers-reading" }}
+      {{- if $progs }}
+      <ul class="programmes">
+        {{- range $progs.ByWeight }}
+        <li>
+          <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+          {{ with .Params.summary }}<p>{{ . }}</p>{{ end }}
+        </li>
+        {{- end }}
+      </ul>
+      {{- else }}
+      <div class="programmes-text">{{ .Content }}</div>
+      {{- end }}
+    </div>
+  </section>
+  {{- end }}
+
+  {{- with site.GetPage "/research/femtosecond-photonics" }}
+  <section class="home-research" aria-labelledby="h-research">
+    <div class="section-head">
+      <h2 id="h-research">{{ (site.GetPage "/research").Title }}</h2>
+      {{ with site.GetPage "/research" }}<a href="{{ .RelPermalink }}">{{ i18n "all_research" }}</a>{{ end }}
+    </div>
+    <div class="feature">
+      {{- with resources.Get "images/home/lab-green-beam.jpg" }}
+      {{- $img := .Resize "1200x webp q78" }}
+      <img class="photo" src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}" alt="{{ i18n "photo_laser" }}" loading="lazy">
+      {{- end }}
+      <div class="feature-text">
+        <h3>{{ .Title }}</h3>
+        {{ with .Params.summary }}<p>{{ . }}</p>{{ end }}
+        <p><a class="button button--ghost" href="{{ .RelPermalink }}">{{ i18n "read_more" }}</a></p>
+      </div>
+    </div>
+  </section>
+  {{- end }}
+
+  {{- with site.GetPage "/people" }}
+  <section class="home-people" aria-labelledby="h-people">
+    <div class="section-head">
+      <h2 id="h-people">{{ .Title }}</h2>
+      <a href="{{ .RelPermalink }}">{{ i18n "staff_all" }}</a>
+    </div>
+    <ul class="staff">
+      {{- range (where .Pages "Params.active" "ne" false).ByWeight }}
+      <li><a href="{{ .RelPermalink }}">
+        <span class="staff-name">{{ .Title }}</span>
+        <span class="staff-meta">{{ with .Params.role }}{{ . }}{{ else }}{{ delimit (first 3 (.Params.research_interests | default slice)) ", " }}{{ end }}</span>
+      </a></li>
+      {{- end }}
+    </ul>
+  </section>
+  {{- end }}
+
+  {{- $news := where site.RegularPages "Section" "news" }}
+  {{- with first 3 $news.ByDate.Reverse }}
+  <section class="home-news" aria-labelledby="h-news">
+    <div class="section-head">
+      <h2 id="h-news">{{ i18n "latest_news" }}</h2>
+      {{ with site.GetPage "/news" }}<a href="{{ .RelPermalink }}">{{ i18n "all_news" }}</a>{{ end }}
+    </div>
+    <ul class="news-list">
+      {{- range . }}
+      <li>
+        {{ partial "date.html" .Date }}
+        <div>
+          <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+          {{ with .Params.summary }}<p>{{ . }}</p>{{ end }}
+        </div>
+      </li>
+      {{- end }}
+    </ul>
+  </section>
+  {{- end }}
+</div>
 {{ end }}
