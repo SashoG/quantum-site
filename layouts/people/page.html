@@ -45,7 +45,11 @@
       </ul>
       {{- end }}
 
+      {{- if .Params.body_lang }}
+      <div lang="{{ .Params.body_lang }}">{{ .Content }}</div>
+      {{- else }}
       {{ .Content }}
+      {{- end }}
     </div>
   </div>
 </article>

@@ -149,6 +149,7 @@ main.container > article h1, .people-list + .people-extra h2 { color: var(--whit
 /* Course page: syllabus text with the facts in the right margin. */
 main.container > article.course { max-width: none; }
 .course-body { display: grid; gap: var(--s4) var(--s5); }
+.course-body > *, .person-body > * { min-width: 0; }   /* long URLs must not widen the grid (reflow at 320 px) */
 @media (min-width: 60rem) {
   .course-body { grid-template-columns: minmax(0, var(--measure)) 17rem; align-items: start; }
   .course-facts { order: 2; position: sticky; top: var(--s3); grid-template-columns: 1fr; gap: 0;
@@ -194,6 +195,7 @@ main.container > article.course { max-width: none; }
 
 @media (max-width: 52rem) {
   .site-header { position: sticky; top: 0; z-index: 30; backdrop-filter: blur(8px); }
+  html { scroll-padding-top: 6rem; }   /* anchors and focused elements are not hidden under the sticky header */
   .header-inner { flex-wrap: nowrap; padding-block: var(--s2); }
   .brand-sub { display: none; }
   .brand-title { font-size: 1.35rem; }
@@ -239,10 +241,13 @@ main.container > article.course { max-width: none; }
 .prose img { border-radius: 8px; margin-block: var(--s3) var(--s1); }
 .prose p:has(> em:only-child) { color: var(--muted); font-size: var(--step--1); margin-top: 0; }   /* image captions */
 .prose p:has(> img) + p:has(> img) { margin-top: calc(-1 * var(--s1)); }
-.prose table, article table:not(.course-table) {
-  display: block; overflow-x: auto; max-width: 100%; border-collapse: collapse;
+/* Markdown tables are wrapped in a keyboard-scrollable region (layouts/_markup/render-table.html). */
+.table-scroll {
+  overflow-x: auto; max-width: 100%; margin: 0 0 1em;
   background: var(--panel); border: 1px solid var(--line); border-radius: 8px;
 }
+.table-scroll table { display: table; overflow: visible; border-collapse: collapse; margin: 0; }
+.prose .align-left { text-align: left; } .prose .align-center { text-align: center; } .prose .align-right { text-align: right; }
 .prose th, .prose td { padding: 0.6rem 1rem; border-bottom: 1px solid var(--line); }
 .prose tr:last-child td { border-bottom: 0; }
 .prose th { color: var(--muted); font-weight: 600; white-space: nowrap; }
@@ -293,9 +298,9 @@ main.container > article.person { max-width: none; }
 /* People list */
 .people-list .person-card { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: var(--s2) var(--s3); position: relative; }
 .people-list .person-card:hover { border-color: var(--green); }
-.people-list .person-card h3 { font-size: 1.5rem; }
-.people-list .person-card h3 a { color: var(--white); text-decoration: none; }
-.people-list .person-card h3 a::after { content: ""; position: absolute; inset: 0; }
+.people-list .person-card h2 { font-size: 1.5rem; }
+.people-list .person-card h2 a { color: var(--white); text-decoration: none; }
+.people-list .person-card h2 a::after { content: ""; position: absolute; inset: 0; }
 .people-extra { max-width: none; }
 .people-extra h2 { font-size: var(--step-3); }
 .people-extra ul { color: var(--ink); }

@@ -2,6 +2,7 @@
 title: "Международно сътрудничество"
 weight: 40
 summary: "Университети и институти, с които катедрата е работила."
+body_lang: en
 ---
 
 - [Friedrich-Schiller-University, Institute of Optics and Quantum Electronics, Jena, Germany](http://www.ioq.uni-jena.de/)

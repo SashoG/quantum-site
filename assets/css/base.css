@@ -60,6 +60,8 @@ h2 { font-size: var(--step-3); }
 h3 { font-size: var(--step-1); }
 p, ul, ol, dl, table { margin: 0 0 1em; }
 p, li { text-wrap: pretty; }
+.prose { overflow-wrap: break-word; }
+.prose a { overflow-wrap: anywhere; }   /* bare URLs and DOIs wrap instead of overflowing */
 
 a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
 a:hover { text-decoration-thickness: 2px; }
@@ -148,7 +150,7 @@ main.container > article, .prose { max-width: var(--measure); }
 /* People */
 .people-list { list-style: none; padding: 0; display: grid; gap: var(--s4); grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); }
 .person-card { display: flex; gap: var(--s2); align-items: center; }
-.person-card h3 { margin: 0; font-size: var(--step-1); }
+.person-card h2 { margin: 0; font-size: var(--step-1); }
 .person-card p { margin: 0.2rem 0 0; font-family: var(--font-ui); font-size: var(--step--1); }
 .person-card .person-photo { width: 84px; height: 84px; }
 .person-photo { border-radius: 50%; object-fit: cover; }

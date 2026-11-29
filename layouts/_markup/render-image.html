@@ -1,15 +1,22 @@
 {{- /*
   Image render hook.
   Images from assets/images, written as "/images/<path>" (Pages CMS media "images", ARCHITECTURE.md §9),
-  are resized by Hugo (max 1200 px wide, WebP) and get width/height and lazy loading.
+  are resized by Hugo (max 1200 px wide, WebP, plus 600/800 px variants in srcset) and get width/height.
+  The first image of a page is the likely LCP element: it loads eagerly with high priority; the rest lazily.
   Other sources are rendered as-is.
 */ -}}
 {{- $src := .Destination -}}
 {{- $alt := .PlainText -}}
 {{- with and (strings.HasPrefix $src "/images/") (resources.Get (strings.TrimPrefix "/" $src)) -}}
   {{- $img := . -}}
+  {{- $orig := . -}}
   {{- if gt $img.Width 1200 }}{{ $img = $img.Resize "1200x webp" }}{{ else }}{{ $img = $img.Process "webp" }}{{ end -}}
-<img src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}" alt="{{ $alt }}" loading="lazy" decoding="async">
+  {{- $srcset := "" -}}
+  {{- if gt $img.Width 700 }}{{ $srcset = printf "%s 600w" ($orig.Resize "600x webp").RelPermalink }}{{ end -}}
+  {{- if gt $img.Width 900 }}{{ $srcset = printf "%s, %s 800w" $srcset ($orig.Resize "800x webp").RelPermalink }}{{ end -}}
+  {{- with $srcset }}{{ $srcset = printf "%s, %s %dw" . $img.RelPermalink $img.Width }}{{ end -}}
+  {{- $first := eq $.Ordinal 0 -}}
+<img src="{{ $img.RelPermalink }}"{{ with $srcset }} srcset="{{ . }}" sizes="(max-width: 44rem) 100vw, 40rem"{{ end }} width="{{ $img.Width }}" height="{{ $img.Height }}" alt="{{ $alt }}"{{ if $first }} fetchpriority="high"{{ else }} loading="lazy"{{ end }} decoding="async">
 {{- else -}}
   {{- if strings.HasPrefix $src "/images/" }}{{ warnf "%s: image %q not found in assets/" $.Page.File.Path $src }}{{ end -}}
 <img src="{{ $src }}" alt="{{ $alt }}" loading="lazy">

@@ -1,6 +1,6 @@
 {{ define "main" }}
 <article>
   {{ partial "page-head.html" . }}
-  <div class="prose">{{ .Content }}</div>
+  <div class="prose"{{ with .Params.body_lang }} lang="{{ . }}"{{ end }}>{{ .Content }}</div>
 </article>
 {{ end }}

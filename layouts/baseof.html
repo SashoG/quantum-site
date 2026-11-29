@@ -6,6 +6,10 @@
 <body>
   <a class="skip-link" href="#main">{{ i18n "skip_to_content" }}</a>
   {{ partial "header.html" . }}
+  {{- /* Synchronous, right after the header: the mobile menu collapses before the page below is
+         laid out (a deferred script made the page jump by the menu height, CLS ≈ 0.5). */}}
+  {{- $js := resources.Get "js/main.js" | minify | fingerprint }}
+  <script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}"></script>
   <main id="main" class="container">
     {{- block "main" . }}{{ end }}
   </main>

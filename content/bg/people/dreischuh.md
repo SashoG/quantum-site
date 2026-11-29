@@ -8,6 +8,7 @@ research_interests:
 - нелинейна оптика
 - свръхкъси импулси
 - сингулярна оптика
+body_lang: en
 ---
 
 [Автобиография (PDF)](/materials/dreischuh/cv-ald.pdf) · [Условия за ползване на статиите (PDF)](/materials/dreischuh/terms-of-use.pdf)

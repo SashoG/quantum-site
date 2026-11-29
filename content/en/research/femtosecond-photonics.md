@@ -31,21 +31,21 @@ For controlling the in-resonator dispersion, from the active medium, a system of
 
 Afterwards, a GRENOUILLE femtosecond measuring system was purchased, whick works based on the FROG (frequency-resolved optical gating) technique, together with the necessary software for data analysis. Additionally power and energy meters and an ultrafast oscilloscope were also purchased.
 
-![FROG data, aquired during optimal laser regime and small de-tuning.](/images/research/fslab/image6.png)
+![FROG data, acquired during optimal laser regime and small de-tuning.](/images/research/fslab/image6.png)
 
-![FROG data, aquired during optimal laser regime and small de-tuning.](/images/research/fslab/image7.png)
+![FROG data, acquired during optimal laser regime and small de-tuning.](/images/research/fslab/image7.png)
 
-*FROG data, aquired during optimal laser regime and small de-tuning.*
+*FROG data, acquired during optimal laser regime and small de-tuning.*
 
-Differentregimes of the built femtosecond oscillator were investigated, by using an in-reseonator compression with chirped mirrors. In the figure below the FROG-data, aquired, are shown when the laser pulse is optimized, and with a small de-tuning. With optimised pulse, the duration is 67 fs, and in the other case - more than 80fs.
+Different regimes of the built femtosecond oscillator were investigated, by using an in-reseonator compression with chirped mirrors. In the figure below the FROG-data, acquired, are shown when the laser pulse is optimized, and with a small de-tuning. With optimised pulse, the duration is 67 fs, and in the other case - more than 80fs.
 
 Having this experience, under different project, another femtosecond oscillator was purchased from Quantonix (*Ti:Light*), as well as an amplifier. The output energy of a single femtosecond pulse was up to 2.5 mJ with 1kHz repetition rate. The laser is pumped via SHG of CW Nd:YVO₄ laser ( λ=532nm ) with pumping power of around 3W, the output is around 200mW with the central wavelength of 800nm.
 
 The ability of controlling pulse duration between 110 fs and 35 fs, by changing the depth of penetration of the beam in the in-resonator prism is shown in the figure below.
 
-![Dependancy of the pulse length duration on depth of prism penetration, lead by the total dispersion of the resonator. Black curve (circles) - experime](/images/research/fslab/image9.png)
+![Dependence of the pulse length duration on depth of prism penetration, lead by the total dispersion of the resonator. Black curve (circles) - experime](/images/research/fslab/image9.png)
 
-*Dependancy of the pulse length duration on depth of prism penetration, lead by the total dispersion of the resonator. Black curve (circles) - experimental data; red curve (squared) - numerical data. Images (right) - measured FROG-data at three characteristic positions.*
+*Dependence of the pulse length duration on depth of prism penetration, lead by the total dispersion of the resonator. Black curve (circles) - experimental data; red curve (squared) - numerical data. Images (right) - measured FROG-data at three characteristic positions.*
 
 Additionally built cascade of chirped mirrors, onto which, the beam has multiple reflections (see figure below),with which the *Ti:Light* laser steadily delivers sub-25fs pulses.
 
@@ -67,11 +67,11 @@ The next figure shows an overview of the system for coherent short wavelength ge
 
 *Overview of the laser system for generating coherent short wavelengths, using HHG (high harmonics generation) in hollow waveguide*
 
-Next figure represents the first successful generation of 25-th, 27-th и 29-th harmonic of the laser in Ar gas and the tunability, depending on the gas pressure.
+Next figure represents the first successful generation of 25-th, 27-th and 29-th harmonic of the laser in Ar gas and the tunability, depending on the gas pressure.
 
-![Relative intensities of 25-th, 27-th и 29-th harmonic of Ti:Sapphire laser in Ar.](/images/research/fslab/image13.png)
+![Relative intensities of 25-th, 27-th and 29-th harmonic of Ti:Sapphire laser in Ar.](/images/research/fslab/image13.png)
 
-*Relative intensities of 25-th, 27-th и 29-th harmonic of Ti:Sapphire laser in Ar.*
+*Relative intensities of 25-th, 27-th and 29-th harmonic of Ti:Sapphire laser in Ar.*
 
 UP
 

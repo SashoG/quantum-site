@@ -23,7 +23,11 @@
 {{- end }}
 {{- $design := site.Params.design | default "bench" }}
 {{- $css := slice (resources.Get "css/fonts.css") (resources.Get "css/base.css") (resources.Get (printf "css/themes/%s.css" $design)) | resources.Concat "css/main.css" | minify | fingerprint }}
-<link rel="preload" href="{{ "fonts/sofia-sans-cyrillic-wght-normal.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+{{- /* Preload the faces used above the fold (body + headings) for the page language, so the
+       font swap does not shift the layout. Latin is needed on BG pages too (digits, punctuation). */}}
+{{- $fonts := slice "sofia-sans-latin-wght-normal" "sofia-sans-extra-condensed-latin-wght-normal" }}
+{{- if eq site.Language.Lang "bg" }}{{ $fonts = slice "sofia-sans-cyrillic-wght-normal" "sofia-sans-latin-wght-normal" "sofia-sans-extra-condensed-cyrillic-wght-normal" }}{{ end }}
+{{- range $fonts }}
+<link rel="preload" href="{{ printf "fonts/%s.woff2" . | relURL }}" as="font" type="font/woff2" crossorigin>
+{{- end }}
 <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
-{{- $js := resources.Get "js/main.js" | minify | fingerprint }}
-<script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>
