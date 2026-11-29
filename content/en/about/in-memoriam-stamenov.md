@@ -9,7 +9,18 @@ weight: 30
 
 Assoc. Prof. Konstantin Stamenov was one of the pioneers of quantum electronics and laser technology in Bulgaria, the founder of the Department of Quantum Electronics and of the Laboratory of Laser Technique at the Faculty of Physics.
 
-On 28 January 2003 the Faculty Board decided that auditorium No 428 in building B be named "Auditorium docent Stamenov". In 2005 the department established the memorial fund "Assoc. Prof. K. Stamenov".
+On 28 January 2003 the Faculty Board decided that auditorium 428 in building B be named "Assoc. Prof. Stamenov Auditorium". The department's proposal acknowledges his contribution:
+
+- to the construction of building A of the Faculty of Physics;
+- to the design and construction of the building of the Institute of Laser Technique and the Institute of Physics and Technology of Semiconductors;
+- to establishing quantum electronics and laser technology as a field of research and teaching at the Faculty of Physics;
+- to founding and leading for many years the research laboratory of laser technique (later renamed the Institute of Laser Technique, and then the Laboratory of Laser Technique);
+- to founding and leading for many years the Department of Quantum Electronics;
+- through his 35 years of teaching in the Departments of Technical Physics, Radiophysics and Electronics, and Quantum Electronics of the Faculty of Physics.
+
+Assoc. Prof. Stamenov held the Honorary Badge of Sofia University "St. Kliment Ohridski" with blue ribbon, was awarded the title "Honoured Scientist" and was an honorary member of the Union of Physicists in Bulgaria.
+
+In 2005 the department established the memorial fund "Assoc. Prof. K. Stamenov" to equip the auditorium, fund an award for a student with excellent results and set up a memorial corner.
 
 ## Condolences and reminiscences
 
@@ -409,6 +420,6 @@ St.Petersburg State Institute of Fine Mechanics & Optics (Technical University)
 
 14 Sablinskaya Str., 197101, St.Petersburg, Russia
 
-### От колегите - Випуск 1950 г.
+### From his classmates — class of 1950
 
 [Letter (PDF)](/materials/archive/stamenov-class-of-1950.pdf)

@@ -2,11 +2,10 @@
 title: "Международно сътрудничество"
 weight: 40
 summary: "Университети и институти, с които катедрата е работила."
-body_lang: en
 ---
 
-- [Friedrich-Schiller-University, Institute of Optics and Quantum Electronics, Jena, Germany](http://www.ioq.uni-jena.de/)
-- [OCR group, Laboratory of Laser Physics University Paris-13, Paris, France](http://www-lpl.univ-paris13.fr/uk/ocr.awp)
-- [Laboratoire d'Optique Appliquée (LOA) ENSTA, Palaiseau, France](http://loa.ensta-paristech.fr/)
-- [Nonlinear Physics Centre, The Australian National University](http://wwwrsphysse.anu.edu.au/nonlinear/)
-- [Nonlinear optics and lasers laboratory, Department of Electrical Engineering Physical Electronics, The Iby and Aladar Fleischman Faculty of Engineering, Tel Aviv University](http://www.eng.tau.ac.il/research/laboratories/NonlinearOptics/index.html)
+- [Университет „Фридрих Шилер“, Институт по оптика и квантова електроника, Йена, Германия](https://www.physik.uni-jena.de/en/60/institute-for-optics-and-quantum-electronics/)
+- [Група OCR, Лаборатория по лазерна физика, Университет Париж 13, Париж, Франция](https://www.lpl.univ-paris13.fr/)
+- [Лаборатория по приложна оптика (LOA), ENSTA, Палезо, Франция](http://loa.ensta.fr/)
+- [Център по нелинейна физика, Австралийски национален университет, Канбера, Австралия](https://physics.anu.edu.au/research/ftp/nlpc/)
+- [Лаборатория по нелинейна оптика, Катедра по физична електроника, Инженерен факултет „Иби и Аладар Флайшман“, Университет на Тел Авив, Израел](https://en-engineering.tau.ac.il/School-of-Electrical-Engineering/Physical_Electronics?tab=1)

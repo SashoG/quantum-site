@@ -6,10 +6,11 @@ email: a.gaydardzhiev@phys.uni-sofia.bg
 research_interests:
 - nonlinear optics
 - solid-state lasers
-- short pulses
+- ultrashort pulses
 - applications of lasers
 links:
   scholar: https://scholar.google.com/citations?user=iO7WdzEAAAAJ
+  orcid: https://orcid.org/0000-0001-9419-494X
 weight: 20
 active: true
 ---

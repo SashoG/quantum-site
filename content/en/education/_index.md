@@ -6,16 +6,12 @@ menus:
 summary: "Bachelor's and master's programmes, courses and lab exercises."
 ---
 
-The department teaches in the following programmes (curricula are available in Bulgarian):
+Syllabi of all courses: [Courses](/courses/). [Interesting material on lasers and optics](/education/lasers-reading/).
 
-| Level | Programme | Mode |
-|---|---|---|
-| Bachelor | Photonics and Laser Physics | full-time |
-| Bachelor | Physics and Engineering Physics — laser physics block | full-time |
-| Master | Engineering Physics — Quantum Electronics and Laser Technology | full-time and part-time |
+## Elective courses for all programmes
 
-Course descriptions: [Courses](/courses/).
+All compulsory courses of the Photonics and Laser Physics programme, when taught in the respective semester, are offered as electives to the other programmes of the faculty. They are listed in the [curriculum of the programme](/education/photonics-laser-physics/); a sample plan for the Physics and Engineering Physics programmes is in the [bachelor's block](/education/bachelor-laser-block/).
 
-All compulsory courses of the Photonics and Laser Physics programme are also offered as electives to the other programmes of the faculty.
+## Faculty-wide laboratory course
 
-In the faculty-wide laboratory course "Modern Experimental Methods", the department runs the exercise "CW diode-pumped laser: design and main characteristics" ([instructions, PDF, in Bulgarian](/materials/practicum/cw-laser.pdf)).
+In the laboratory course "Modern Experimental Methods", compulsory for all bachelor's students of Physics and Engineering Physics, the department runs the exercise "CW laser pumped by a semiconductor laser: design and main characteristics". [Instructions (PDF, in Bulgarian)](/materials/practicum/cw-laser.pdf)

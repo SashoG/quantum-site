@@ -8,14 +8,13 @@ research_interests:
 - нелинейна оптика
 - свръхкъси импулси
 - сингулярна оптика
-body_lang: en
 ---
 
 [Автобиография (PDF)](/materials/dreischuh/cv-ald.pdf) · [Условия за ползване на статиите (PDF)](/materials/dreischuh/terms-of-use.pdf)
 
-Списъкът с публикации е на английски.
+Библиографските данни са на езика на оригинала.
 
-## A. Articles in scientific journals
+## A. Статии в научни списания
 
 - **Divergence of long-range Bessel-Gaussian beams with truncated coaxial rings** — N. Dimitrov, M. Zhekova, A. Dreischuh. Photonics, vol. 13, 483 (2026). [PDF](/materials/dreischuh/a99.pdf)
 - **Controlling the Gouy phase of coherent beams by necklace-like structures of optical vortices** — N. Gorunski, G. Maleshkov, A. Stefanov, M. Mincheva, E. Lazarov, I. Stefanov, L. I. Stoyanov, A. Dreischuh. J. Opt. Soc. Am. B, vol. 43, 1410-1420 (2026). [PDF](/materials/dreischuh/a98.pdf)
@@ -117,7 +116,7 @@ body_lang: en
 - **Induced steepening of femtosecond pulses** — S. G. Dinev and A. A. Dreischuh. Opt. Quant. Electron., vol. 23, pp. 639-647 (1991). [PDF](/materials/dreischuh/a2.pdf)
 - **Sum-frequency generation in the XUV** — S. G. Dinev and A. A. Dreischuh. Opt. Quant. Electron., vol. 23, pp. 91-97 (1991). [PDF](/materials/dreischuh/a1.pdf)
 
-## B. Articles in Proceedings of SPIE
+## B. Статии в Proceedings of SPIE
 
 - **Vortex interactions revisited: Formation of stable elementary cells for creation of rigid vortex lattices** — L. Stoyanov, N. Gorunski, M. Zhekova, I. Stefanov, A. Dreischuh. Proc. of SPIE vol. 11047, Art. # 110471D (2019). [PDF](/materials/dreischuh/spie-2019.pdf)
 - **Dispersion control in a folded 4-f system for shaping femtosecond laser pulses** — N. Dimitrov, P. Lazarova, L. Stoyanov, I. Stefanov, A. Dreischuh. Proc. of SPIE vol. 10226, Art. # 102261D (2017). [PDF](/materials/dreischuh/spie-2017.pdf)
@@ -153,7 +152,7 @@ body_lang: en
 - **Experimental investigation of computer-synthesized holograms for generation of ring dark solitary waves and optical vortex solitons** — D. Neshev, A. Dreischuh, V. Kamenov, I. Stefanov, S. Dinev, W. Fliesser and L. Windholz. Proc. SPIE, vol. 3052, pp. 258-262 (1996). [PDF](/materials/dreischuh/spie-1996-4.pdf)
 - **Pico- and femtosecond pulses in the UV and XUV** — S. G. Dinev and A. A. Dreischuh. Proc. SPIE, vol.1403, pp. 427-430 (1990). [PDF](/materials/dreischuh/spie-1990.pdf)
 
-## C. Full text conference contributions
+## C. Пълнотекстови доклади на конференции
 
 - **Two dimensional dark spatial solitons** — A. Dreischuh, S. Baluschev, I. Velchev, D. Neshev, S. Dinev and O. Marazov. Proc. of the 8th Internat. School on Quantum El ctronics "Lasers and Applications". Sept. 29 - Oct. 4., 1994, Varna, Bulgaria, pp.327-332.
 - **Picosecond pulse shaping and shortening by spatial windowing of induced-deflected probe wave** — S. Dinev, A. Dreischuh, S. Baluschev, and E. Eugenieva. Technical Digest of the 4th European Quantum Electronics Conference, P.De Natale et al. (Eds). Sept. 10-13, 1993, Firenze, Italy, vol. I, pp. 244-247.
@@ -161,7 +160,7 @@ body_lang: en
 - **Propagation of ring dark solitary waves in saturable self-defocusing media** — E. D. Eugenieva, A. A. Dreischuh. Advanced Photonics with Second-order Optically Nonlinear Processes, A. D. Boardman et al. (eds.). (Kluwer Academic Publishers, Netherlands,1999) pp. 215-218.
 - **Nonlinear Optical Properties of Atoms and Ions in the XUV** — S. G. Dinev and A. A. Dreischuh. Proc. of the XXVI-th Colloquium Spectroscopicum International CSI'89, Sofia, vol.VI, pp. 36-45(1989).
 
-## D. Conference contributions
+## D. Доклади на конференции
 
 - **Multi-spot focal pattern formation and beam reshaping by mixing square-shaped and hexagonal vortex lattices** — L. Stoyanov, G. Maleshkov, M. Zhekova, I. Stefanov, G. G. Paulus, A. Dreischuh. Internat. Conf. of Quantum, Nonlinear and Nanophotonics 2019 (ICQNN 2019) and Symposium on Nanomaterials and Nanotechnologies (SNN 2019) (Sept. 02-05.2019, Sofia, Bulgaria).
 - **Controllable multi-spot focal arrays created by optical vortex lattices** — L. Stoyanov, G. Maleshkov, M. Zhekova, I. Stefanov, G. G. Paulus and A. Dreischuh. Humboldt-Kolleg Science without Borders: Alexander von Humboldt's Concept in Today's World (Sept. 18-21, 2019, Varna, Bulgaria).
@@ -261,16 +260,16 @@ body_lang: en
 - **Phase modulation and pulse compression in the 5p6- transition of Xe I** — S. G. Dinev and A. A. Dreischuh. 22-nd Conf. of EGAS,. July 10-13, 1990, Upsala, Sweeden.
 - **Nonlinear optical properties of atoms and ions in the XUV** — S. G. Dinev and A. A. Dreischuh. X-th School on Coherent Optics "Quantum Optics III",. Sept. 18-26, 1989, Ustron, Poland, p. 21.
 
-## E. Internal reports
+## E. Вътрешни доклади
 
 - **Energy-pooling and Associative Ioniozation Involving Sr (51P1) and Sr (41D2) levels** — D. Gruber, A. Dreischuh, U. Reiter-Domiaty, S. Dinev, L. Windholz. Inst. fur Experimentalphysik, Technische Universitat Graz, Interne Berichte, Heft 28 (Nov. 1996).
 - **Conical and Collimated Emission in Dense Sodium Vapour** — U. Reiter-Domiaty, D. Gruber, K. Iskra, R. Polly, L. Windholz, A. Dreischuh, V. Kamenov. Inst. fur Experimentalphysik, Technische Universitat Graz, Interne Berichte, Heft 31 (Aug. 1997).
 
-## F. Translation in Bulgarian
+## F. Преводи на български език
 
 - **Wolfgang Demtroder, Laser-Spektroskopie: Grundlagen und Anwendungen, 2nd Ed., Springer-Verlag (Berlin, Heidelberg, New York), ISBN 3-540-52601-3** — To be published.
 
-## G. Some invited talks
+## G. Някои поканени доклади
 
 - **Far-Field Beam Shaping By Singular Optical Lattices** — A. Dreischuh. High Intensity Coherent Nonlinear Optics (HICONO) Network Fellow Meeting (June 20, 2019, Nessebar, Bulgaria).
 - **The light, the lasers, and the Nobel prices in physics for 2019** — A. Dreischuh. The first of a series of lectures The World of Physics Life (Feb. 14, 2019, Sofia City Library, Sofia, Bulgaria). *** The same talk is presented at the 47-th National conference devoted to the problems of the education in physics (April 4-7, 2019, Veliko Tarnovo, Bulgaria);. *** ***The same talk is presented at the July Seminar of the Bulgarian Physical Union Modern Trends in Physics (July 4, 2019, Faculty of Physics, Sofia University, Sofia, Bulgaria).

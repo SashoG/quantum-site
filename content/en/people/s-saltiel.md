@@ -60,7 +60,7 @@ Content migrated from his personal page on the old department site.
 | 1997-1999 totally 12 months | Universite Paris- Nord , France | Lab. de Physique des Lasers | P. A. S. T. position |
 | April 2000, February, 2002, March, 2003, April, 2004 May-June 2006 | Ecole Politecnique /ENSTA/LOA | Lab. d’Optique Appliquee | Visiting Researcher |
 | May, 2000, April , 2003, March, 2004, July, 2005 Febr ., 2006, Febr ., 2007 February , 2008 | Universite Paris-Nord , France | Lab. de Physique des Lasers | Visiting Professor |
-| 21.06 - 17.08 2000 | Austranian Natuonal Unive rsity , Research School of Physical Sciences | Optical Science Center | Visiting Professor |
+| 21.06 - 17.08 2000 | Australian National University , Research School of Physical Sciences | Optical Science Center | Visiting Professor |
 | 2001 - 6 months (01.02 -31.07) 2005 - 3 months (01.02 -31.04) | Universite Paris- Nord , France | Lab. de Physique des Lasers, CNRS | Chercheur Associe (CNRS) |
 | May , 2003 | Milwaukee University | Physics Department | Visiting Professor |
 | 2003 - 3 months (08.06 -08.09) 2006 - 4 months (12.03 -12.05;15.07-15.09) 2007 – 4 months May-June & Aug-Oct 2008 – 15 June- 15 Sept. | Australian National University , Research School of Physical Sciences | Nonlinear Physics Group | Visiting Professor |
@@ -110,7 +110,8 @@ M.Sc. STUDENTS SUPERVISED > 25
 - Optical Society of America - member
 - European Physical Society - member
 - Scientific Board of Radiophysics, Physical and Quantum Electronics - Scientific Secretary
-- Award of Bulgarian Ministry of Education and Science - 1985. - Award of University of Sofia, HONORARY MEDAL, I degree - 2000
+- Award of Bulgarian Ministry of Education and Science - 1985
+- Award of University of Sofia, HONORARY MEDAL, I degree - 2000
 
 
 ### Books
@@ -167,9 +168,9 @@ M.Sc. STUDENTS SUPERVISED > 25
 
 ## Teaching at Sofia University
 
-- ЛАЗЕРНА ТЕХНИКА I част 45 часа
-- ЛАЗЕРНА ТЕХНИКА II част 45 часа
-- ФОТОННИ СТРУКТУРИ 30+15 часа 
+- Laser Technique, part I — 45 hours
+- Laser Technique, part II — 45 hours
+- Photonic Structures — 30 + 15 hours
 
 ## Collaborations
 

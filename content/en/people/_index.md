@@ -3,6 +3,7 @@ title: "People"
 menus:
   main:
     weight: 20
+summary: "Staff, former members of the department and PhD graduates."
 ---
 
 ## Former members

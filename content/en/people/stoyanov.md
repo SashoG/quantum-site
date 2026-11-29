@@ -14,7 +14,7 @@ active: true
 
 ## Publications
 
-[ResearchGate](https://www.researchgate.net/profile/Lyubomir-Stoyanov) · 206 citations without self-citations (SCOPUS, last update 31.01.2025), h-index - 8
+[ResearchGate](https://www.researchgate.net/profile/Lyubomir-Stoyanov) · 206 citations without self-citations (SCOPUS, last update 31.01.2025), h-index 8
 
 ### A. Publications in scientific journals with impact factor
 
@@ -40,7 +40,7 @@ active: true
 - L. Stoyanov, S. Topuzoski, I. Stefanov, L. Janicijevic, A. Dreischuh, „Far field diffraction of an optical vortex beam by a fork-shaped grating,” Optics Communications, vol. 350, pp. 301-308 (2015). [https://doi.org/10.1016/j.optcom.2015.04.020](https://doi.org/10.1016/j.optcom.2015.04.020)
 - L. Stoyanov, G. Maleshkov, I. Stefanov, and A. Dreischuh, „Initiating self-focusing of beams carrying spatial phase singularities,” J. Opt. Soc. Am. B, vol. 31, pp. 1159-1164 (2014). [https://doi.org/10.1364/JOSAB.31.001159](https://doi.org/10.1364/JOSAB.31.001159)
 
-### B. Publications in proceedings of spie
+### B. Publications in Proceedings of SPIE
 
 - M. C. Morales, D. Rocco, L. Xu, M. Rahmani, V. F. Gili, A. Komar, N. Dimitrov, L. Stoyanov, M. Lysevych, F. Karouta, A. Dreischuh, H. Hoe Tan, G. Leo, C. De Angelis, C. Jagadish, A. E. Miroshnichenko, and D N. Neshev “Infrared imaging in nonlinear GaAs metasurfaces”, Proc. SPIE 11201, SPIE Micro + Nano Materials, Devices, and Applications 2019, 112011S (31 December 2019); [https://doi.org/10.1117/12.2541224](https://doi.org/10.1117/12.2541224)
 - L. Stoyanov, G. Maleshkov, M. Zhekova, I. Stefanov, G. G. Paulus and A. Dreischuh, “Multi-spot focal pattern formation and beam reshaping by mixing square-shaped and hexagonal vortex lattices” Proc. SPIE 11332, International Conference on Quantum, Nonlinear, and Nanophotonics 2019 (ICQNN 2019), 113320J (30 December 2019); [https://doi.org/10.1117/12.2554013](https://doi.org/10.1117/12.2554013)
@@ -49,7 +49,7 @@ active: true
 - N. Dimitrov, L. Stoyanov, I. Stefanov, A. Dreischuh, P. Hansinger, and G. G. Paulus, „Evaluation of pulse front tilt measurement of femtosecond laser pulses,” Proc. of SPIE vol. 9447, Art. # 94471E (2015). [https://doi.org/10.1117/12.2180268](https://doi.org/10.1117/12.2180268)
 - G. Maleshkov, L. Stojanov, I. Stefanov, A. Dreischuh, „Controllable bright beam self-focusing initiated by singular dark beams,” Proc. of SPIE vol. 8770, Art. # 87701H (2013). [https://doi.org/10.1117/12.2012434](https://doi.org/10.1117/12.2012434)
 
-### C. Publications in journals with peer review process
+### C. Publications in peer-reviewed journals
 
 - L. Stoyanov, G. Maleshkov, M. Zhekova, S. Topuzoski, I. Stefanov, G. G. Paulus, A. Dreischuh, “Manipulation of the topological charges of optical vortices: Recent results,” Annuaire de l’Université de Sofia “St. Kliment Ohridski”, Faculté de Physique, (2019). [https://www.phys.uni-sofia.bg/annual/archive/JubEdit2/full/GSU-Fizika-JubEdit2_02.pdf](https://www.phys.uni-sofia.bg/annual/archive/JubEdit2/full/GSU-Fizika-JubEdit2_02.pdf)
 - S. Topuzoski, Lj. Janicijevic, L. Stoyanov and A. Dreischuh “Transformation of HG(1,0) and HG(1,1) modes into beams with multiple vortices by the fork-shaped grating” Society of Physicists of Macedonia (2019). [http://hdl.handle.net/20.500.12188/1663](http://hdl.handle.net/20.500.12188/1663)
@@ -103,9 +103,9 @@ active: true
 - L. Stoyanov, G. Maleshkov, I. Stefanov, A. Dreischuh, „Self-focusing of beams carrying spatial phase singularities,” Control of Quantum Dynamics of Atoms, Molecules and Ensembles by Light (CAMEL 9), June 16-21, 2013 Nesebar, Bulgaria (Oral Presentation).
 - G. Maleshkov, L. Stojanov, I. Stefanov, A. Dreischuh, „Bright beam self-focusing initiated by singular dark beams,” XVII-th Internat. School on Quantum Electronics: Laser and Applications (ISQE 2012), Sept. 24-28 2012, Nesebar, Bulgaria. (Poster PE13).
 
-### E. Awards and scholarships
+### D. Awards and scholarships
 
-- 2023 - Return fellowship award granted by the Alexander von Humboldt Foundation
-- 2020 - Sofia city Municipality award for the best young scientist in Sofia University "St. Kliment Ohridski" for 2020.
-- 2019 - Postdoc research scholarship at the Institute of Optics and Quantum Electronics, Faculty of Physics and Astronomy, Friedrich Schiller University granted by the Alexander von Humboldt Foundation.
+- 2023 — Return fellowship award granted by the Alexander von Humboldt Foundation
+- 2020 — Sofia city Municipality award for the best young scientist in Sofia University "St. Kliment Ohridski" for 2020.
+- 2019 — Postdoc research scholarship at the Institute of Optics and Quantum Electronics, Faculty of Physics and Astronomy, Friedrich Schiller University granted by the Alexander von Humboldt Foundation.
 - Best Ph.D. Thesis for 2015 in Faculty of Physics, Sofia University "St. Kliment Ohridski", for the thesis entitled “Controllable generation and self-focusing of singular beams and characterization of ultrashort pulses”.

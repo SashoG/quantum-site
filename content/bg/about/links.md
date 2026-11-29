@@ -6,7 +6,6 @@ summary: "Външни сайтове по лазери, оптика и физ�
 
 *Външните връзки са пренесени от стария сайт; някои може да не работят.*
 
-
 - [LEOT Tutorial on Lasers](http://repairfaq.ece.drexel.edu/sam/CORD/leot/index.html)
 - [Physics links](http://www.physlink.com)
 - [Light bullets](http://www.sfu.ca/~renns/lbullets.html)

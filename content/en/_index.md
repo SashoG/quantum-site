@@ -2,10 +2,10 @@
 title: "Department of Quantum Electronics"
 summary: "Laser physics, nonlinear and singular optics, ultrashort laser pulses."
 cta:
-  - label: "Study with us"
-    page: "/education"
-  - label: "Research"
-    page: "/research"
+  - label: "Bachelor's programme"
+    page: "/education/photonics-laser-physics"
+  - label: "Master's programme"
+    page: "/education/master-quantum-electronics-laser-technology"
 facts:
   - value: "1966"
     label: "the first Nd:glass laser in Bulgaria was built at the Faculty of Physics"

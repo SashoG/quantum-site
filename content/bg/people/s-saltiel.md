@@ -7,114 +7,97 @@ weight: 900
 research_interests:
 - нелинейна оптика
 - каскадни нелинейни процеси
-body_lang: en
 ---
 
-Съдържанието е пренесено от личната му страница на стария сайт и е на английски.
+Съдържанието е пренесено от личната му страница на стария сайт. Библиографските данни (книги, статии, доклади, заглавия на дисертации) са на езика на оригинала.
 
-## Curriculum vitae
+## Автобиография
 
+### Образование
 
-### Education
-
-
-| Period | Name & Address of School | Subject | Degree | Date of award |
+| Период | Учебно заведение | Област | Степен | Година на присъждане |
 |---|---|---|---|---|
-| 1967-1973 | Moscow State University, Moscow | Nonlinear Optics | MSc* | 1973 |
-| 1974-1976 | Moscow State University, Moscow | Nonlinear Optics | PhD** | 1976 |
-| 1977-1995 | University of Sofia | Nonlinear Optics | DSc*** | 1995 |
+| 1967-1973 | Московски държавен университет, Москва | Нелинейна оптика | магистър* | 1973 |
+| 1974-1976 | Московски държавен университет, Москва | Нелинейна оптика | доктор** | 1976 |
+| 1977-1995 | Софийски университет | Нелинейна оптика | доктор на науките*** | 1995 |
 
-\* Title of Master's Thesis: Nonstationary Cascade Third Harmonic Generation Name of Supervisor: Prof. V.G.Tunkin
+\* Магистърска теза: Nonstationary Cascade Third Harmonic Generation. Научен ръководител: проф. В. Г. Тункин
 
-\*\* Title of PhD-Dissertation: Multiphoton Nonresonant Processes in Crystals Name of Supervisor: Prof. S.A.Akhmanov
+\*\* Дисертация за научната степен „доктор“: Multiphoton Nonresonant Processes in Crystals. Научен ръководител: проф. С. А. Ахманов
 
-\*\*\* Title of Doctoral Thesis: Multiphoton Processes in Crystals and Semiconductor Glasses
+\*\*\* Дисертация за научната степен „доктор на науките“: Multiphoton Processes in Crystals and Semiconductor Glasses
 
+### Професионален път
 
-### Academic and professional experience
-
-
-| Period | Name of Institution | Department | Rank / Function |
+| Период | Институция | Звено | Длъжност / функция |
 |---|---|---|---|
-| 1977-80 | University of Sofia, Sofia, Bulgaria | Physics | Lecturer |
-| 1980-87 | University of Sofia, Sofia, Bulgaria | Physics | Assist.Prof |
-| 1987-89 | University of California Irvine, USA | Chemistry | Visiting Researcher |
-| 1989-96 | University of Sofia, Bulgaria | Physics | Assoc. Prof. |
-| 1990-93 | University of Sofia, Bulgaria | Institute of Laser Technique | Director |
-| 1991-97 totally 11 months | Universite Paris- Nord , France | Lab. de Physique des Lasers | Visiting Professor |
-| 1997-1999 totally 12 months | Universite Paris- Nord , France | Lab. de Physique des Lasers | P. A. S. T. position |
-| 2001 - 6 months (01.02 -31.07) | Universite Paris- Nord , France | Lab. de Physique des Lasers, CNRS | Chercheur Associe (CNRS) |
-| 1992-present | Scientific Board on Radiophysics , Physical and Quantum Electronics |  | Scientific Secretary |
-| 1996-present | University of Sofia , Bulgaria | Physics | Professor |
-| 1993-present | Physics Department Board |  | Member |
-| 2004-present | Bulgarian Academy of Sciences (BAS) | Physics | Corresponding Member of BAS |
+| 1977-80 | Софийски университет, София, България | Физика | преподавател |
+| 1980-87 | Софийски университет, София, България | Физика | асистент |
+| 1987-89 | Калифорнийски университет, Ървайн, САЩ | Химия | гостуващ изследовател |
+| 1989-96 | Софийски университет, България | Физика | доцент |
+| 1990-93 | Софийски университет, България | Институт по лазерна техника | директор |
+| 1991-97, общо 11 месеца | Университет Париж-Север, Франция | Лаборатория по лазерна физика | гостуващ професор |
+| 1997-1999, общо 12 месеца | Университет Париж-Север, Франция | Лаборатория по лазерна физика | позиция P. A. S. T. |
+| 2001 - 6 месеца (01.02 -31.07) | Университет Париж-Север, Франция | Лаборатория по лазерна физика, CNRS | асоцииран изследовател (CNRS) |
+| 1992 - | Специализиран научен съвет по радиофизика, физична и квантова електроника |  | научен секретар |
+| 1996 - | Софийски университет, България | Физика | професор |
+| 1993 - | Факултетен съвет на Физическия факултет |  | член |
+| 2004 - | Българска академия на науките (БАН) | Физика | член-кореспондент на БАН |
 
+### Научни посещения
 
-### Scientific visits
-
-
-| Period | Name of Institution | Department | Rank / Function |
+| Период | Институция | Звено | Длъжност / функция |
 |---|---|---|---|
-| Dec.1987 - Sept. 1989 | University of California Irvine , USA | Chemistry | Visiting Researcher |
-| 1990 Sept., Oct. | Tel Aviv University , Israel | Chemistry | Visiting Professor |
-| 1991-97 totally 11 months | Universite Paris- Nord , France | Lab. de Physique des Lasers | Visiting Professor |
-| 1997-1999 totally 12 months | Universite Paris- Nord , France | Lab. de Physique des Lasers | P. A. S. T. position |
-| April 2000, February, 2002, March, 2003, April, 2004 May-June 2006 | Ecole Politecnique /ENSTA/LOA | Lab. d’Optique Appliquee | Visiting Researcher |
-| May, 2000, April , 2003, March, 2004, July, 2005 Febr ., 2006, Febr ., 2007 February , 2008 | Universite Paris-Nord , France | Lab. de Physique des Lasers | Visiting Professor |
-| 21.06 - 17.08 2000 | Austranian Natuonal Unive rsity , Research School of Physical Sciences | Optical Science Center | Visiting Professor |
-| 2001 - 6 months (01.02 -31.07) 2005 - 3 months (01.02 -31.04) | Universite Paris- Nord , France | Lab. de Physique des Lasers, CNRS | Chercheur Associe (CNRS) |
-| May , 2003 | Milwaukee University | Physics Department | Visiting Professor |
-| 2003 - 3 months (08.06 -08.09) 2006 - 4 months (12.03 -12.05;15.07-15.09) 2007 – 4 months May-June & Aug-Oct 2008 – 15 June- 15 Sept. | Australian National University , Research School of Physical Sciences | Nonlinear Physics Group | Visiting Professor |
-| 26.05-9.06.05 | Tel Aviv University, Israel | Physics | Visiting Professor |
+| дек. 1987 - септ. 1989 | Калифорнийски университет, Ървайн, САЩ | Химия | гостуващ изследовател |
+| 1990, септ. - окт. | Университет на Тел Авив, Израел | Химия | гостуващ професор |
+| 1991-97, общо 11 месеца | Университет Париж-Север, Франция | Лаборатория по лазерна физика | гостуващ професор |
+| 1997-1999, общо 12 месеца | Университет Париж-Север, Франция | Лаборатория по лазерна физика | позиция P. A. S. T. |
+| април 2000, февруари 2002, март 2003, април 2004, май-юни 2006 | Политехническа школа / ENSTA / LOA | Лаборатория по приложна оптика | гостуващ изследовател |
+| май 2000, април 2003, март 2004, юли 2005, февр. 2006, февр. 2007, февруари 2008 | Университет Париж-Север, Франция | Лаборатория по лазерна физика | гостуващ професор |
+| 21.06 - 17.08.2000 | Австралийски национален университет, Изследователска школа по физически науки | Център по оптика | гостуващ професор |
+| 2001 - 6 месеца (01.02 -31.07), 2005 - 3 месеца (01.02 -31.04) | Университет Париж-Север, Франция | Лаборатория по лазерна физика, CNRS | асоцииран изследовател (CNRS) |
+| май 2003 | Университет в Милуоки | Катедра по физика | гостуващ професор |
+| 2003 - 3 месеца (08.06 -08.09), 2006 - 4 месеца (12.03 -12.05; 15.07-15.09), 2007 - 4 месеца (май-юни и авг.-окт.), 2008 - 15 юни - 15 септ. | Австралийски национален университет, Изследователска школа по физически науки | Група по нелинейна физика | гостуващ професор |
+| 26.05-9.06.2005 | Университет на Тел Авив, Израел | Физика | гостуващ професор |
 
+### Ръководени докторанти
 
-### Ph.D. students supervised
-
-
-| Year | Student | Title Thesis |
+| Година | Докторант | Тема на дисертацията |
 |---|---|---|
-| 1982 | S.Savov | Generation and measurement of high power subnanosecond pulses |
-| 1987 | P.Yankov | Investigation of relaxation processes using short light pulses |
-| 1994 | I.Buchvarov | Control of laser parameters via intracavity second harmonic generation |
-| 1997 | K.Koynov | Nonlinear phase shift due to cascading and some possible applications |
-| 2005 | R. Ivanov | High order harmonic generation in single nonlinear media with focused beams |
-| 2006 | P. Todorov | Absorption and Reflection Spectroscopy in Ultra thin Cesium vapor cell with Van der Waals interaction taken into account |
+| 1982 | С. Савов | Generation and measurement of high power subnanosecond pulses |
+| 1987 | П. Янков | Investigation of relaxation processes using short light pulses |
+| 1994 | И. Бъчваров | Control of laser parameters via intracavity second harmonic generation |
+| 1997 | К. Койнов | Nonlinear phase shift due to cascading and some possible applications |
+| 2005 | Р. Иванов | High order harmonic generation in single nonlinear media with focused beams |
+| 2006 | П. Тодоров | Absorption and Reflection Spectroscopy in Ultra thin Cesium vapor cell with Van der Waals interaction taken into account |
 
-M.Sc. STUDENTS SUPERVISED > 25
+Ръководени дипломанти (магистри): над 25
 
+### Основни области на работа
 
-### Main fields of experience
+### I. Като изследовател
 
+- Нелинейна оптика, каскадни нелинейно-оптични процеси, обръщане на вълновия фронт, нелинейно-оптични възприемчивости
+- Спектроскопия с висока разделителна способност
+- Пикосекундни лазери, генериране и измерване на свръхкъси импулси
 
+### II. Като преподавател
 
-### I. As researcher
+- Курс по квантова електроника
+- Курс по лазерна техника
+- Курс по гаусова оптика
+- Курс по фотонни структури
 
+### Членство в професионални организации, отличия, награди
 
-- Nonlinear optics, cascade nonlinear-optical processes, optical phase conjugation, nonlinear-optical susceptibilities
-- High resolution spectroscopy
-- Picosecond lasers, generation and measurement of ultra short pulses;
+- Съюз на физиците в България — заместник-председател
+- Optical Society of America — член
+- European Physical Society — член
+- Специализиран научен съвет по радиофизика, физична и квантова електроника — научен секретар
+- Награда на Министерството на образованието и науката — 1985
+- Награда на Софийския университет, почетен знак, I степен — 2000
 
-
-### II. As educator
-
-
-- Course on Quantum Electronics
-- Course on Laser Technique
-- Course on Gaussian Optics
-- Course on Photonics Structures
-
-
-### Membership of professional societies, honors, awards
-
-
-- Bulgarian Physical Society - Vice-President
-- Optical Society of America - member
-- European Physical Society - member
-- Scientific Board of Radiophysics, Physical and Quantum Electronics - Scientific Secretary
-- Award of Bulgarian Ministry of Education and Science - 1985. - Award of University of Sofia, HONORARY MEDAL, I degree - 2000
-
-
-### Books
+### Книги
 
 
 1. G.Georgiev, S.Saltiel, "Manual for laboratory works on quantum electronics and lasers", Publish. House SU "St.Kl.Ohridski", Sofia, 1988. II ed. Sofia, 1993. III ed. Sofia, 2005
@@ -122,13 +105,13 @@ M.Sc. STUDENTS SUPERVISED > 25
 3. M.Nenchev, S.Saltiel, "Laser Technique", Publish. Houses: Nauka i izkustvo and SU "St.Kl.Ohridski", Sofia, 1994.
 
 
-### List of publications in refereed journals
+### Публикации в реферирани списания
 
 
 \> 120 TITLES: among them: in Progress in Optics -1; Phys. Rev. Letters – 3 ; Optics Express -6 , Optics Letters – 20; Phys. Rev. A,B,E – 6; J. of Opt. Soc. Am. B – 11, Optics Commun . – 16; Appl . Phys. Lett . – 4; Appl . Phys. B – 7; Europhys . Lett . – 3. - full list
 
 
-### Invited lectures
+### Поканени лекции
 
 
 1. A. Akhmanov , S. Saltiel , V. Tunkin , " Nonresonant multiphoton processes in solids " , IV All union Conference on Nonlinear Optics, Novosibirsk , USSR , 1975.
@@ -151,7 +134,7 @@ M.Sc. STUDENTS SUPERVISED > 25
 13. S. Saltiel et al. Workshop on Physics and Technology of All-optical Communication Components and Devices, IIT Kharagpur, India, October 2007.
 
 
-### Seminars
+### Семинари
 
 
 - Technion, Haifa, Israel, 1990.
@@ -166,21 +149,21 @@ M.Sc. STUDENTS SUPERVISED > 25
 - Australian National University, Research School of Physical Sciences, Nonlinear Physics Group, 2006.
 - Centre for Lasers and Applications, Macquarie University, Sydney, NSW,2006
 
-## Teaching at Sofia University
+## Преподаване в Софийския университет
 
-- ЛАЗЕРНА ТЕХНИКА I част 45 часа
-- ЛАЗЕРНА ТЕХНИКА II част 45 часа
-- ФОТОННИ СТРУКТУРИ 30+15 часа 
+- Лазерна техника, I част — 45 часа
+- Лазерна техника, II част — 45 часа
+- Фотонни структури — 30 + 15 часа
 
-## Collaborations
+## Сътрудничество
 
-- Laboratoire de Physique des Lasers, Paris-Nord University
-- Nonlinear Physics Centre, Australian National University
-- Laboratoire d'Optique Appliquee , Ecole polytechnique/ENSTA
+- Лаборатория по лазерна физика, Университет Париж-Север
+- Център по нелинейна физика, Австралийски национален университет
+- Лаборатория по приложна оптика, Политехническа школа / ENSTA
 
-## Publications 1994–2009
+## Публикации 1994–2009
 
-*The articles are copyright by the respective publishers and may be downloaded for personal use only. Any other use requires prior permission of the author and the respective publisher.*
+*Авторските права върху статиите принадлежат на съответните издатели; статиите могат да се изтеглят само за лична употреба. Всяко друго използване изисква предварително разрешение от автора и издателя.*
 
 ### 2009
 

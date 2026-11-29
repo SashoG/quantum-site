@@ -2,8 +2,8 @@
 
 **Site:** https://quantum.phys.uni-sofia.bg
 **Owner:** Катедра „Квантова електроника“, Физически факултет, СУ „Св. Климент Охридски“
-**Status:** Phase 0 implemented; phase 2 (migration) done, incl. the personal publication pages (D3); legacy video (D1) not migrated. Phase 1 accessibility review done (Rev 15). Phase 3: `.pages.yml` in use, pilot pending. Hosting details pending sysadmin answers (§16).
-**Revision:** 15 (see §18)
+**Status:** Phase 0 implemented; phase 2 (migration) done, incl. the personal publication pages (D3); legacy video (D1) not migrated. Phase 1 accessibility review done (Rev 15). BG and EN content equivalent (Rev 16). Phase 3: `.pages.yml` in use, pilot pending. Hosting details pending sysadmin answers (§16).
+**Revision:** 16 (see §18)
 
 ---
 
@@ -177,7 +177,7 @@ materials:
 ```
 Body (BG): the syllabus as `##` sections — Анотация, Предварителни изисквания, Програма на курса, Форма на контрол, Литература; last line: author and date of the syllabus.
 
-EN course files carry the same front matter with translated values and no body until translated; the page then links to the Bulgarian syllabus (§8).
+EN course files carry the same front matter with translated values and the English translation of the syllabus (author line: "English translation of the Bulgarian syllabus"). Without a body the page falls back to a link to the Bulgarian syllabus (§8).
 
 `type` is a reserved Hugo front-matter key (it selects the layout), so the course kind is stored as `course_type`.
 
@@ -198,7 +198,7 @@ Plain Markdown pages: `_index.md` (laboratories and links), `femtosecond-photoni
 
 ### 7.5 Education — `content/<lang>/education/<slug>.md`
 
-One page per programme (BG; EN has an overview only, §8): `photonics-laser-physics`, `bachelor-laser-block` (one page for the identical Physics and Engineering Physics blocks), `master-quantum-electronics-laser-technology`.
+One page per programme, in BG and EN (§8): `photonics-laser-physics`, `bachelor-laser-block` (one page for the identical Physics and Engineering Physics blocks), `master-quantum-electronics-laser-technology`.
 
 ```yaml
 title: "Квантова електроника и лазерна техника"
@@ -223,8 +223,10 @@ With `curriculum_level`, the page renders one table per semester from all course
 - Hugo multilingual with `contentDir` per language: `content/bg` (default, `/`) and `content/en` (`/en/`).
 - Translations linked by identical relative path.
 - UI strings in `i18n/bg.toml` / `i18n/en.toml`; `hreflang` emitted automatically.
-- English may lag behind Bulgarian; untranslated pages show no language switch.
-- Minimum English coverage: history, people, labs, research, course list. English course pages have front matter only (title, lecturers, level, semester, hours, ECTS) and link to the Bulgarian syllabus until a translation is added.
+- **BG and EN content are equivalent (Rev 16):** every page exists in both languages with the same structure (headings, lists, tables, images, links) and the same facts; front matter (title, summary, alt texts, captions) is translated too.
+- Kept in the original language: bibliographic data (publication lists, literature in syllabi, conference talk titles, thesis titles), official contract numbers, the condolence letters on the memorial page, and linked files (PDFs are marked "in Bulgarian" / "in Russian" on EN pages).
+- Editors keep the versions in sync: a change in one language is made in the other in the same session; Pages CMS shows the BG and EN collections side by side (§9).
+- Fallbacks: a page without a translation shows no language switch; an EN course without a body links to the Bulgarian syllabus.
 
 ## 9. Pages CMS configuration
 
@@ -456,7 +458,7 @@ Compared with WordPress (PHP + plugins → server-side code execution, a frequen
 
 **Visual design (Rev 11).** Theme `vortex` (`hugo.toml: params.design`): the night-lab palette of the A5 admissions flyer — ground `#070B14`, panels `#0F1626`, lines `#1E2A40`, laser green `#22E07A` (lead accent, links, primary buttons), cyan `#35C6F4`, amber `#FFC24B`; the flyer's green→cyan→amber spectrum rule. Signature element: a computed interferogram of an optical vortex (singular optics, a department research line) in the home hero, honestly captioned as a numerical model. Type: Sofia Sans (Lettersoup) — Bulgarian Cyrillic forms by default — with Sofia Sans Extra Condensed for headings; self-hosted woff2 under `static/fonts/` (CSP `font-src 'self'`; Google Fonts not used). The flyer's Fira Sans has Russian Cyrillic forms only. Home hero content (title, lead, two calls to action, checkable facts such as "1966 — first Nd:glass laser in Bulgaria") is front matter of `content/<lang>/_index.md`, editable in Pages CMS; `^…^` in a fact value marks a superscript. Faculty seal used with permission. Department logo (Rev 12): a few-cycle femtosecond pulse with its Gaussian envelope in the flyer's green→cyan→amber gradient — inline SVG in `layouts/_partials/logo-mark.html` (SVG is never an uploaded file, §10), generated by `_design/logo/pulse_mark.py` in the maintainer's folder; favicons (`static/favicon.png`, `apple-touch-icon.png`) are the same mark on a dark tile. Mobile (≤ 52rem, Rev 13): sticky header with a hamburger button (`aria-expanded`, label switches to "close", Escape closes; without JavaScript the menu is simply always shown); course and curriculum tables turn into labelled cards. Photos of people need the consent of the people shown.
 
-**Accessibility review (Rev 15).** Local production build served with the §12 CSP; axe-core 4 (WCAG 2.1 A/AA + best practices) on all 139 pages at 1280 px and 375 px, Lighthouse on 12 representative pages (mobile and desktop), scripted keyboard walk-through, reflow at 320 px (= 400 % zoom) on all pages, contrast of the palette, image alt texts, heading order. Result after the fixes: axe 0 violations, no CSP violations, Lighthouse Accessibility/Best practices/SEO 100 everywhere, Performance 95–100, CLS ≈ 0, no horizontal scrolling at 320 px, text contrast ≥ 9.4 : 1 (AAA). Fixes: menu script synchronous after the header (deferred script caused CLS ≈ 0.5 on mobile), preload of the above-the-fold font faces per language, `scroll-padding-top` under the sticky mobile header (skip link and focus no longer hidden), staff-card headings h3 → h2, scrollable Markdown tables, long URLs wrap, LCP image eager with `srcset`, `body_lang: en` on BG pages with English bodies (Stoyanov, S. Saltiel, Dreischuh, UFNO 2009, collaborations), typos in alt texts that break speech (Latin letter in a Cyrillic word). Not automated: a manual check with a screen reader (NVDA or VoiceOver).
+**Accessibility review (Rev 15).** Local production build served with the §12 CSP; axe-core 4 (WCAG 2.1 A/AA + best practices) on all 139 pages at 1280 px and 375 px, Lighthouse on 12 representative pages (mobile and desktop), scripted keyboard walk-through, reflow at 320 px (= 400 % zoom) on all pages, contrast of the palette, image alt texts, heading order. Result after the fixes: axe 0 violations, no CSP violations, Lighthouse Accessibility/Best practices/SEO 100 everywhere, Performance 95–100, CLS ≈ 0, no horizontal scrolling at 320 px, text contrast ≥ 9.4 : 1 (AAA). Fixes: menu script synchronous after the header (deferred script caused CLS ≈ 0.5 on mobile), preload of the above-the-fold font faces per language, `scroll-padding-top` under the sticky mobile header (skip link and focus no longer hidden), staff-card headings h3 → h2, scrollable Markdown tables, long URLs wrap, LCP image eager with `srcset`, `body_lang: en` on BG pages with English bodies (Stoyanov, S. Saltiel, Dreischuh, UFNO 2009, collaborations — removed again in Rev 16 after their headings and text were translated; only bibliographic data stay in English), typos in alt texts that break speech (Latin letter in a Cyrillic word). Not automated: a manual check with a screen reader (NVDA or VoiceOver).
 
 - Semantic HTML, `lang` attributes (incl. `body_lang`, §7.1), `hreflang` for BG/EN.
 - `sitemap.xml` and `robots.txt` (Hugo built-in).
@@ -503,10 +505,11 @@ Email sent to the faculty sysadmin (Nov 2026) proposing the static approach (ins
 | 3 — CMS | **In progress** (Rev 14): `.pages.yml` written and schema-validated, lecturer references migrated; open: inform the department head, install the GitHub App, invite 1–2 pilot lecturers, adjust forms |
 | 4 — Server | Sysadmin answers, vhost fragment applied, deploy script + cron, HTTPS, go-live |
 | 5 — Onboarding | Invite all lecturers, one-page how-to with screenshots; inform department head about Pages CMS data handling |
-| 6 — Extensions | English content, ORCID-based publication lists (build-time), events calendar |
+| 6 — Extensions | ORCID-based publication lists (build-time), events calendar (English content done in Rev 16) |
 
 ## 18. Revision history
 
+- **Rev 16** — BG and EN content made equivalent (§8): 40 EN course syllabi, the education pages (Photonics and Laser Physics, bachelor's block, master's programme, reading list) and the archived MSc programme translated into English; EN versions of history, projects, links, archive, memorial page, education index, home calls to action and the news item aligned with BG. Into Bulgarian: headings, prose and CV of the Stoyanov, S. Saltiel and Dreischuh pages, the UFNO 2009 introduction and programme labels, collaborations. Bibliographic data stay in the original language. `body_lang` no longer used by any page. Fixes found on the way: lost characters (σ/π in Organic Optoelectronics, a dash in Low-Temperature Plasma Spectroscopy), a merged list in Lasers in Medicine, dead link to the old site in EN projects, typos.
 - **Rev 15** — Phase 1 accessibility review (§14): axe 0 violations on all pages, Lighthouse A11y/BP/SEO 100, Performance ≥ 95. Fixes in the theme: synchronous menu script after the header (CLS), per-language font preloads, `scroll-padding-top` under the sticky header, staff-card headings h2, table render hook with scrollable region and class-based alignment (CSP), wrapping of long URLs, responsive `srcset` and eager LCP image in the image render hook (§10), `body_lang` front-matter parameter (§7.1) on 5 BG pages with English bodies; alt-text typos fixed on the femtosecond-photonics pages.
 - **Rev 14** — Phase 3: `.pages.yml` (§9) replaces the sketch: sidebar groups per content type, BG/EN side by side, components for shared fields, merge mode, no rename (BG/EN pairing), profiles not creatable from the CMS. Behaviour checked in the Pages CMS 2.1.8 source and recorded in §9. `lecturers` values migrated to file names `<slug>.md` (50 course files) and `card_image` to `/images/…` (2 files); `tiles.html` strips the leading `/`. `check-files.sh`: empty `.gitkeep` placeholders allowed (rule 6a); `.gitkeep` folders for staff photos and materials added.
 - **Rev 13** — All section layouts in the theme: page header with parent link and lead, child pages as tiles (`summary`, `card_image`, `hidden_in_list`, §7.6), person page with a facts panel, labelled course tables on mobile, hamburger menu. Summaries added to section and research/about pages; link lists that duplicated the tiles removed from section bodies.

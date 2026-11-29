@@ -12,6 +12,8 @@ research_interests:
 
 [CV (PDF)](/materials/dreischuh/cv-ald.pdf) · [Terms of use of the articles (PDF)](/materials/dreischuh/terms-of-use.pdf)
 
+Bibliographic data are given in the original language.
+
 ## A. Articles in scientific journals
 
 - **Divergence of long-range Bessel-Gaussian beams with truncated coaxial rings** — N. Dimitrov, M. Zhekova, A. Dreischuh. Photonics, vol. 13, 483 (2026). [PDF](/materials/dreischuh/a99.pdf)

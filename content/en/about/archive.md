@@ -12,6 +12,12 @@ Material from past years. Some external links in it may no longer work.
 - [**Conference "Ultrafast and Nonlinear Optics" (UFNO'2009)**](/about/ufno-2009/), 14–18 September 2009, Bourgas, organised by the department — programme.
 - **Project "Modern Laboratory of Femtosecond Photonics"** (ВУФ-02/2005): [presentation](/materials/archive/proekt-femtosekundna-fotonika-2005.pdf) (in Bulgarian). See [Laboratory of Femtosecond Photonics](/research/femtosecond-photonics/).
 
+## Master's programmes (promotional material, in Bulgarian)
+
+- [Master's programmes 2006](/materials/archive/magistraturi-2006.pdf)
+- [Master's programmes 2005](/materials/archive/magistraturi-2005.pdf)
+- [Master's programme "Laser Physics and Optics" (2003–2006)](/about/msc-laser-physics-optics/) — description, curriculum, syllabus of "Photonic Structures"
+
 ## In Memoriam
 
 - [Assoc. Prof. Konstantin Stamenov (1925–2003)](/about/in-memoriam-stamenov/)

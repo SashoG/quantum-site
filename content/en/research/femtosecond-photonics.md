@@ -73,8 +73,6 @@ Next figure represents the first successful generation of 25-th, 27-th and 29-th
 
 *Relative intensities of 25-th, 27-th and 29-th harmonic of Ti:Sapphire laser in Ar.*
 
-UP
-
 ## Team
 
 - [Assoc. Prof. Lyubomir Stoyanov, PhD](/people/stoyanov/)
