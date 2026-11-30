@@ -8,7 +8,7 @@ hours:
   labs: 0
 ects: 4.5
 external_lecturers:
-- доц. Иван Бъчваров
+- доц. д-р Иван Бъчваров
 programme:
 - Фотоника и лазерна физика
 course_type: избираема

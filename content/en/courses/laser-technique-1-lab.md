@@ -3,6 +3,7 @@ title: Laser Technique, Part I — Laboratory
 lecturers:
 - stoyanov.md
 level: bachelor
+semester: VII
 hours:
   lectures: 0
   seminars: 0
@@ -10,6 +11,7 @@ hours:
 ects: 4.5
 programme:
 - Photonics and Laser Physics
+course_type: compulsory
 assessment: continuous assessment
 ---
 

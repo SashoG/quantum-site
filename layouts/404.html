@@ -1,0 +1,23 @@
+{{- /* Error page. Apache serves it for missing URLs (ErrorDocument in the vhost, ARCHITECTURE.md §12):
+       /404.html for BG, /en/404.html for EN. Links are site-root paths, so the page works at any URL. */ -}}
+{{ define "main" }}
+<article>
+  <header class="page-head">
+    <h1>{{ i18n "not_found_title" }}</h1>
+    <p class="lead">{{ i18n "not_found_lead" }}</p>
+  </header>
+  <div class="prose">
+    <ul>
+      <li><a href="{{ site.Home.RelPermalink }}">{{ i18n "not_found_home" }}</a></li>
+      {{- range slice "courses" "people" "education" "contact" }}
+      {{- with site.GetPage . }}
+      <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+      {{- end }}
+      {{- end }}
+    </ul>
+    {{- range site.Home.Translations }}
+    <p lang="{{ .Language.Lang }}"><a href="{{ .RelPermalink }}" hreflang="{{ .Language.Lang }}">{{ i18n "not_found_other_lang" . }}</a></p>
+    {{- end }}
+  </div>
+</article>
+{{ end }}

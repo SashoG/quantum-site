@@ -15,7 +15,7 @@ MATERIALS_RE='\.(pdf|zip|docx|pptx|xlsx|mp4|webm|jpe?g|png)$'
 PDF_ACTIVE_RE='/(JavaScript|JS|Launch|EmbeddedFile|RichMedia|XFA)[][[:space:]/<>()]'
 # Empty placeholder files: Pages CMS writes <folder>/.gitkeep when an editor creates a folder.
 GITKEEP_RE='(^|/)\.gitkeep$'
-SERVER_SIDE_RE='(^|/)\.(htaccess|htpasswd)$|\.(php[0-9]*|phtml|phar|cgi|pl|py|rb|sh|shtml|exe|bat|cmd|ps1)$'
+SERVER_SIDE_RE='(^|/)\.(htaccess|htpasswd)$|\.(php[0-9]*|phtml|phar|cgi|pl|py|rb|sh|shtml|exe|bat|cmd|ps1)(\.|$)'
 
 fail=0
 

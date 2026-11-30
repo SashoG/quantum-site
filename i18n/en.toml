@@ -39,3 +39,8 @@ menu_close = "Close menu"
 position = "Position"
 
 table = "Table"
+
+not_found_title = "Page not found"
+not_found_lead = "The address may be from the department's old website, or the page has moved. Try one of these:"
+not_found_home = "Home page"
+not_found_other_lang = "Българската версия на сайта"

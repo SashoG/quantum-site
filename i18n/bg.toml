@@ -39,3 +39,8 @@ menu_close = "Затвори менюто"
 position = "Длъжност"
 
 table = "Таблица"
+
+not_found_title = "Страницата не е намерена"
+not_found_lead = "Адресът може да е от стария сайт на катедрата или страницата е преместена. Опитайте оттук:"
+not_found_home = "Начална страница"
+not_found_other_lang = "English version of the site"

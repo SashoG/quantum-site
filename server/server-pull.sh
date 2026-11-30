@@ -2,29 +2,32 @@
 # Faculty server deploy script (ARCHITECTURE.md §11.3).
 # Runs from cron as the site's own Unix user, never as root.
 #
-# One-time setup:
-#   git clone --bare --single-branch --branch deploy \
-#     https://github.com/SashoG/quantum-site.git /srv/quantum-site.git
-#   git --git-dir=/srv/quantum-site.git config core.symlinks false
-#
+# One-time setup: see server/README.md (or run server/setup.sh as root).
 # Cron (site user):  */5 * * * * /srv/scripts/server-pull.sh
+#
+# Every run makes the docroot an exact copy of the latest `deploy` commit:
+# new builds are published, and any file changed or added in the docroot by
+# anyone else is reverted or removed (except /.well-known/ for ACME).
 set -eu
-GIT_DIR=/srv/quantum-site.git          # outside docroot
-WORK_TREE=/var/www/quantum             # docroot (confirm with sysadmin)
+GIT_DIR=${GIT_DIR:-/srv/quantum-site.git}       # outside docroot
+WORK_TREE=${WORK_TREE:-/var/www/quantum}         # docroot
 export GIT_DIR
+
+# One run at a time (a slow fetch must not overlap the next cron run).
+exec 9>"$GIT_DIR/deploy.lock"
+flock -n 9 || exit 0
 
 # A bare clone has no remote-tracking refs: fetch explicitly into origin/deploy.
 # `+` because the deploy branch is force-pushed (one commit per build).
 git fetch --quiet origin +refs/heads/deploy:refs/remotes/origin/deploy
-
-# Last commit written to the docroot (empty on first run → full deploy).
-STATE="$GIT_DIR/DEPLOYED"
 new=$(git rev-parse refs/remotes/origin/deploy)
-old=$(cat "$STATE" 2>/dev/null || true)
 
-if [ "$new" != "$old" ]; then
-  git --work-tree="$WORK_TREE" reset --hard --quiet "$new"
-  # Keep ACME (Let's Encrypt) webroot challenges if the sysadmin uses them.
-  git --work-tree="$WORK_TREE" clean -fdq -e /.well-known/
+# Cheap when nothing changed (stat only, ~10 ms for the whole site).
+git --work-tree="$WORK_TREE" reset --hard --quiet "$new"
+git --work-tree="$WORK_TREE" clean -fdq -e /.well-known/
+
+# Record what is live (empty file before the first run).
+STATE="$GIT_DIR/DEPLOYED"
+if [ "$new" != "$(cat "$STATE" 2>/dev/null || true)" ]; then
   echo "$new" > "$STATE"
 fi

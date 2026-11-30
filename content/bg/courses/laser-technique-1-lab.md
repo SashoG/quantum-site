@@ -3,6 +3,7 @@ title: Лазерна техника 1 - практикум
 lecturers:
 - stoyanov.md
 level: bachelor
+semester: VII
 hours:
   lectures: 0
   seminars: 0
@@ -10,6 +11,7 @@ hours:
 ects: 4.5
 programme:
 - Фотоника и лазерна физика
+course_type: задължителна
 assessment: текуща оценка
 ---
 
