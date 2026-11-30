@@ -2,8 +2,9 @@
 # Faculty server deploy script (ARCHITECTURE.md §11.3).
 # Runs from cron as the site's own Unix user, never as root.
 #
-# One-time setup: see server/README.md (or run server/setup.sh as root).
-# Cron (site user):  */5 * * * * /srv/scripts/server-pull.sh
+# Installed by hand by the faculty sysadmin (site user `quantum`, bare clone of
+# the `deploy` branch in /srv/quantum-site.git, this file owned by root).
+# Cron (/etc/cron.d/quantum-site):  */5 * * * * quantum /srv/scripts/server-pull.sh
 #
 # Every run makes the docroot an exact copy of the latest `deploy` commit:
 # new builds are published, and any file changed or added in the docroot by

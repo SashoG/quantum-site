@@ -17,7 +17,7 @@ Design decisions and the security model are in [ARCHITECTURE.md](ARCHITECTURE.md
 | `static/materials/<person-slug>/` | Lecture materials (pdf, zip, docx, pptx, xlsx, mp4, webm, jpg, png; ≤ 25 MB) |
 | `i18n/` | UI strings |
 | `scripts/check-files.sh` | File policy check, run in CI before and after every build |
-| `server/` | Reference vhost fragment and deploy script for the faculty sysadmin |
+| `server/` | Reference vhost fragment and deploy script (installed by hand by the faculty sysadmin), read-only server check |
 
 ## Content model (front matter)
 

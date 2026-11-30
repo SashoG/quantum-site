@@ -2,8 +2,8 @@
 
 **Site:** https://quantum.phys.uni-sofia.bg
 **Owner:** Катедра „Квантова електроника“, Физически факултет, СУ „Св. Климент Охридски“
-**Status:** Phase 0 implemented; phase 2 (migration) done, incl. the personal publication pages (D3); legacy video (D1) not migrated. Phase 1 accessibility review done (Rev 15). BG and EN content equivalent (Rev 16). Phase 3: `.pages.yml` in use, pilot pending. Phase 4: server setup package tested on Apache 2.4 (Rev 17), pending sysadmin answers (§16).
-**Revision:** 17 (see §18)
+**Status:** Phase 0 implemented; phase 2 (migration) done, incl. the personal publication pages (D3); legacy video (D1) not migrated. Phase 1 accessibility review done (Rev 15). BG and EN content equivalent (Rev 16). Phase 3: `.pages.yml` in use, pilot pending. Phase 4: server setup package tested on Apache 2.4 (Rev 17); outbound HTTPS, disk space and TLS (wildcard certificate) confirmed (Rev 18), setup on the faculty server pending (§16).
+**Revision:** 18 (see §18)
 
 ---
 
@@ -114,11 +114,9 @@ quantum-site/
 │   ├── bg.toml
 │   └── en.toml
 ├── server/
-│   ├── README.md                    # runbook for the sysadmin (setup, vhost, checks, operations)
-│   ├── setup.sh                     # one-time setup as root: site user, bare clone, pull script, cron
 │   ├── server-pull.sh               # deploy script for the faculty server (cron, site user)
 │   ├── quantum-vhost.conf           # reference Apache fragment for the sysadmin
-│   └── check-server.sh              # read-only smoke test of the live configuration
+│   └── check-server.sh              # read-only smoke test of the live configuration (run by the maintainer)
 └── scripts/
     └── check-files.sh               # CI file policy check (sources and build output)
 ```
@@ -363,21 +361,21 @@ fi
 
 Rev 2 of this script compared `HEAD` with `origin/deploy`; a `--bare` clone has no `origin/deploy` ref, and right after cloning `HEAD` already equals the fetched commit, so the first run would never populate the docroot (fixed in Rev 3). Rev 17 dropped the "only if the commit changed" guard in favour of the self-healing reset.
 
-**One-time setup: `server/setup.sh`** (as root, idempotent; defaults overridable by environment variables `SITE_USER`, `DOCROOT`, `GIT_DIR`, `SCRIPT`, `REPO`, `INTERVAL`): checks outbound HTTPS to GitHub (`git ls-remote`), creates the system user (no login shell), the docroot and the bare clone (`--single-branch --branch deploy`, `core.symlinks false`), installs the pull script with the chosen paths, runs the first deploy and writes `/etc/cron.d/quantum-site`:
+**One-time setup — by hand, by the sysadmin** (Rev 18: he does not run setup scripts; the step-by-step commands are sent by e-mail, not kept in the repository): a system user `quantum` with no login shell; docroot `/var/www/quantum` and a bare clone of the `deploy` branch in `/srv/quantum-site.git` (`--single-branch --branch deploy`, `core.symlinks false`), both owned by `quantum`; `server-pull.sh` installed as `/srv/scripts/server-pull.sh`, owned by root; a first run as `quantum`; and `/etc/cron.d/quantum-site`:
 
 ```
 */5 * * * * quantum /srv/scripts/server-pull.sh
 ```
 
-It does not touch Apache (§12). Runbook for the sysadmin: `server/README.md`. Read-only check of the live configuration afterwards: `server/check-server.sh <url>`.
+Apache is configured separately (§12). The maintainer then runs the read-only check `server/check-server.sh <url>` from his own machine.
 
 Fallbacks:
 1. No `/etc/cron.d`: the same line in the site user's crontab.
-2. No outbound HTTPS to github.com: push model — GitHub Actions deploys via `rsync` over SSH (requires inbound SSH from GitHub runners and a restricted deploy key).
+2. No outbound HTTPS to github.com: push model — GitHub Actions deploys via `rsync` over SSH (requires inbound SSH from GitHub runners and a restricted deploy key). Not needed on the faculty server: outbound HTTPS is confirmed (Rev 18).
 
 If the repository is private, use a **read-only** deploy key or a fine-grained read-only token scoped to this repo.
 
-Tested (Rev 17, Ubuntu 24.04, Apache 2.4.58): setup from scratch and re-run, first deploy (≈ 220 MB docroot, ≈ 200 MB git objects), repair of a modified `index.html` and removal of stray files (incl. `*.php`) on a run without a new commit, `.well-known/` kept, lock, cron with a `nologin` user.
+Tested (Rev 17, Ubuntu 24.04, Apache 2.4.58; the manual setup commands again in Rev 18): setup from scratch and re-run, first deploy (≈ 220 MB docroot, ≈ 200 MB git objects), repair of a modified `index.html` and removal of stray files (incl. `*.php`) on a run without a new commit, `.well-known/` kept, lock, cron with a `nologin` user.
 
 Publication latency: commit → live in ≈ 2–7 minutes.
 
@@ -394,7 +392,7 @@ All server behaviour is set **once by the sysadmin in the vhost**, not in the re
 <VirtualHost *:443>
     ServerName quantum.phys.uni-sofia.bg
     DocumentRoot /var/www/quantum
-    # SSL directives as per faculty standard
+    # SSL directives as for the other phys.uni-sofia.bg subdomains (wildcard certificate)
 
     <Directory /var/www/quantum>
         AllowOverride None
@@ -460,6 +458,7 @@ Notes:
 - **Tested** (Rev 17) on Apache 2.4.58 with deliberately hostile server-wide settings: a legacy `AddHandler application/x-httpd-php .php` + mod_php, and `AddDefaultCharset windows-1251` (plausible on a server that hosted cp1251 sites). Without the Rev 17 additions, `materials/lecture.php.pdf` and `lec.PHP` ran as PHP (both pass a deny rule anchored at `\.php$`; the first also passed CI), and every page was sent as `charset=windows-1251`, which overrides `<meta charset=utf-8>`. With them: both denied with 403, and `SetHandler None` alone also serves them as plain files; all text types are sent as UTF-8.
 - `server/check-server.sh` verifies the headers, the 403s and the 404 pages against the live server (read-only).
 - Chromium renders PDFs from `/materials/` with `Content-Security-Policy: sandbox` (tested); Safari has had problems with sandboxed PDFs — check on an iPhone/Mac after go-live, and if needed exempt `.pdf` from the sandbox CSP.
+- TLS: the faculty's wildcard certificate for `*.phys.uni-sofia.bg` covers the subdomain (Rev 18); its renewal is the faculty's routine, nothing site-specific. `/.well-known/` is kept by the pull anyway.
 - HSTS is set **without** `includeSubDomains`; the policy for the parent `phys.uni-sofia.bg` is the sysadmin's decision.
 - Long cache for CSS/JS is safe because Hugo fingerprints asset filenames (`style.<hash>.css`).
 - PDFs get a short cache because a lecturer may re-upload a file under the same name.
@@ -516,13 +515,13 @@ Email sent to the faculty sysadmin (Nov 2026) proposing the static approach (ins
 | # | Question | Status |
 |---|---|---|
 | — | Web server type | **Apache** (confirmed) |
-| 1 | Docroot path and Unix user; SSH access for initial setup | Pending |
-| 2 | Outbound HTTPS from the server to github.com | Pending — `setup.sh` checks it first; if no, push model (§11.3, fallback 2) |
-| 3 | Cron for the site user (pull at fixed interval) | Pending — `setup.sh` uses `/etc/cron.d`; if not available, the site user's crontab (§11.3, fallback 1) |
-| 4 | Disk quota, file size limits (PDFs; short optimized video; possible archive of ≈ 374 MB legacy video, §10). Needed now: ≈ 220 MB docroot + ≈ 220 MB git object store (`/srv/quantum-site.git`), growing with new materials | Pending |
+| 1 | Docroot path and Unix user; SSH access for initial setup | Proposed `quantum`, `/var/www/quantum`, `/srv/quantum-site.git`; the sysadmin sets it up by hand himself, no SSH access for the maintainer needed; pending his confirmation of paths |
+| 2 | Outbound HTTPS from the server to github.com | **Yes** (Rev 18) — pull model |
+| 3 | Cron for the site user (pull at fixed interval) | Proposed: `/etc/cron.d/quantum-site`; if not used on the server, the site user's crontab (§11.3, fallback 1); pending setup |
+| 4 | Disk quota, file size limits (PDFs; short optimized video; possible archive of ≈ 374 MB legacy video, §10). Needed now: ≈ 220 MB docroot + ≈ 220 MB git object store (`/srv/quantum-site.git`), growing with new materials | **Enough space** (Rev 18). Legacy video archive on the server not asked yet (D1 open); old site's folder kept until then |
 | 5 | Caching + security headers in vhost, `AllowOverride None` | Proposed — send §12 fragment |
-| — | Setup package (Rev 17) | `server/README.md` + `setup.sh` answer #1–#3 by default (user `quantum`, `/var/www/quantum`, `/srv/quantum-site.git`, `/etc/cron.d`); the sysadmin only confirms or overrides them |
-| — | HTTPS certificate for `quantum.phys.uni-sofia.bg` | Assumed handled by the faculty as a subdomain of `phys.uni-sofia.bg`; confirm renewal process |
+| — | Setup instructions | Rev 17 had `server/README.md` + `setup.sh`; removed in Rev 18 — the sysadmin sets up by hand, line by line, from the instructions sent by e-mail |
+| — | HTTPS certificate for `quantum.phys.uni-sofia.bg` | **Covered by the faculty's wildcard certificate** for `*.phys.uni-sofia.bg` (Rev 18); renewal with the wildcard, no ACME setup for this site |
 
 ## 17. Roadmap
 
@@ -532,12 +531,13 @@ Email sent to the faculty sysadmin (Nov 2026) proposing the static approach (ins
 | 1 — Design | Custom responsive theme; home, people, courses, news layouts — **in progress**: direction, palette, type, home and course page done (Rev 11), department logo (Rev 12), all section layouts and the mobile menu (Rev 13), accessibility review and fixes (Rev 15, §14); open: manual screen-reader check |
 | 2 — Migration | **Done** except legacy video (D1) — personal publication pages (D3: Драйшу, С. Салтиел, Л. Стоянов), courses (40 BG + 40 EN), people, education, research, about, contact. Mirror of the old site (done), per-file encoding detection (UTF-8 / cp1251 / cp1252 — **not** a blanket `iconv -f cp1251`, see `migration/content-inventory.md` §5), HTML → Markdown with Claude Code, map to content model per `migration/inventory.csv` |
 | 3 — CMS | **In progress** (Rev 14): `.pages.yml` written and schema-validated, lecturer references migrated; open: inform the department head, install the GitHub App, invite 1–2 pilot lecturers, adjust forms |
-| 4 — Server | **Package ready and tested** (Rev 17): `server/setup.sh`, `README.md`, `check-server.sh`, hardened vhost; open: sysadmin answers, setup on the faculty server, HTTPS, go-live |
+| 4 — Server | **Ready and tested** (Rev 17): pull script, `check-server.sh`, hardened vhost; manual setup instructions sent by e-mail (Rev 18); outbound HTTPS, disk and TLS confirmed (Rev 18); open: setup on the faculty server, go-live |
 | 5 — Onboarding | Invite all lecturers, one-page how-to with screenshots; inform department head about Pages CMS data handling |
 | 6 — Extensions | ORCID-based publication lists (build-time), events calendar (English content done in Rev 16) |
 
 ## 18. Revision history
 
+- **Rev 18** — Sysadmin answers (§16): outbound HTTPS from the faculty server to github.com — yes, so the pull model stays and the push fallback is not needed (§11.3); enough disk space; TLS through the faculty's wildcard certificate for `*.phys.uni-sofia.bg` (§12). The sysadmin sets up the server by hand and does not run setup scripts: `server/setup.sh` and the runbook `server/README.md` removed from the repository, the step-by-step commands (tested again on Ubuntu 24.04) go to him by e-mail only (§11.3, §16). The old site's folder is kept until the legacy-video decision (D1).
 - **Rev 17** — Phase 4 prepared without the server: the vhost and pull deploy tested on a real Apache 2.4 (§11.3, §12). Found and fixed: (1) under a legacy server-wide `AddHandler … .php`, `x.php.pdf` / `x.PHP` ran as PHP → `SetHandler None`, `php_admin_flag engine off`, case-insensitive deny of script-like inner extensions; CI rule 2 also matches inner extensions (§11.1); (2) a server-wide `AddDefaultCharset` would override `<meta charset>` → explicit UTF-8 in the vhost; (3) no error page → `layouts/404.html` per language + `ErrorDocument` (§14). `server-pull.sh` now self-heals the docroot on every run and uses `flock`. New: `server/setup.sh` (one-time setup), `server/README.md` (runbook), `server/check-server.sh` (read-only smoke test).
 - **Rev 16** — BG and EN content made equivalent (§8): 40 EN course syllabi, the education pages (Photonics and Laser Physics, bachelor's block, master's programme, reading list) and the archived MSc programme translated into English; EN versions of history, projects, links, archive, memorial page, education index, home calls to action and the news item aligned with BG. Into Bulgarian: headings, prose and CV of the Stoyanov, S. Saltiel and Dreischuh pages, the UFNO 2009 introduction and programme labels, collaborations. Bibliographic data stay in the original language. `body_lang` no longer used by any page. Fixes found on the way: lost characters (σ/π in Organic Optoelectronics, a dash in Low-Temperature Plasma Spectroscopy), a merged list in Lasers in Medicine, dead link to the old site in EN projects, typos.
 - **Rev 15** — Phase 1 accessibility review (§14): axe 0 violations on all pages, Lighthouse A11y/BP/SEO 100, Performance ≥ 95. Fixes in the theme: synchronous menu script after the header (CLS), per-language font preloads, `scroll-padding-top` under the sticky header, staff-card headings h2, table render hook with scrollable region and class-based alignment (CSP), wrapping of long URLs, responsive `srcset` and eager LCP image in the image render hook (§10), `body_lang` front-matter parameter (§7.1) on 5 BG pages with English bodies; alt-text typos fixed on the femtosecond-photonics pages.
