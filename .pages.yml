@@ -18,10 +18,10 @@ settings:
   commit:
     identity: app
     templates:
-      create: "Create {path} ({user}, Pages CMS)"
-      update: "Update {path} ({user}, Pages CMS)"
-      delete: "Delete {path} ({user}, Pages CMS)"
-      rename: "Rename {oldPath} to {newPath} ({user}, Pages CMS)"
+      create: "Create {path} ({userName}, Pages CMS)"
+      update: "Update {path} ({userName}, Pages CMS)"
+      delete: "Delete {path} ({userName}, Pages CMS)"
+      rename: "Rename {oldPath} to {newPath} ({userName}, Pages CMS)"
 
 # The first entry is the default for rich-text images.
 media:
