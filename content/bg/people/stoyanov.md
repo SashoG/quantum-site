@@ -1,17 +1,21 @@
 ---
+degree: д-р
 title: доц. д-р Любомир Стоянов
 position: доцент
-degree: д-р
 role: ръководител на катедрата
 email: l.stoyanov@phys.uni-sofia.bg
+office: ЛЛТ310
+phone: +359 2 8161768
 research_interests:
-- сингулярна оптика
-- нелинейна оптика
-- свръхкъси импулси
-weight: 10
+  - сингулярна оптика
+  - нелинейна оптика
+  - свръхкъси импулси
+links:
+  scholar: https://scholar.google.com/citations?hl=en&user=FGAwzoEAAAAJ&view_op=list_works&authuser=1&gmla=AD5itAqXjFCzrCQewK5jMnD4Gdh62SFXIs10eA0zkIu_aYzEyzPplQ5o6WNLEVWqbJnBe5UnORZSeqDKQ75oMag0
+  orcid: ""
 active: true
+weight: 10
 ---
-
 ## Публикации
 
 [ResearchGate](https://www.researchgate.net/profile/Lyubomir-Stoyanov) · 206 цитирания без автоцитирания (SCOPUS, последна актуализация 31.01.2025), h-индекс 8
