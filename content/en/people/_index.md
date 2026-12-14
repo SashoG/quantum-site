@@ -43,7 +43,7 @@ summary: "Staff, former members of the department and PhD graduates."
 ## Graduated PhD students
 
 - Alexander Dreischuh
-- Alexander Gaydardzhiev
+- Alexander Gaydardzhiev — [„Генериране и усилване на фемтосекунден оптичен континуум при параметрични процеси от втори порядък“](/materials/gaydardzhiev/dissertation-book-2026.pdf) (St. Kliment Ohridski University Press, 2026, PDF, in Bulgarian)
 - Bozhidar Oreshkov
 - Christo Christov
 - Christo Iliev
