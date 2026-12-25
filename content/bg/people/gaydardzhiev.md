@@ -22,6 +22,7 @@ active: true
 
 ### A. Статии в научни списания с импакт фактор
 
+- **A. Gaydardzhiev**, “Group-velocity-matched photon pairs in BiB3O6: a map of nondegenerate purity loci across all twelve interactions,” Opt. Express 34(26), 50621–50636 (2026). [https://doi.org/10.1364/OE.622047](https://doi.org/10.1364/OE.622047)
 - D. Chuchumishev, **A. Gaydardzhiev**, T. Fiebig, I. Buchvarov, “Subnanosecond, mid-IR, 0.5 kHz periodically poled stoichiometric LiTaO3 optical parametric oscillator with over 1 W average power,” Opt. Lett. 38(17), 3347 (2013). [https://doi.org/10.1364/OL.38.003347](https://doi.org/10.1364/OL.38.003347)
 - D. Chuchumishev, **A. Gaydardzhiev**, A. Trifonov, I. Buchvarov, “Single-frequency MOPA system with near-diffraction-limited beam quality,” Quantum Electron. 42(6), 528–530 (2012). [https://doi.org/10.1070/QE2012v042n06ABEH014780](https://doi.org/10.1070/QE2012v042n06ABEH014780)
 - **A. Gaydardzhiev**, D. Chuchumishev, D. Draganov, I. Buchvarov, “High-energy kHz mid-IR tunable PPSLT-based OPO pumped at 1064 nm,” Quantum Electron. 42(6), 535–538 (2012). [https://doi.org/10.1070/QE2012v042n06ABEH014781](https://doi.org/10.1070/QE2012v042n06ABEH014781)
@@ -57,3 +58,7 @@ active: true
 - **A. Gaydardzhiev**, “Paraxial Optics as Applied SL(2,R): companion code,” Zenodo (2026). [https://doi.org/10.5281/zenodo.24690477](https://doi.org/10.5281/zenodo.24690477)
 - **A. Gaydardzhiev**, “Матрични методи в оптиката — код към Глава 21 (Matrix Methods in Optics — companion code for Chapter 21),” Zenodo (2026). [https://doi.org/10.5281/zenodo.23868363](https://doi.org/10.5281/zenodo.23868363)
 - **A. Gaydardzhiev**, “bibojsa: group-velocity matching and photon-pair purity in BiB3O6,” Zenodo (2026). [https://doi.org/10.5281/zenodo.23510814](https://doi.org/10.5281/zenodo.23510814)
+
+### E. Книги
+
+- **А. Гайдарджиев**, *Генериране и усилване на фемтосекунден оптичен континуум при параметрични процеси от втори порядък* (Университетско издателство „Св. Климент Охридски“, София, 2026). ISBN 978-954-07-6498-6. Преработено издание на дисертационния труд, защитен в Софийския университет през 2012 г. [PDF](/materials/gaydardzhiev/dissertation-book-2026.pdf)
